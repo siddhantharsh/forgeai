@@ -1,0 +1,57 @@
+[
+  {
+    "capability": {
+      "id": "CAP-1",
+      "phrase": "explain password rules",
+      "kind": "answer_from_docs"
+    },
+    "status": "missing",
+    "reason": "0.5/3 user questions answerable from the documents",
+    "questions": 3,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-2",
+      "phrase": "explain MFA rules",
+      "kind": "answer_from_docs"
+    },
+    "status": "covered",
+    "reason": "2.5/4 user questions answerable from the documents",
+    "questions": 4,
+    "covered": 1
+  },
+  {
+    "capability": {
+      "id": "CAP-3",
+      "phrase": "explain VPN rules",
+      "kind": "answer_from_docs"
+    },
+    "status": "covered",
+    "reason": "2.5/4 user questions answerable from the documents",
+    "questions": 4,
+    "covered": 2
+  },
+  {
+    "capability": {
+      "id": "CAP-4",
+      "phrase": "explain support response times",
+      "kind": "answer_from_docs"
+    },
+    "status": "covered",
+    "reason": "2/2 user questions answerable from the documents",
+    "questions": 2,
+    "covered": 2
+  },
+  {
+    "capability": {
+      "id": "CAP-5",
+      "phrase": "reset my password",
+      "kind": "action"
+    },
+    "status": "missing",
+    "reason": "action needs a live system, not documents",
+    "questions": 5,
+    "covered": 1
+  }
+]

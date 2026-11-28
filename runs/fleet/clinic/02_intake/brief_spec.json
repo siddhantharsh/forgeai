@@ -1,0 +1,33 @@
+{
+  "purpose": "Provide an assistant for patients of Lakeside Family Clinic",
+  "audience": "patients of Lakeside Family Clinic",
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "phrase": "explain appointment policies",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-2",
+      "phrase": "explain cancellation policies",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-3",
+      "phrase": "explain fee policies",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-4",
+      "phrase": "show opening hours of each department",
+      "kind": "lookup"
+    },
+    {
+      "id": "CAP-5",
+      "phrase": "book an appointment",
+      "kind": "action"
+    }
+  ],
+  "tone": "helpful",
+  "out_of_scope": []
+}

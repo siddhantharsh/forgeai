@@ -379,6 +379,12 @@ class Gateway:
                     continue
                 except _Rejected as e:
                     self.dead.add(cand.id)
+                    if "402" in str(e)[:5] or "credit" in str(e).lower() or "billing" in str(e).lower():
+                        # provider out of credits / not subscribed: every paid model there is unusable for this run
+                        for role_cands in self.roles.values():
+                            for c2 in role_cands:
+                                if c2.provider == cand.provider and not c2.model.endswith(":free"):
+                                    self.dead.add(c2.id)
                     errors.append(f"{cand.id}: rejected {e}")
                     break
                 except (httpx.TimeoutException, httpx.TransportError) as e:

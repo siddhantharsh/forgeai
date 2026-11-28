@@ -1,0 +1,33 @@
+{
+  "purpose": "Provide lab safety information and order chemicals for research students in the Chemistry building",
+  "audience": "research students in the Chemistry building",
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "phrase": "explain lab safety procedures",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-2",
+      "phrase": "show PPE requirements",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-3",
+      "phrase": "show chemical storage limits",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-4",
+      "phrase": "show spill procedures",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-5",
+      "phrase": "place order for new chemicals",
+      "kind": "action"
+    }
+  ],
+  "tone": "informative",
+  "out_of_scope": []
+}

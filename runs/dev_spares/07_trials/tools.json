@@ -1,0 +1,22 @@
+[
+  {
+    "name": "calculator",
+    "decision": "kept (ablation inconclusive)",
+    "evidence": "removing it broke none of 1 tool cases"
+  },
+  {
+    "name": "csv_lookup",
+    "decision": "not attached",
+    "evidence": "no requirement needs it; tool-temptation cases passed 0/0"
+  },
+  {
+    "name": "current_date",
+    "decision": "not attached",
+    "evidence": "no requirement needs it; tool-temptation cases passed 0/0"
+  },
+  {
+    "name": "http_api",
+    "decision": "not attached",
+    "evidence": "no requirement needs it; tool-temptation cases passed 1/1"
+  }
+]

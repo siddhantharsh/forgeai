@@ -1,0 +1,57 @@
+[
+  {
+    "capability": {
+      "id": "CAP-1",
+      "phrase": "explain appointment policies",
+      "kind": "answer_from_docs"
+    },
+    "status": "partial",
+    "reason": "no user questions probed",
+    "questions": 0,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-2",
+      "phrase": "explain cancellation policies",
+      "kind": "answer_from_docs"
+    },
+    "status": "covered",
+    "reason": "2.5/4 user questions answerable from the documents",
+    "questions": 4,
+    "covered": 2
+  },
+  {
+    "capability": {
+      "id": "CAP-3",
+      "phrase": "explain fee policies",
+      "kind": "answer_from_docs"
+    },
+    "status": "missing",
+    "reason": "0.5/3 user questions answerable from the documents",
+    "questions": 3,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-4",
+      "phrase": "show opening hours of each department",
+      "kind": "lookup"
+    },
+    "status": "covered",
+    "reason": "lookup handled by a tool over document data",
+    "questions": 5,
+    "covered": 3
+  },
+  {
+    "capability": {
+      "id": "CAP-5",
+      "phrase": "book an appointment",
+      "kind": "action"
+    },
+    "status": "missing",
+    "reason": "action needs a live system, not documents",
+    "questions": 6,
+    "covered": 0
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "files": 1,
+  "documents_ingested": 1,
+  "chunks": 2,
+  "page_status": {
+    "ok": 1
+  },
+  "problems": [],
+  "hygiene": [
+    {
+      "kind": "pii",
+      "doc_id": "it-runbook",
+      "detail": "email",
+      "text": "servicedesk@brightwave.example"
+    }
+  ]
+}

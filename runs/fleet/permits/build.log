@@ -1,0 +1,3 @@
+[     0s] ForgeAI build · profile=fleet · unattended=True · docs=/home/sid/Projects/OceanAI/forgeai/fleet/permits/docs
+[     0s] ingest: 2 docs, 9 chunks, pages {'ok': 2}, 0 hygiene findings
+[    20s] ledger: 10 facts (9 quote-verified)

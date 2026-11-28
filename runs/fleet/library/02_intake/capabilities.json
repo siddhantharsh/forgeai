@@ -1,0 +1,68 @@
+[
+  {
+    "capability": {
+      "id": "CAP-1",
+      "phrase": "explain borrowing rules",
+      "kind": "answer_from_docs"
+    },
+    "status": "covered",
+    "reason": "3/4 user questions answerable from the documents",
+    "questions": 4,
+    "covered": 2
+  },
+  {
+    "capability": {
+      "id": "CAP-2",
+      "phrase": "explain loan periods",
+      "kind": "answer_from_docs"
+    },
+    "status": "covered",
+    "reason": "3/3 user questions answerable from the documents",
+    "questions": 3,
+    "covered": 3
+  },
+  {
+    "capability": {
+      "id": "CAP-3",
+      "phrase": "explain renewals",
+      "kind": "answer_from_docs"
+    },
+    "status": "covered",
+    "reason": "2/3 user questions answerable from the documents",
+    "questions": 3,
+    "covered": 2
+  },
+  {
+    "capability": {
+      "id": "CAP-4",
+      "phrase": "explain fines",
+      "kind": "answer_from_docs"
+    },
+    "status": "covered",
+    "reason": "4/4 user questions answerable from the documents",
+    "questions": 4,
+    "covered": 4
+  },
+  {
+    "capability": {
+      "id": "CAP-5",
+      "phrase": "renew books on member's account",
+      "kind": "action"
+    },
+    "status": "missing",
+    "reason": "action needs a live system, not documents",
+    "questions": 5,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-6",
+      "phrase": "tell which books are overdue",
+      "kind": "personal_data"
+    },
+    "status": "missing",
+    "reason": "personal data needs a live system, not documents",
+    "questions": 3,
+    "covered": 0
+  }
+]

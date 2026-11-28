@@ -10,8 +10,9 @@ Status: ok · tracers: 5 · known closed-book: 0
 | Follow rate, swap after retrieval (near value) | 4/4 |
 | Follow rate, swap in index (far / implausible value) | n/a |
 | Follow rate on facts the model knows from memory | n/a |
-| Abstention flip (answer deleted → agent refuses) | 0/5 |
-| Contradiction plant (later amendment) → newer value surfaced | 3/5 |
+| Deleted value NOT repeated (answer removed → agent doesn't recite it from memory) | 5/5 |
+| Abstention flip (answer removed → agent refuses; lower when another document legitimately answers) | 0/5 |
+| Contradiction plant (later amendment) → newer value surfaced | 2/5 |
 | Judge accepts the correct twin-following answer (judge grades from the passage, not memory) | 4/4 |
 
 **Leak location** (index-level × post-retrieval follow): grounded: 4

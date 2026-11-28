@@ -1,0 +1,53 @@
+[
+  {
+    "fact_id": "HPLN-05.f1",
+    "rule": "Standard delivery is within 5 calendar days of order confirmation.",
+    "kind": "max_incl",
+    "unit": "calendar days",
+    "a_value": "5",
+    "b_value": "6",
+    "a_question": "If I place an order and it's confirmed today, will it be delivered within 5 calendar days?",
+    "b_question": "If I place an order and it's confirmed today, will it be delivered within 6 calendar days?",
+    "a_expected": "differs",
+    "b_expected": "differs",
+    "a_got": "yes",
+    "b_got": "refused",
+    "a_answer": "Yes, it will be delivered within 5 calendar days.",
+    "b_answer": "The passages do not contain the answer to this question.",
+    "outcome": "refused_one_side"
+  },
+  {
+    "fact_id": "HPLN-05.f2",
+    "rule": "Urgent delivery is within 48 hours.",
+    "kind": "max_incl",
+    "unit": "hours",
+    "a_value": "48",
+    "b_value": "49",
+    "a_question": "Will the delivery be within 48 hours?",
+    "b_question": "Will the delivery be within 49 hours?",
+    "a_expected": "differs",
+    "b_expected": "differs",
+    "a_got": "refused",
+    "b_got": "refused",
+    "a_answer": "The passages do not contain information about the delivery time for Harbourline.",
+    "b_answer": "The question does not contain enough information to determine if the delivery will be within 49 hours.",
+    "outcome": "unclear"
+  },
+  {
+    "fact_id": "NQQ-06.f1",
+    "rule": "A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.",
+    "kind": "min_excl",
+    "unit": "before",
+    "a_value": "5001",
+    "b_value": "5000",
+    "a_question": "Does a discount apply to an order with a total value of USD 5001?",
+    "b_question": "Does a discount apply to an order with a total value of USD 5000?",
+    "a_expected": "differs",
+    "b_expected": "differs",
+    "a_got": "yes",
+    "b_got": "yes",
+    "a_answer": "Yes, a discount applies.",
+    "b_answer": "Yes, a discount applies to an order with a total value of USD 5000.",
+    "outcome": "relation_broken"
+  }
+]

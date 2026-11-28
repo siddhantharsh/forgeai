@@ -1,0 +1,186 @@
+[
+  {
+    "question": "what are the rules about cancelling an appointment?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "covered",
+    "chunk_ids": [
+      "PP-02"
+    ],
+    "answer": "Appointments must be cancelled at least 24 hours in advance. Late cancellations and missed appointments incur a fee of USD 40, but the fee is waived for patients under 18.",
+    "missing_info": ""
+  },
+  {
+    "question": "can i get a list of the clinics hours?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "covered",
+    "chunk_ids": [
+      "DHR-001",
+      "DHR-002",
+      "DHR-003",
+      "DHR-004"
+    ],
+    "answer": "The department hours are: laboratory (weekday: 07:00-15:00, saturday: closed, sunday: closed); general practice (weekday: 08:00-19:00, saturday: 09:00-13:00, sunday: closed); paediatrics (weekday: 09:00-17:00, saturday: 09:00-12:00, sunday: closed); and pharmacy (weekday: 08:00-20:00, saturday: 09:00-17:00, sunday: 10:00-14:00).",
+    "missing_info": ""
+  },
+  {
+    "question": "i have a dr appt on tuesday but now i cant make it, can i cancel and reschedule?",
+    "style": "situational",
+    "capability_id": "CAP-2",
+    "verdict": "partial",
+    "chunk_ids": [
+      "PP-02"
+    ],
+    "answer": "Appointments must be cancelled at least 24 hours in advance.",
+    "missing_info": "The provided text does not explicitly mention if you can reschedule, only the requirements for cancellation."
+  },
+  {
+    "question": "do u take insurance?",
+    "style": "vague",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided documents do not mention whether the clinic accepts insurance."
+  },
+  {
+    "question": "what are the fees for a first time patient?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "partial",
+    "chunk_ids": [
+      "PP-03"
+    ],
+    "answer": "A standard adult consultation costs USD 60 and a paediatric consultation costs USD 45.",
+    "missing_info": "The passages do not specify if there is a different fee specifically for first-time patients versus returning patients; they only list standard adult and paediatric consultation costs."
+  },
+  {
+    "question": "can u tell me what time the pharmacy is open?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "covered",
+    "chunk_ids": [
+      "DHR-003"
+    ],
+    "answer": "The pharmacy is open from 08:00-20:00 on weekdays, 09:00-17:00 on Saturdays, and 10:00-14:00 on Sundays.",
+    "missing_info": ""
+  },
+  {
+    "question": "can i get an appt with dr smith this week?",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided passages do not contain information regarding Dr. Smith's schedule or availability."
+  },
+  {
+    "question": "i dont know the doc i need to see, can u help me choose?",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided documents do not contain information to help the user choose a document; they only contain specific clinic policies and hours."
+  },
+  {
+    "question": "can i book an appt for my kid?",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided passages do not state whether appointments can be booked for children, although they do mention paediatric consultation fees and paediatric department hours."
+  },
+  {
+    "question": "can u book an appt online?",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided documents do not contain information regarding whether appointments can be booked online."
+  },
+  {
+    "question": "what time is the lab open?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "covered",
+    "chunk_ids": [
+      "DHR-004"
+    ],
+    "answer": "The laboratory is open from 07:00-15:00 on weekdays, and is closed on Saturday and Sunday.",
+    "missing_info": ""
+  },
+  {
+    "question": "what happens if i miss an appointment?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "covered",
+    "chunk_ids": [
+      "PP-02"
+    ],
+    "answer": "Late cancellations and missed appointments incur a fee of USD 40, though the fee is waived for patients under 18.",
+    "missing_info": ""
+  },
+  {
+    "question": "do u have any discounts for students?",
+    "style": "vague",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided documents do not contain information regarding student discounts."
+  },
+  {
+    "question": "i need to see a specialist, can u help me with that?",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided documents list hours for general practice, pharmacy, and paediatrics, but they do not contain information on how to see a specialist or provide a list of specialists available."
+  },
+  {
+    "question": "can i get a list of the doctors and their specialties?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided passages list departments (general practice, paediatrics, laboratory, pharmacy) but do not contain the names of individual doctors or their specific specialties."
+  },
+  {
+    "question": "can u book an appt for my mom?",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided passages do not contain information regarding the process for booking appointments or whether a user can book an appointment for someone else."
+  },
+  {
+    "question": "what are the rules for cancelling an appt if its an emergency?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided text does not specify any rules or exceptions for cancelling an appointment in the event of an emergency."
+  },
+  {
+    "question": "can i book an appt on sunday?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "partial",
+    "chunk_ids": [
+      "DHR-001",
+      "DHR-002",
+      "DHR-003",
+      "DHR-004"
+    ],
+    "answer": "It depends on the department: laboratory, general practice, and paediatrics are closed on Sundays, but the pharmacy is open from 10:00-14:00.",
+    "missing_info": ""
+  }
+]

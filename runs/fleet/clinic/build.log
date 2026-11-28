@@ -1,0 +1,11 @@
+[     0s] ForgeAI build · profile=fleet · unattended=True · docs=/home/sid/Projects/OceanAI/forgeai/fleet/clinic/docs
+[     0s] ingest: 2 docs, 9 chunks, pages {'ok': 2}, 0 hygiene findings
+[     3s] ledger: 11 facts (11 quote-verified)
+[    27s] intake: 5 capabilities requested; doc-blind user questions: 18 (5 covered / 3 partial / 10 missing)
+[    27s]   partial  explain appointment policies  (no user questions probed)
+[    27s]   covered  explain cancellation policies  (2.5/4 user questions answerable from the documents)
+[    27s]   missing  explain fee policies  (0.5/3 user questions answerable from the documents)
+[    27s]   covered  show opening hours of each department  (lookup handled by a tool over document data)
+[    27s]   missing  book an appointment  (action needs a live system, not documents)
+[    27s] requirements: 11 (3 must-answer, 6 must-refuse); questions asked: 3; assumptions: 3
+[    27s] agent v0: 19 prompt bullets (2555 chars), tools proposed: ['csv_lookup']

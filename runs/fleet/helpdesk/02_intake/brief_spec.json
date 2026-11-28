@@ -1,0 +1,33 @@
+{
+  "purpose": "Build an IT helpdesk assistant for employees of Brightwave Analytics",
+  "audience": "employees of Brightwave Analytics",
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "phrase": "explain password rules",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-2",
+      "phrase": "explain MFA rules",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-3",
+      "phrase": "explain VPN rules",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-4",
+      "phrase": "explain support response times",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-5",
+      "phrase": "reset my password",
+      "kind": "action"
+    }
+  ],
+  "tone": "helpful and professional",
+  "out_of_scope": []
+}

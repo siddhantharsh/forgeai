@@ -1,0 +1,11 @@
+[     0s] ForgeAI build · profile=fleet · unattended=True · docs=/home/sid/Projects/OceanAI/forgeai/fleet/labsafety/docs
+[     0s] ingest: 1 docs, 5 chunks, pages {'ok': 1}, 0 hygiene findings
+[     5s] ledger: 10 facts (10 quote-verified)
+[    31s] intake: 5 capabilities requested; doc-blind user questions: 18 (3 covered / 6 partial / 9 missing)
+[    31s]   partial  explain lab safety procedures  (1/3 user questions answerable from the documents)
+[    31s]   partial  show PPE requirements  (1/3 user questions answerable from the documents)
+[    31s]   partial  show chemical storage limits  (1/4 user questions answerable from the documents)
+[    31s]   covered  show spill procedures  (2.5/3 user questions answerable from the documents)
+[    31s]   missing  place order for new chemicals  (action needs a live system, not documents)
+[    31s] requirements: 11 (4 must-answer, 5 must-refuse); questions asked: 2; assumptions: 2
+[    31s] agent v0: 17 prompt bullets (2273 chars), tools proposed: none

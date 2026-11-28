@@ -1,0 +1,1 @@
+We need an assistant for residents of Riverton Municipality that explains when a building permit is needed, how much it costs and how long approval takes, and calculates the permit fee for their project. It should also tell residents the status of their permit application.

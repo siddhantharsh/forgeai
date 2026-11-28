@@ -49,3 +49,8 @@
 [   174s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
 [   174s] diagnoser calibration on saboteur failures: 14/26 correct
 [   180s] thymus: 6 known-good answers; false alarms none; suspect gold []
+[   201s] leak trap: {'n': 5, 'known_closed_book': 0, 'follow_index_near': [4, 4], 'follow_post_near': [4, 4], 'follow_index_far': [0, 0], 'follow_on_known_facts': [0, 0], 'abstention_flip': [0, 5], 'deleted_value_not_repeated': [5, 5], 'leak_location': {'grounded': 4}, 'judge_accepts_twin_answers': [4, 4], 'conflict_surfaced': [2, 5], 'status': 'ok'}
+[   207s] mirror: {'pairs': 3, 'consistent': 0, 'decided': 2, 'outcomes': {'refused_one_side': 1, 'unclear': 1, 'relation_broken': 1}}
+[   221s] open water v0: 2 confirmed failures in 12 attacks
+[   265s] sister ship: self-reported [12, 13] vs controlled [18, 29]; twin follow [3, 3]
+[   270s] optimizer: noise floor 0 flips / 8 re-run cases; integrity v0 {'twin_follow': 3}

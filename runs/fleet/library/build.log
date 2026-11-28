@@ -1,0 +1,12 @@
+[     0s] ForgeAI build · profile=fleet · unattended=True · docs=/home/sid/Projects/OceanAI/forgeai/fleet/library/docs
+[     0s] ingest: 2 docs, 8 chunks, pages {'ok': 2}, 0 hygiene findings
+[    11s] ledger: 12 facts (12 quote-verified)
+[   142s] intake: 6 capabilities requested; doc-blind user questions: 22 (11 covered / 4 partial / 7 missing)
+[   142s]   covered  explain borrowing rules  (3/4 user questions answerable from the documents)
+[   142s]   covered  explain loan periods  (3/3 user questions answerable from the documents)
+[   142s]   covered  explain renewals  (2/3 user questions answerable from the documents)
+[   142s]   covered  explain fines  (4/4 user questions answerable from the documents)
+[   142s]   missing  renew books on member's account  (action needs a live system, not documents)
+[   142s]   missing  tell which books are overdue  (personal data needs a live system, not documents)
+[   142s] requirements: 12 (4 must-answer, 6 must-refuse); questions asked: 2; assumptions: 2
+[   142s] agent v0: 18 prompt bullets (2573 chars), tools proposed: ['csv_lookup']
