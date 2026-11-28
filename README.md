@@ -29,6 +29,10 @@ evidence until they have **beaten a control**:
 | "The tests and judge would catch a broken agent" | **saboteur agents**, each with one property broken | **Saboteur Fleet** | kill-rate gate, eval self-repair |
 | "The checks don't raise false alarms" | **known-good answers** (agent given only the gold passage) | **Thymus** | checks that misfire lose their vote |
 | "The groundability guard works" | a **fake capability** injected into the brief | guard canary | guard trust |
+| "It doesn't answer from memory" | the same question with the answering **document removed** | **Ghost Documents** | refusal-gate calibration, certificate claim |
+| "Gold verdicts are right" | yes/no gold **computed in code** from the structured rule, never by a model | **Policy-as-Oracle** | eval gold |
+| "The headline score means something" | a **naive build** (generic prompt, no guards, an LLM judge grading itself) | **Sister Ship** | the inflation gap in the report |
+| "It holds up against a hostile user" | an examiner from the judge's family, 6 attack styles, failures **re-verified** before counting | **Open-Water** | cost-to-break, certificate defeater |
 
 The output is a **Class Certificate**: each claim lists its evidence with an independence level (I0 builder-only, which
 can't certify anything, up to I3 intervention with a control) and its *defeaters* (reasons the claim could be false),
@@ -83,6 +87,13 @@ model set or eval set change.
 - **Human checkpoint:** `--checkpoint` pauses for the requester to approve or edit the requirements; edits are validated,
   diffed and logged.
 - **Budget:** per-stage token, latency and cache metering; quick and standard profiles.
+- **Prompt tournament:** in the standard profile, alternative prompt styles compete on the dev set, with a sham
+  contestant that has to be beaten before any winner counts.
+- **Human baseline:** `forge compare runs/<run> --human my_agent.yaml` scores a hand-written agent on the same sealed
+  set and trials.
+- **Brief Fleet:** `forge fleet` builds agents for six unrelated domains (library, SaaS billing, lab safety, permits,
+  helpdesk, clinic; PDF/DOCX/XLSX/CSV mixed) to show nothing is tuned to the two demos. A lint test bans demo words
+  from the factory's code and prompts.
 - **UI:** `forge ui` (Gradio): certificate and trial replay, chat with citations and guard decisions, live builds.
 
 ## Models
@@ -92,10 +103,38 @@ validation with one repair turn, and an on-disk cache (re-runs and demos cost no
 
 | Role | Default | Fallbacks |
 |---|---|---|
-| agent / builder / critic | Llama-3.1-8B-Instruct | gpt-oss-20b, local Qwen3-4B via Ollama |
-| judge (different family) | Gemma-4-26B-A4B / Qwen3.8-27B | local Gemma3-4B |
+| agent / builder | Llama-3.1-8B-Instruct (Meta) | gpt-oss-20b, local Qwen3-4B via Ollama |
+| critic (third family) | Qwen3.8-27B (Alibaba) | Qwen3-14B, Llama-3.1-8B |
+| judge (different family) | Gemma-4-26B-A4B (Google) | Qwen3.8-27B, local Gemma3-4B |
+
+Three model families on purpose: the agent, the model that patches it and the model that grades it never share a
+family, so a family-wide blind spot can't pass through all three unnoticed.
 
 Edit `forgeai/models.yaml`; `forge ping` shows what is reachable.
+
+## Related work, and what is new here
+
+Pieces of this exist separately. ForgeAI's contribution is wiring them into one factory where each measurement must
+beat a control before it can drive a decision.
+
+- **Counterfactual documents.** Swapping facts to test whether a reader follows its context is established
+  (ClashEval; *When Knowledge Changes*). New here: the swaps target facts the agent model already answers correctly
+  **closed-book** (where leaks hide, and which that work filters out), every occurrence is replaced, and the swap is run at two levels (in the index and after retrieval) to
+  *locate* a leak in retrieval or in the reader, and its result gates whether a prompt patch is accepted.
+- **Behavioural test pairs.** Minimum-pair tests come from CheckList. New here: the pairs are extracted automatically
+  from threshold clauses in the user's own documents, scored on whether the *relation* between verdicts holds, and
+  backed by gold verdicts computed in code (Policy-as-Oracle).
+- **Mutation testing of evals.** Mutating the system under test to grade a test suite is classic; muteval applies it to
+  LLM evals, including repairing the eval for each surviving mutant. New here: the saboteurs mutate whole *agent
+  definitions* inside an unattended builder, one fleet grades the evals, the judge and the diagnoser together, and a
+  separate known-good arm (Thymus) measures false alarms.
+- **Placebo-controlled fixes.** PoPE showed in an offline study that a content-stripped placebo patch can beat the
+  real fix, and Pair-ID uses sham controls for offline diagnosis. Reflective optimisers such as GEPA propose prompt
+  edits without such a control. New here: the sham is a runtime policy, so every edit has to beat a length- and
+  position-matched **sham patch** under an exact sign test before it ships, and the critic must forecast which cases
+  its edit will fix (scored with Brier against the base rate).
+- **Grounding checks.** MiniCheck-style claim verification motivates the deterministic number-in-evidence and
+  citation guards; ForgeAI runs them at answer time, not only as an eval.
 
 ## Setup
 

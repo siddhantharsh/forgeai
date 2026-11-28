@@ -284,9 +284,9 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
         if not clusters:
             log(f"iter {it}: only flaky failures; nothing to fix")
             break
-        # target the largest cluster not already rejected twice
+        # target the largest cluster not tried yet; a rejected cluster goes to the back of the queue
         tried = Counter(r.category for r in records if r.decision == "rejected")
-        ranked = sorted(clusters.items(), key=lambda kv: (tried[kv[0]] >= 2, -len(kv[1])))
+        ranked = sorted(clusters.items(), key=lambda kv: (tried[kv[0]], -len(kv[1])))
         cat, members = ranked[0]
         rules = cur.prompt.render()
         reqs = "\n".join(f"{r.id}: {r.text}" for r in req.requirements)
@@ -326,19 +326,22 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
             records.append(rec)
             log(f"iter {it}: {cat}: no candidate passed lint: {rec.lint}")
             rejections_in_row += 1
-            if rejections_in_row >= 2:
-                break
             continue
-        # evaluate candidates on the targeted cases first; keep the one that fixes most targeted cases
+        # screen candidates on the targeted cases plus a same-type sample of currently passing cases (collateral damage)
         if len(cands_p) > 1:
             tgt = [by_id[c] for c in rec.targeted]
+            ctypes = {c.category for c in tgt} | {"unanswerable", "out_of_scope"}
+            guard = [c for c in dev if cur_res.passed(c.id) and c.category in ctypes][:6]
             scored = []
             for pp in cands_p:
-                rr = run_cases(apply_patch(cur, pp), corpus, tgt, gw, label="cand", stage="optimizer", cache_tag=f"cand-{it}-{hash(pp.model_dump_json()) % 10**8}", today=today)
-                scored.append((sum(rr.passed(c.id) for c in tgt), -len(pp.model_dump_json()), pp))
-            scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-            patch = scored[0][2]
-            rec.lint.append(f"best of {len(cands_p)} candidates fixed {scored[0][0]}/{len(tgt)} targeted (others: {[s[0] for s in scored[1:]]})")
+                rr = run_cases(apply_patch(cur, pp), corpus, tgt + guard, gw, label="cand", stage="optimizer", cache_tag=f"cand-{it}-{hash(pp.model_dump_json()) % 10**8}", today=today)
+                fx = sum(rr.passed(c.id) for c in tgt)
+                br = sum(not rr.passed(c.id) for c in guard)
+                scored.append((fx - br, fx, -len(pp.model_dump_json()), pp, br))
+            scored.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+            patch = scored[0][3]
+            rec.lint.append(f"best of {len(cands_p)} candidates: fixed {scored[0][1]}/{len(tgt)} targeted, broke {scored[0][4]}/{len(guard)} "
+                            f"passing same-type cases (others net: {[s_[0] for s_ in scored[1:]]})")
         else:
             patch = cands_p[0]
         rec.rationale = patch.rationale
@@ -359,8 +362,10 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
                          "answerable_before": ans_rec(cur_res), "answerable_after": ans_rec(real),
                          "user_view_before": uv(cur_res), "user_view_after": uv(real)}
         gate_fail = []
-        if not targeted_fixed:
-            gate_fail.append("fixed none of the targeted cases")
+        # the gate asks for a net gain; whether the gain is the patch's doing is the sham arm's job, not the gate's
+        if len(fixed) <= len(broke):
+            gate_fail.append(f"no net gain on dev (fixed {len(fixed)}, broke {len(broke)})"
+                             + ("" if targeted_fixed else "; fixed none of the targeted cases"))
         if len(broke) > 1:
             gate_fail.append(f"broke {len(broke)} passing cases")
         if ans_rec(real) < ans_rec(cur_res) - (0 if len(broke) <= 1 else 0):
@@ -384,8 +389,6 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
             records.append(rec)
             log(f"iter {it}: {cat} patch rejected at gate: {gate_fail}")
             rejections_in_row += 1
-            if rejections_in_row >= 2:
-                break
             continue
 
         # SHAM ARM (only for gate-passing patches)
@@ -410,8 +413,6 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
             records.append(rec)
             log(f"iter {it}: {cat} patch REJECTED by sham arm ({wins}-{losses}, p={p})")
             rejections_in_row += 1
-            if rejections_in_row >= 2:
-                break
             continue
         rec.decision = "accepted"
         rec.reason = f"beat sham {wins}-{losses} (p={p}); fixed {fixed}; broke {broke}" + (
