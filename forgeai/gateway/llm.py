@@ -235,7 +235,7 @@ class Gateway:
     ) -> LLMResult:
         msgs = [dict(m) for m in messages]
         if schema is not None:
-            hint = _schema_hint(schema)
+            hint = getattr(schema, "__prompt_hint__", None) or _schema_hint(schema)
             if msgs and msgs[0]["role"] == "system":
                 msgs[0]["content"] = msgs[0]["content"] + "\n\n" + hint
             else:

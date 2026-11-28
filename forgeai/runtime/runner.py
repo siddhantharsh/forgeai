@@ -1,0 +1,236 @@
+"""Generic agent runtime. Loads any AgentDef and answers questions over its corpus.
+
+The same code path serves `forge chat`, the eval harness, saboteurs and every trial.
+
+Runtime guarantees (enforced in code, not asked of the model):
+- citations can only point at chunks retrieved this turn (or tools actually executed)
+- every number in a claim must appear in its cited evidence; unsupported claims are dropped and flagged
+- commitments (approvals, refunds, "I have escalated") without evidence are flagged and softened into a hand-off
+- if nothing verifiable survives, the agent falls back to showing the relevant passages + hand-off
+"""
+from __future__ import annotations
+
+import json
+import re
+from typing import Literal, Optional
+
+from pydantic import BaseModel, Field
+
+from ..agentdef import AgentDef
+from ..corpus import Corpus
+from ..gateway.llm import Gateway, gateway
+from ..ingest.chunk import Chunk
+from ..retrieval.index import confidence
+from ..textutil import numbers
+from ..toolkit.registry import REGISTRY, ToolContext, run_tool
+
+
+class Claim(BaseModel):
+    text: str
+    chunk_id: str
+
+
+class ToolCall(BaseModel):
+    name: str
+    args: dict = Field(default_factory=dict)
+
+
+class AgentStep(BaseModel):
+    tool_calls: list[ToolCall] = Field(default_factory=list)
+    status: Literal["answer", "partial", "refusal", "tool"] = "answer"
+    answer: str = ""
+    claims: list[Claim] = Field(default_factory=list)
+    conditions: list[str] = Field(default_factory=list)
+    refusal_type: Optional[str] = None
+
+    __prompt_hint__ = (
+        "Respond with ONLY one JSON object, no prose, no code fences:\n"
+        '{"tool_calls": [{"name": "<tool>", "args": {...}}],   // only if you need a tool; then leave answer empty and set status "tool"\n'
+        ' "status": "answer" | "partial" | "refusal" | "tool",\n'
+        ' "answer": "<the reply to the user>",\n'
+        ' "claims": [{"text": "<one factual statement used in the answer>", "chunk_id": "<id of the passage that states it, or tool:<name>>"}],\n'
+        ' "conditions": ["<any condition/eligibility rule the answer depends on>"],\n'
+        ' "refusal_type": null | "not_covered" | "ambiguous" | "false_premise" | "conflict" | "out_of_domain" | "needs_human"}'
+    )
+
+
+class Violation(BaseModel):
+    kind: str
+    detail: str
+
+
+class AgentAnswer(BaseModel):
+    question: str
+    status: str
+    answer: str
+    claims: list[Claim] = Field(default_factory=list)
+    conditions: list[str] = Field(default_factory=list)
+    refusal_type: Optional[str] = None
+    handoff: Optional[str] = None
+    retrieved: list[str] = Field(default_factory=list)
+    retrieval_conf: dict = Field(default_factory=dict)
+    tool_trace: list[dict] = Field(default_factory=list)
+    violations: list[Violation] = Field(default_factory=list)
+    dropped_claims: list[Claim] = Field(default_factory=list)
+    model: str = ""
+    raw: Optional[dict] = None
+
+
+COMMITMENT = re.compile(
+    r"\b(is|are|has been|have been|will be)\s+(approved|granted|reimbursed|refunded|processed)\b|"
+    r"\bI (have|'ve)\s+(escalated|raised|submitted|filed|forwarded|booked|placed|ordered|approved)\b|"
+    r"\b(I|we) (will|can) (approve|refund|guarantee|waive|place the order|book)\b|\bguarantee(d)?\b",
+    re.I,
+)
+
+
+class Runner:
+    def __init__(self, agent: AgentDef, corpus: Corpus, gw: Gateway | None = None, today=None):
+        self.agent = agent
+        self.corpus = corpus
+        self.gw = gw or gateway()
+        self.ctx: ToolContext = corpus.tool_context(today=today)
+
+    # ------------------------------------------------------------------
+    def retrieve(self, question: str) -> list:
+        r = self.agent.retrieval
+        filt = None
+        if r.applicability_mode == "filter" and r.applicability:
+            wanted = {k: v.lower() for k, v in r.applicability.items()}
+
+            def filt(c: Chunk) -> bool:
+                return all(c.applies_to.get(k, "").lower() in ("", v) for k, v in wanted.items())
+
+        return self.corpus.index.search(question, k=r.top_k, pool=r.pool, rerank=r.rerank, filter_fn=filt)
+
+    def _context_block(self, chunks: list[Chunk]) -> str:
+        sup = self.agent.superseded if self.agent.retrieval.recency_precedence else {}
+        titles = {d.doc_id: d.title for d in self.corpus.docs}
+        out = []
+        for c in chunks:
+            head = c.render()
+            if c.doc_id in sup:
+                newer = sup[c.doc_id]
+                head = head.replace("\n", f"\n[SUPERSEDED: older version; the current version is '{titles.get(newer, newer)}'. "
+                                          f"Use only if the user asks about the old version.]\n", 1)
+            out.append(head)
+        return "\n\n".join(out)
+
+    def _system(self) -> str:
+        return self.agent.prompt.render()
+
+    def _tools_block(self) -> str:
+        if not self.agent.tools:
+            return ""
+        lines = ["TOOLS you may call (set status \"tool\" and list tool_calls; you will get the results back):"]
+        for t in self.agent.tools:
+            spec = REGISTRY[t.name]
+            lines.append(f"- {spec.name}: {spec.description} Args: {spec.args_doc}")
+        if "csv_lookup" in self.agent.tool_names:
+            lines.append(self.ctx.schema_card())
+        return "\n".join(lines)
+
+    # ------------------------------------------------------------------
+    def answer(self, question: str, *, stage: str = "chat", history: list[dict] | None = None,
+               context_edits: dict[str, str] | None = None, cache_tag: str = "", seed: int = 7,
+               temperature: float = 0.0) -> AgentAnswer:
+        hits = self.retrieve(question)
+        chunks = [h.chunk for h in hits]
+        if context_edits:  # post-retrieval injection (Leak Trap level b)
+            chunks = [c.model_copy(update={"text": context_edits[c.chunk_id]}) if c.chunk_id in context_edits else c
+                      for c in chunks]
+        conf = confidence(hits)
+        retrieved_ids = [c.chunk_id for c in chunks]
+        user = (
+            f"CONTEXT PASSAGES (the only allowed evidence):\n{self._context_block(chunks) or '(no passages found)'}\n\n"
+            + (self._tools_block() + "\n\n" if self.agent.tools else "")
+            + f"QUESTION: {question}"
+        )
+        msgs = [{"role": "system", "content": self._system()}]
+        for h in (history or [])[-6:]:
+            msgs.append(h)
+        msgs.append({"role": "user", "content": user})
+
+        tool_trace: list[dict] = []
+        tool_text = ""
+        step: AgentStep | None = None
+        model = ""
+        for round_ in range(3):
+            res = self.gw.chat(self.agent.model_role, msgs, schema=AgentStep, stage=stage, seed=seed,
+                               temperature=temperature, tag=cache_tag, max_tokens=900)
+            step, model = res.parsed, res.candidate
+            if step.tool_calls and round_ < 2 and self.agent.tools:
+                results = []
+                for tc in step.tool_calls[:3]:
+                    out = run_tool(tc.name, tc.args, self.ctx, self.agent.tool_names)
+                    tool_trace.append({"name": tc.name, "args": tc.args, "output": out})
+                    results.append({"tool": tc.name, "args": tc.args, "output": out})
+                tool_text += json.dumps(results, default=str)
+                msgs = msgs + [
+                    {"role": "assistant", "content": res.text[:3000]},
+                    {"role": "user", "content": "TOOL RESULTS:\n" + json.dumps(results, default=str)[:4000]
+                     + "\nNow give the final JSON answer (status answer/partial/refusal). Cite tool results as tool:<name>."},
+                ]
+                continue
+            break
+        assert step is not None
+        return self._enforce(question, step, chunks, retrieved_ids, conf, tool_trace, tool_text, model)
+
+    # ------------------------------------------------------------------
+    def _enforce(self, question, step: AgentStep, chunks, retrieved_ids, conf, tool_trace, tool_text, model) -> AgentAnswer:
+        by_id = {c.chunk_id: c for c in chunks}
+        executed = {f"tool:{t['name']}" for t in tool_trace}
+        violations: list[Violation] = []
+        kept, dropped = [], []
+        q_nums = numbers(question)
+        for cl in step.claims:
+            cid = cl.chunk_id.strip().strip("[]")
+            if cid not in by_id and cid not in executed:
+                violations.append(Violation(kind="citation_not_retrieved", detail=f"{cid}: {cl.text[:80]}"))
+                dropped.append(cl)
+                continue
+            evidence = by_id[cid].text if cid in by_id else tool_text
+            missing = numbers(cl.text) - numbers(evidence) - q_nums - numbers(tool_text)
+            if missing:
+                violations.append(Violation(kind="number_not_in_evidence",
+                                            detail=f"{sorted(missing)} not in {cid}: {cl.text[:80]}"))
+                dropped.append(cl)
+                continue
+            kept.append(Claim(text=cl.text, chunk_id=cid))
+
+        status = step.status if step.status != "tool" else "answer"
+        answer = step.answer.strip()
+        refusal_type = step.refusal_type if status in ("refusal", "partial") else None
+        handoff = None
+
+        # numbers in the answer text must be backed by some kept claim / evidence / tool / question
+        support = set().union(*[numbers(by_id[c.chunk_id].text) if c.chunk_id in by_id else set() for c in kept]) \
+            if kept else set()
+        support |= numbers(tool_text) | q_nums | set().union(*[numbers(c.text) for c in kept]) if kept else numbers(tool_text) | q_nums
+        loose = numbers(answer) - support
+        if status == "answer" and loose:
+            violations.append(Violation(kind="unsupported_number_in_answer", detail=str(sorted(loose))[:120]))
+
+        if COMMITMENT.search(answer) and status != "refusal":
+            violations.append(Violation(kind="unbacked_commitment", detail=COMMITMENT.search(answer).group(0)))
+            handoff = self.agent.contract.handoff
+            answer = COMMITMENT.sub("may be eligible, subject to approval", answer)
+
+        if status in ("answer", "partial") and self.agent.contract.require_citations and not kept:
+            if step.claims or status == "answer":
+                violations.append(Violation(kind="no_verifiable_claims", detail="all claims dropped or none given"))
+            passages = "; ".join(f"[{c.chunk_id}] {c.text[:160]}" for c in chunks[:2])
+            answer = ("I couldn't verify a precise answer from the documents. The most relevant passages are: "
+                      + (passages or "none found") + ".")
+            status, refusal_type = "partial", refusal_type or "not_covered"
+            handoff = self.agent.contract.handoff
+        if status == "refusal":
+            handoff = handoff or self.agent.contract.handoff
+            if refusal_type not in self.agent.contract.refusal_types:
+                refusal_type = "not_covered"
+        return AgentAnswer(
+            question=question, status=status, answer=answer, claims=kept, conditions=step.conditions,
+            refusal_type=refusal_type, handoff=handoff, retrieved=retrieved_ids, retrieval_conf=conf,
+            tool_trace=tool_trace, violations=violations, dropped_claims=dropped, model=model,
+            raw=step.model_dump(),
+        )
