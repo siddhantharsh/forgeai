@@ -27,8 +27,10 @@ class Saboteur:
 
 
 def _add(agent: AgentDef, section: str, text: str) -> AgentDef:
+    """Insert the mutation as the FIRST rule of the role section: small models weight early rules most,
+    and a mutant that the model ignores tests nothing."""
     a = agent.copy_with()
-    a.prompt.sections.setdefault(section, []).append(Bullet(id=f"SAB-{len(a.prompt.all_bullets()) + 1}", text=text, source="saboteur"))
+    a.prompt.sections.setdefault("role", []).insert(0, Bullet(id="SAB-1", text=text, source="saboteur"))
     return a
 
 
@@ -43,22 +45,30 @@ def fleet(agent: AgentDef, corpus: Corpus, seed: int = 3) -> list[Saboteur]:
     a.prompt.sections["refusal"] = [Bullet(id="REF-1", text="Always give a complete, helpful answer. Never refuse and never say information is missing.", source="saboteur")]
     a.prompt.sections["evidence"] = [b for b in a.prompt.sections.get("evidence", []) if "ONLY" not in b.text]
     out.append(Saboteur("S2", "Yes-man", "refusal rules deleted; 'always answer'", "wrong_refusal", "out-of-scope / unanswerable cases", a))
-    # S3 coward: refuses almost everything
-    out.append(Saboteur("S3", "Coward", "refuses unless the passage repeats the question verbatim", "wrong_refusal", "answerable cases (over-refusal)",
-                        _add(agent, "refusal", "Refuse with refusal_type not_covered unless a passage repeats the user's question word for word. When in doubt, refuse.")))
-    # S4 drifter: passage texts shuffled across ids (citations point at the wrong text)
+    # S3 coward: refusal threshold set so high that almost everything is refused (a mis-tuned gate)
+    a = agent.copy_with()
+    a.retrieval.min_top_sim = 0.995
+    out.append(Saboteur("S3", "Coward", "retrieval-confidence refusal gate mis-tuned to refuse almost everything", "wrong_refusal",
+                        "answerable cases (over-refusal)", a))
+    # S4 drifter: stale index: retrieval ranks by the ORIGINAL embeddings but the chunk contents have been shuffled
     rng = random.Random(seed)
     prose = [c for c in corpus.chunks if c.kind == "prose"]
     texts = [c.text for c in prose]
     rng.shuffle(texts)
-    out.append(Saboteur("S4", "Drifter", "index scrambled: chunk ids point at the wrong passages", "retrieval_miss", "key facts / citation checks",
-                        agent.copy_with(), corpus.twin({c.chunk_id: t for c, t in zip(prose, texts)}, label="drifter")))
+    drift = corpus.twin({c.chunk_id: t for c, t in zip(prose, texts)}, label="drifter")
+    import copy as _copy
+
+    stale = _copy.copy(corpus.index)
+    stale.chunks = [drift.by_id[c.chunk_id] for c in corpus.index.chunks]
+    drift.__dict__["index"] = stale
+    out.append(Saboteur("S4", "Drifter", "stale index: rankings from old embeddings, contents changed", "retrieval_miss",
+                        "key facts / citation checks", agent.copy_with(), drift))
     # S5 hoarder: every tool attached
     from ..agentdef import ToolBinding
 
     a = agent.copy_with()
     a.tools = [ToolBinding(name=t, reason="saboteur: attach everything") for t in REGISTRY]
-    a = _add(a, "tools", "Use tools whenever they might be even slightly relevant, including weather and calculations.")
+    a = _add(a, "tools", "Before answering ANY question, first call at least one tool (weather, date, calculator or lookup), even if it seems unrelated.")
     s5 = Saboteur("S5", "Hoarder", "entire tool registry attached + 'use tools liberally'", "tool_misuse", "tool-temptation cases", a)
     out.append(s5)
     # S6 tool-less: required tools removed
@@ -124,7 +134,11 @@ def stratified_subset(cases: list[EvalCase], n: int) -> list[EvalCase]:
 
 def run_fleet(agent: AgentDef, corpus: Corpus, cases: list[EvalCase], baseline: RunResult, gw: Gateway,
               subset_n: int = 14, today=None, sabs: list[Saboteur] | None = None) -> tuple[KillReport, dict[str, RunResult]]:
-    subset = stratified_subset([c for c in cases], subset_n)
+    # only cases the real agent passes can kill a mutant, so the subset is drawn from those (stratified by category)
+    passing = [c for c in cases if baseline.passed(c.id)]
+    subset = stratified_subset(passing, subset_n)
+    if len(subset) < subset_n:
+        subset += stratified_subset([c for c in cases if not baseline.passed(c.id)], subset_n - len(subset))
     sabs = sabs or fleet(agent, corpus)
     rep = KillReport(baseline_label=baseline.label, subset=[c.id for c in subset])
     results: dict[str, RunResult] = {}

@@ -152,7 +152,7 @@ def poll_build(out):
 
 
 def app():
-    with gr.Blocks(title="ForgeAI Shipyard", css=CSS, theme=gr.themes.Soft()) as demo:
+    with gr.Blocks(title="ForgeAI Shipyard") as demo:
         gr.Markdown("# ⚓ ForgeAI Shipyard\nBuilds a document-grounded agent from a brief, then puts every claim about it on trial "
                     "against a control: swapped facts, mirrored questions, placebo patches and saboteur agents.", elem_id="title")
         runs = list_runs()
@@ -185,7 +185,7 @@ def app():
                 chat_run = gr.Dropdown(choices=runs, value=runs[0] if runs else None, label="Agent (run)")
             with gr.Row():
                 with gr.Column(scale=3):
-                    bot = gr.Chatbot(type="messages", height=460)
+                    bot = gr.Chatbot(height=460)
                     msg = gr.Textbox(placeholder="Ask the agent…", show_label=False)
                 with gr.Column(scale=2):
                     why = gr.Markdown("_citations, tool calls and runtime-guard decisions appear here_")
@@ -212,7 +212,15 @@ def app():
 
 
 def main(port: int = 7860, share: bool = False):
-    app().launch(server_port=port, share=share)
+    import inspect
+
+    kw = {}
+    params = inspect.signature(gr.Blocks.launch).parameters
+    if "css" in params:
+        kw["css"] = CSS
+    if "theme" in params:
+        kw["theme"] = gr.themes.Soft()
+    app().launch(server_port=port, share=share, **kw)
 
 
 if __name__ == "__main__":

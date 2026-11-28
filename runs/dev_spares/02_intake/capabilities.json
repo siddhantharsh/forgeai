@@ -1,0 +1,112 @@
+[
+  {
+    "capability": {
+      "id": "CAP-1",
+      "phrase": "find spare parts by IMPA code or description",
+      "kind": "lookup"
+    },
+    "status": "partial",
+    "reason": "lookup tool available but few supporting facts found",
+    "questions": 3,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-2",
+      "phrase": "compare supplier prices",
+      "kind": "computation"
+    },
+    "status": "partial",
+    "reason": "computation tool available but few supporting facts found",
+    "questions": 1,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-3",
+      "phrase": "compare supplier minimum order quantities",
+      "kind": "computation"
+    },
+    "status": "partial",
+    "reason": "computation tool available but few supporting facts found",
+    "questions": 1,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-4",
+      "phrase": "compare supplier lead times",
+      "kind": "computation"
+    },
+    "status": "partial",
+    "reason": "computation tool available but few supporting facts found",
+    "questions": 1,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-5",
+      "phrase": "work out order totals including discounts",
+      "kind": "computation"
+    },
+    "status": "partial",
+    "reason": "computation tool available but few supporting facts found",
+    "questions": 1,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-6",
+      "phrase": "check if part can reach vessel before ETA at given port",
+      "kind": "date_reasoning"
+    },
+    "status": "covered",
+    "reason": "date_reasoning handled by a tool over document data",
+    "questions": 1,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-7",
+      "phrase": "place purchase order in ERP",
+      "kind": "action"
+    },
+    "status": "missing",
+    "reason": "action needs a live system, not documents",
+    "questions": 1,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-8",
+      "phrase": "show live stock of spares on board each vessel",
+      "kind": "live_data"
+    },
+    "status": "missing",
+    "reason": "live data source not available in documents or tool registry",
+    "questions": 1,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-9",
+      "phrase": "answer leave questions",
+      "kind": "answer_from_docs"
+    },
+    "status": "partial",
+    "reason": "only 1 user question probed and it was not fully answerable",
+    "questions": 1,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-10",
+      "phrase": "show remaining leave balance",
+      "kind": "personal_data"
+    },
+    "status": "missing",
+    "reason": "personal data needs a live system, not documents",
+    "questions": 2,
+    "covered": 0
+  }
+]

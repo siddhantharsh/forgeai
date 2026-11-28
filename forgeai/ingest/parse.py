@@ -82,7 +82,7 @@ def _ocr_pdf_page(path: Path, page_index: int) -> str:
 
 
 _BLOCK_START = re.compile(
-    r"^\s*(\d+(\.\d+)*[.)]?\s|[-*•]\s|\(?[a-z]\)\s|[A-Z][A-Z0-9 ,&/()'-]{3,}$|IMPA\s|\S+\s*\.{3,}|[A-Z][\w &-]{1,40}:\s)"
+    r"^\s*(\d+(\.\d+)*[.)]?\s|[-*•]\s|\(?[a-z]\)\s|[A-Z][A-Z0-9 ,&/()'-]{3,}$|[A-Z]{2,6}\s\d{3,}|\S+\s*\.{3,}|[A-Z][\w &-]{1,40}:\s)"
 )
 
 

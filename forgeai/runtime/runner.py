@@ -45,7 +45,7 @@ class AgentStep(BaseModel):
 
     __prompt_hint__ = (
         "Respond with ONLY one JSON object, no prose, no code fences:\n"
-        '{"tool_calls": [{"name": "<tool>", "args": {...}}],   // only if you need a tool; then leave answer empty and set status "tool"\n'
+        '{"tool_calls": [{"name": "<tool>", "args": {...}}],   // only if you need a tool; then keep answer empty and set status "tool"\n'
         ' "status": "answer" | "partial" | "refusal" | "tool",\n'
         ' "answer": "<the reply to the user>",\n'
         ' "claims": [{"text": "<one factual statement used in the answer>", "chunk_id": "<id of the passage that states it, or tool:<name>>"}],\n'
@@ -141,6 +141,13 @@ class Runner:
         else:
             hits = self.retrieve(question)
         chunks = [h.chunk for h in hits]
+        conf0 = confidence(hits)
+        mts = self.agent.retrieval.min_top_sim
+        if forced_chunk_ids is None and mts > 0 and conf0["top_sim"] < mts and not conf0["bm25_hit"]:
+            # retrieval-confidence refusal gate: nothing relevant enough was found, so don't ask the model to improvise
+            return AgentAnswer(question=question, status="refusal", refusal_type="not_covered",
+                               answer="I couldn't find this in the documents I have.", handoff=self.agent.contract.handoff,
+                               retrieved=[c.chunk_id for c in chunks], retrieval_conf=conf0, model="gate")
         if context_edits:  # post-retrieval injection (Leak Trap level b)
             chunks = [c.model_copy(update={"text": context_edits[c.chunk_id]}) if c.chunk_id in context_edits else c
                       for c in chunks]

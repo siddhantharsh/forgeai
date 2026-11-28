@@ -40,15 +40,19 @@
   },
   {
     "category": "ambiguous",
-    "generated": 2,
-    "kept": 2,
-    "dropped": {}
+    "generated": 3,
+    "kept": 0,
+    "dropped": {
+      "judge: not genuinely ambiguous": 3
+    }
   },
   {
     "category": "unanswerable",
-    "generated": 4,
+    "generated": 5,
     "kept": 4,
-    "dropped": {}
+    "dropped": {
+      "second probe found an answer": 1
+    }
   },
   {
     "category": "user_view",

@@ -1,0 +1,23 @@
+{
+  "files": 3,
+  "documents_ingested": 3,
+  "chunks": 50,
+  "page_status": {
+    "ok": 3
+  },
+  "problems": [],
+  "hygiene": [
+    {
+      "kind": "pii",
+      "doc_id": "harbourline-price-list-nov2026",
+      "detail": "email",
+      "text": "orders@harbourline.example"
+    },
+    {
+      "kind": "pii",
+      "doc_id": "nordvik-quotation-q-2026-118",
+      "detail": "email",
+      "text": "sales@nordvik-marine.example"
+    }
+  ]
+}

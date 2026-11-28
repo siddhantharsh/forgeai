@@ -97,7 +97,7 @@ QUALIFIERS = {"female", "male", "new", "probation", "probationary", "trainee", "
 
 
 def canonical_group(v: str) -> str:
-    """'female shore staff' -> 'shore staff'; 'employees of X Ltd.' -> '' (generic)."""
+    """'female field engineers' -> 'field engineers'; 'employees of X Ltd.' -> '' (generic)."""
     v = norm(re.sub(r"\b(of|at|in)\b .*$", "", v))
     toks = [t for t in re.findall(r"[a-z][a-z-]+", v) if t not in QUALIFIERS]
     if not [t for t in toks if t not in GENERIC]:

@@ -1,0 +1,16 @@
+[     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/ship_spares/docs
+[     0s] ingest: 3 docs, 50 chunks, pages {'ok': 3}, 2 hygiene findings
+[    12s] ledger: 69 facts (68 quote-verified)
+[   113s] intake: 10 capabilities requested; doc-blind user questions: 14 (0 covered / 2 partial / 12 missing)
+[   113s]   partial  find spare parts by IMPA code or description  (lookup tool available but few supporting facts found)
+[   113s]   partial  compare supplier prices  (computation tool available but few supporting facts found)
+[   113s]   partial  compare supplier minimum order quantities  (computation tool available but few supporting facts found)
+[   113s]   partial  compare supplier lead times  (computation tool available but few supporting facts found)
+[   113s]   partial  work out order totals including discounts  (computation tool available but few supporting facts found)
+[   113s]   covered  check if part can reach vessel before ETA at given port  (date_reasoning handled by a tool over document data)
+[   113s]   missing  place purchase order in ERP  (action needs a live system, not documents)
+[   113s]   missing  show live stock of spares on board each vessel  (live data source not available in documents or tool registry)
+[   113s]   partial  answer leave questions  (only 1 user question probed and it was not fully answerable)
+[   113s]   missing  show remaining leave balance  (personal data needs a live system, not documents)
+[   113s] requirements: 16 (7 must-answer, 7 must-refuse); questions asked: 3; assumptions: 3
+[   113s] agent v0: 17 prompt bullets (2532 chars), tools proposed: ['calculator', 'csv_lookup', 'current_date']

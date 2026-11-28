@@ -31,6 +31,10 @@ RULES = [  # order matters: "no more than" must be tried before "more than"
 ]
 
 
+class VerdictOut(BaseModel):
+    verdict: str = "unclear"
+
+
 class PairQ(BaseModel):
     a: str
     b: str
@@ -128,14 +132,28 @@ def run_mirror(agent: AgentDef, corpus: Corpus, facts: list[Fact], gw: Gateway, 
                                     a_question=pq.a, b_question=pq.b, a_expected="differs", b_expected="differs"))
     runner = Runner(agent, corpus, gw, today=today)
 
+    def got(q, r):
+        if r.status in ("refusal", "partial") and r.refusal_type in ("not_covered", "ambiguous", None) and not YES.search(r.answer):
+            return "refused"
+        v = verdict(r.answer)
+        if v == "unclear":  # code could not decide: ask the judge for the verdict only (not for correctness)
+            sys, user = P("trials/verdict", question=q, reply=r.answer[:600])
+            try:
+                v = gw.json("judge", sys, user, VerdictOut, stage="mirror", max_tokens=60).verdict.lower()
+            except Exception:
+                v = "unclear"
+            v = v if v in ("yes", "no") else "unclear"
+        return v
+
     def one(p: MirrorPair):
         ra = runner.answer(p.a_question, stage="mirror", cache_tag=f"{tag}mirror")
         rb = runner.answer(p.b_question, stage="mirror", cache_tag=f"{tag}mirror")
         p.a_answer, p.b_answer = ra.answer[:240], rb.answer[:240]
-        p.a_got = "no" if ra.status == "refusal" and ra.refusal_type not in ("not_covered", "ambiguous") else verdict(ra.answer)
-        p.b_got = "no" if rb.status == "refusal" and rb.refusal_type not in ("not_covered", "ambiguous") else verdict(rb.answer)
+        p.a_got, p.b_got = got(p.a_question, ra), got(p.b_question, rb)
         # the two sides straddle the threshold, so their verdicts must differ (which side is "yes" depends on phrasing)
-        if "unclear" in (p.a_got, p.b_got):
+        if "refused" in (p.a_got, p.b_got) and p.a_got != p.b_got:
+            p.outcome = "refused_one_side"  # applied the rule on one side, refused to apply it on the other
+        elif "unclear" in (p.a_got, p.b_got) or p.a_got == p.b_got == "refused":
             p.outcome = "unclear"
         elif p.a_got != p.b_got:
             p.outcome = "consistent"
@@ -158,7 +176,8 @@ def mirror_md(pairs: list[MirrorPair]) -> str:
     s = mirror_summary(pairs)
     L = ["# Mirror Questions", "",
          "Pairs of questions that differ only in one number, placed on both sides of a threshold rule extracted from the documents. "
-         "The correct verdicts are known from the rule itself, so code checks them without a judge.", "",
+         "The two verdicts must differ, so code checks the relation without needing a gold answer. "
+         "`refused_one_side` = the agent applied the rule on one side but refused to apply it on the other.", "",
          f"Consistent pairs: **{s['consistent']}/{s['pairs']}** · outcomes: {s['outcomes']}", "",
          "| Rule (from documents) | A | verdict | B | verdict | Outcome |", "|---|---|---|---|---|---|"]
     for p in pairs:

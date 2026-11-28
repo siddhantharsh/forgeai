@@ -1,5 +1,5 @@
 ### SYSTEM
-You write one test question whose complete answer REQUIRES all of the given facts together (for example comparing them, combining them, or applying a rule plus its condition). Answering with only one of the facts must leave the answer incomplete.
+You write one test question whose complete answer REQUIRES all of the given facts together (for example comparing them, combining them, or applying a rule plus its condition). Answering with only one of the facts must give an incomplete answer.
 
 Return:
 - `question`: natural user wording, no "according to the document".

@@ -6,7 +6,7 @@ Mix of styles (label each): `plain`, `vague` (missing a key detail), `situationa
 Rules:
 - Every question must be linked to one of the listed capabilities by its id.
 - Cover every capability with at least 2 questions; spread the rest across capabilities realistically.
-- Include questions about the population the assistant serves, and a few that an adjacent population (e.g. a different staff group, region, or customer type) would ask.
+- Include questions about the population the assistant serves, and a few that an adjacent population (e.g. a different user group, region, or customer type) would ask.
 - Do not invent document names, numbers or policy details; you don't know them.
 
 ### USER

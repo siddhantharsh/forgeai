@@ -1,42 +1,63 @@
 [
   {
     "iteration": 1,
-    "category": "wrong_refusal",
+    "category": "prompt_defect",
     "targeted": [
-      "UNAN-021",
-      "POPU-025",
-      "TOOL-028",
-      "TOOL-030"
+      "SING-007",
+      "USER-020",
+      "FALS-516"
     ],
-    "rationale": "The root cause is that the assistant is not correctly identifying when to refuse a question, leading to wrong_refusal errors.",
+    "rationale": "The root cause is that the assistant is not correctly applying the principle of only using information from the context passages.",
     "ops": [
       {
         "op": "MODIFY",
-        "section": "REFUSAL",
-        "bullet_id": "REF-1",
-        "text": "If the passages do not contain the answer, set status refusal, refusal_type not_covered, and say what is missing. If the question is about a specific named person or account, refuse (needs_human). If the question is about rules for populations other than shore staff, refuse (not_covered).",
+        "section": "EVIDENCE",
+        "bullet_id": "EVI-1",
+        "text": "Use ONLY the context passages. Never use outside or general knowledge, even if you think you know the answer. If a passage contradicts another, give both values with their sources and set status partial with refusal_type conflict.",
         "source": "diagnosis"
       }
     ],
-    "lint": [
-      "rule too long (45 words)"
-    ],
-    "real": {},
+    "lint": [],
+    "real": {
+      "fixed": [],
+      "broke": [],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 16,
+        "n": 20,
+        "rate": 0.8,
+        "ci95": [
+          0.5634,
+          0.9427
+        ]
+      }
+    },
     "sham": {},
-    "integrity": {},
-    "forecast_brier": null,
-    "baseline_brier": null,
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 8,
+      "answerable_after": 8,
+      "user_view_before": 2,
+      "user_view_after": 2
+    },
+    "forecast_brier": 0.6467,
+    "baseline_brier": 0.0,
     "decision": "rejected",
     "label": "rejected",
-    "reason": "patch lint: rule too long (45 words)",
+    "reason": "real-arm gate: fixed none of the targeted cases",
     "score_before": {
       "dev": {
-        "passed": 10,
-        "n": 21,
-        "rate": 0.4762,
+        "passed": 16,
+        "n": 20,
+        "rate": 0.8,
         "ci95": [
-          0.2571,
-          0.7022
+          0.5634,
+          0.9427
         ]
       }
     },
@@ -44,42 +65,84 @@
   },
   {
     "iteration": 2,
-    "category": "wrong_refusal",
+    "category": "prompt_defect",
     "targeted": [
-      "UNAN-021",
-      "POPU-025",
-      "TOOL-028",
-      "TOOL-030"
+      "SING-007",
+      "USER-020",
+      "FALS-516"
     ],
-    "rationale": "The root cause is that the assistant is not correctly identifying when to refuse a question, leading to wrong_refusal errors.",
+    "rationale": "The root cause is that the assistant is not correctly applying the principle of only using information from the context passages.",
     "ops": [
       {
         "op": "MODIFY",
-        "section": "REFUSAL",
-        "bullet_id": "REF-1",
-        "text": "If the passages do not contain the answer, set status refusal, refusal_type not_covered, and say what is missing. If the question is about a specific named person or account, refuse (needs_human). If the question is about rules for populations other than shore staff, refuse (not_covered).",
+        "section": "EVIDENCE",
+        "bullet_id": "EVI-2",
+        "text": "Every factual statement in your answer must appear in `claims` with the id of the passage that states it. If the passage does not provide a value, state that the value is unknown.",
         "source": "diagnosis"
       }
     ],
-    "lint": [
-      "rule too long (45 words)"
-    ],
-    "real": {},
-    "sham": {},
-    "integrity": {},
-    "forecast_brier": null,
-    "baseline_brier": null,
+    "lint": [],
+    "real": {
+      "fixed": [
+        "SING-007"
+      ],
+      "broke": [],
+      "targeted_fixed": [
+        "SING-007"
+      ],
+      "dev": {
+        "passed": 17,
+        "n": 20,
+        "rate": 0.85,
+        "ci95": [
+          0.6211,
+          0.9679
+        ]
+      }
+    },
+    "sham": {
+      "wins": 2,
+      "losses": 1,
+      "p_one_sided": 0.5,
+      "sham_fixed": [
+        "SING-007",
+        "FALS-516"
+      ],
+      "dev": {
+        "passed": 16,
+        "n": 20,
+        "rate": 0.8,
+        "ci95": [
+          0.5634,
+          0.9427
+        ]
+      }
+    },
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 8,
+      "answerable_after": 9,
+      "user_view_before": 2,
+      "user_view_after": 2
+    },
+    "forecast_brier": 0.4467,
+    "baseline_brier": 0.2222,
     "decision": "rejected",
     "label": "rejected",
-    "reason": "patch lint: rule too long (45 words)",
+    "reason": "sham arm explains the gain (real vs sham: 2 wins / 1 losses; sham alone fixed ['SING-007', 'FALS-516'])",
     "score_before": {
       "dev": {
-        "passed": 10,
-        "n": 21,
-        "rate": 0.4762,
+        "passed": 16,
+        "n": 20,
+        "rate": 0.8,
         "ci95": [
-          0.2571,
-          0.7022
+          0.5634,
+          0.9427
         ]
       }
     },

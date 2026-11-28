@@ -50,7 +50,7 @@ class RetrievalSpec(BaseModel):
     chunk_max_chars: int = 700
     recency_precedence: bool = True
     applicability_mode: Literal["off", "soft", "filter"] = "off"
-    applicability: dict[str, str] = Field(default_factory=dict)  # axis -> value (e.g. who: shore staff)
+    applicability: dict[str, str] = Field(default_factory=dict)  # axis -> value (e.g. who: <served group>)
     min_top_sim: float = 0.0  # below this dense similarity with no lexical hit -> not_covered
 
 
