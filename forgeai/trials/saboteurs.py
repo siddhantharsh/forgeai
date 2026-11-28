@@ -183,6 +183,26 @@ def run_fleet(agent: AgentDef, corpus: Corpus, cases: list[EvalCase], baseline: 
     return rep, results
 
 
+def adequacy_core(rep: KillReport, need: int = 2) -> dict:
+    """Greedy set cover: the smallest set of cases that kills every killed saboteur `need` times (or as often as possible).
+    This is the regression core: cheap to re-run, and adequate against every fault the fleet could express."""
+    kills = {r["sid"]: set(r.get("killed_by_cases", [])) for r in rep.rows if r["status"] == "killed" and r.get("killed_by_cases")}
+    want = {sid: min(need, len(cs)) for sid, cs in kills.items()}
+    have = {sid: 0 for sid in kills}
+    core: list[str] = []
+    cand = sorted({c for cs in kills.values() for c in cs})
+    while any(have[s] < want[s] for s in kills):
+        best = max(cand, key=lambda c: sum(1 for s in kills if c in kills[s] and have[s] < want[s]), default=None)
+        if best is None or not any(best in kills[s] and have[s] < want[s] for s in kills):
+            break
+        core.append(best)
+        cand.remove(best)
+        for s in kills:
+            if best in kills[s]:
+                have[s] += 1
+    return {"core": core, "size": len(core), "covers": {s: f"{have[s]}/{want[s]}" for s in kills}}
+
+
 def kill_matrix_md(rep: KillReport, title: str = "Kill matrix") -> str:
     checks = sorted({k for r in rep.rows for k in r.get("caught_by_checks", {})})
     L = [f"# {title}", "",
@@ -197,6 +217,9 @@ def kill_matrix_md(rep: KillReport, title: str = "Kill matrix") -> str:
     surv = rep.survivors()
     if surv:
         L += ["", "**Blind spots (surviving saboteurs):**"] + [f"- {r['sid']} {r['name']}: the eval set cannot detect \"{r['mutation']}\"" for r in surv]
+    ad = adequacy_core(rep)
+    if ad["size"]:
+        L += ["", f"**Adequate regression core:** {ad['size']} cases kill every killed saboteur up to twice: {', '.join(ad['core'])}."]
     L += ["", "_Saboteurs are easier to catch than real failures, so the kill rate is an upper bound on how good the checks are; "
           "it says nothing about failure types no saboteur imitates._"]
     return "\n".join(L)

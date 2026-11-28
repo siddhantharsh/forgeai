@@ -75,6 +75,7 @@ class PatchRecord:
     reason: str = ""
     score_before: dict = field(default_factory=dict)
     score_after: dict = field(default_factory=dict)
+    tokens: int = 0
 
 
 # ----------------------------------------------------------------------------- diagnosis
@@ -249,7 +250,8 @@ def noise_floor(agent: AgentDef, corpus: Corpus, cases: list[EvalCase], base: Ru
 
 
 def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunResult, gw: Gateway, req,
-             integrity_fn=None, max_iter: int = 3, today=None, log=print, twin_numbers: set[str] | None = None) -> LoopResult:
+             integrity_fn=None, max_iter: int = 3, today=None, log=print, twin_numbers: set[str] | None = None,
+             budget_tokens: int | None = None) -> LoopResult:
     by_id = {c.id: c for c in cases}
     dev = [c for c in cases if c.split == "dev"]
     req_ids = {r.id for r in req.requirements}
@@ -263,6 +265,12 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
     log(f"optimizer: noise floor {nf['flips_on_rerun']} flips / {nf['cases']} re-run cases; integrity v0 {cur_integrity}")
 
     for it in range(1, max_iter + 1):
+        tok_start = gw.total_tokens()
+        if budget_tokens and tok_start >= budget_tokens:
+            log(f"iter {it}: token budget reached ({tok_start:,} >= {budget_tokens:,}); stopping early")
+            records.append(PatchRecord(iteration=it, category="-", targeted=[], rationale="", ops=[], decision="stopped",
+                                       label="budget", reason=f"token budget reached ({tok_start:,} >= {budget_tokens:,})"))
+            break
         fails = [c for c in dev if not cur_res.passed(c.id)]
         if not fails:
             log(f"iter {it}: no dev failures left")
@@ -289,6 +297,7 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
                       evidence="\n".join(d.evidence for d in members[:5]) + history, requirements=reqs)
         rec = PatchRecord(iteration=it, category=cat, targeted=[d.case_id for d in members], rationale="", ops=[],
                           score_before={"dev": cur_res.score(cases, "dev")})
+        rec_tok0 = tok_start
         cands_p: list[Patch] = []
         for k, temp in enumerate((0.2, 0.8)):
             try:
@@ -408,6 +417,9 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
         rec.reason = f"beat sham {wins}-{losses} (p={p}); fixed {fixed}; broke {broke}" + (
             f"; forecast forfeited (Brier {rec.forecast_brier} vs base-rate {rec.baseline_brier}) so not certified" if forecast_forfeit else "")
         rec.score_after = {"dev": real.score(cases, "dev")}
+        rec.tokens = gw.total_tokens() - rec_tok0
+        gained = rec.score_after["dev"]["passed"] - rec.score_before["dev"]["passed"]
+        rec.reason += f"; {gained} dev cases gained for {rec.tokens:,} tokens ({1000 * gained / max(rec.tokens, 1):.3f} per 1k tokens)"
         records.append(rec)
         log(f"iter {it}: {cat} patch ACCEPTED ({rec.label}): {rec.reason}")
         cur, cur_res, cur_integrity = cand, real, (integ or cur_integrity)

@@ -104,7 +104,8 @@ def build(brief: Path = typer.Option(..., help="brief text file"), docs: Path = 
           fresh: bool = typer.Option(False, help="ignore checkpoints"),
           stop_after: str = typer.Option(None, help="intake | evals"),
           today: str = typer.Option(None, help="pin today's date YYYY-MM-DD for reproducible runs"),
-          checkpoint: bool = typer.Option(False, help="pause for the requester to approve/edit requirements")):
+          checkpoint: bool = typer.Option(False, help="pause for the requester to approve/edit requirements"),
+          budget_tokens: int = typer.Option(None, help="stop optimizing once the run has used this many tokens")):
     """Build, test and certify an agent from a brief and a folder of documents."""
     import datetime as dt
     from .build import build as do_build
@@ -112,7 +113,7 @@ def build(brief: Path = typer.Option(..., help="brief text file"), docs: Path = 
     out = out or Path("runs") / f"{docs.name}-{time.strftime('%Y%m%d-%H%M')}"
     d = dt.date.fromisoformat(today) if today else None
     res = do_build(brief, docs, out, unattended=unattended, profile=profile, resume=not fresh, today=d, stop_after=stop_after,
-                   human_checkpoint=checkpoint)
+                   human_checkpoint=checkpoint, budget_tokens=budget_tokens)
     con.print(f"[bold green]done[/] → {res.get('run_dir', out)}")
 
 

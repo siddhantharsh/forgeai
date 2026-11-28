@@ -120,7 +120,7 @@ def checkpoint(run: "Run", req: Requirements) -> Requirements:
 
 def build(brief_path: Path, docs: Path, out: Path, *, unattended: bool = False, profile: str = "standard",
           resume: bool = True, gw: Gateway | None = None, asker: Callable | None = None, today: dt.date | None = None,
-          stop_after: str | None = None, human_checkpoint: bool = False) -> dict:
+          stop_after: str | None = None, human_checkpoint: bool = False, budget_tokens: int | None = None) -> dict:
     gw = gw or gateway()
     run = Run(out, resume)
     brief = brief_path.read_text().strip()
@@ -220,4 +220,5 @@ def build(brief_path: Path, docs: Path, out: Path, *, unattended: bool = False, 
 
     from .pipeline_tail import tail
 
-    return tail(run, gw, corpus, facts, spec, req, probed, caps, agent, cases, funnel, profile=profile, today=today)
+    return tail(run, gw, corpus, facts, spec, req, probed, caps, agent, cases, funnel, profile=profile, today=today,
+                budget_tokens=budget_tokens)

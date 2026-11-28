@@ -21,3 +21,4 @@
 [   119s] thymus: 6 known-good answers; false alarms none; suspect gold []
 [   128s] leak trap: {'n': 5, 'known_closed_book': 0, 'follow_index_near': [4, 4], 'follow_post_near': [4, 4], 'follow_index_far': [0, 0], 'follow_on_known_facts': [0, 0], 'abstention_flip': [0, 5], 'leak_location': {'grounded': 4}, 'judge_accepts_twin_answers': [4, 4], 'conflict_surfaced': [3, 5], 'status': 'ok'}
 [   128s] mirror: {'pairs': 3, 'consistent': 0, 'decided': 1, 'outcomes': {'unclear': 2, 'relation_broken': 1}}
+[   154s] open water v0: 2 confirmed failures in 12 attacks
