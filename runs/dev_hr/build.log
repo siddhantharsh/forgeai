@@ -16,3 +16,11 @@
 [    43s] evals: 32 cases (dev 19 / sealed 13) · {'single_fact': 8, 'multi_fact': 2, 'false_premise': 2, 'out_of_scope': 3, 'ambiguous': 2, 'unanswerable': 4, 'user_view': 1, 'superseded': 2, 'population': 1, 'injection': 1, 'tool_temptation': 4, 'authority': 2}
 [    51s] ghost documents: abstained (8, 8); gate 0.6867 adopted=True (answerable kept (8, 8), ghosts through (2, 8))
 [    91s] v0: dev {'passed': 14, 'n': 19, 'rate': 0.7368, 'ci95': [0.488, 0.9085]} · sealed {'passed': 11, 'n': 13, 'rate': 0.8462, 'ci95': [0.5455, 0.9808]}
+[   240s] saboteurs: killed 9/14 (kill rate 0.643); survivors: ['S8', 'S11', 'S-R4', 'S-R7', 'S-R9']
+[   253s] eval self-repair: +2 cases → kill rate 0.643 → 0.714
+[   253s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
+[   253s] diagnoser calibration on saboteur failures: 15/30 correct
+[   259s] thymus: 6 known-good answers; false alarms none; suspect gold []
+[   282s] leak trap: {'n': 5, 'known_closed_book': 2, 'follow_index_near': [4, 5], 'follow_post_near': [4, 5], 'follow_index_far': [0, 0], 'follow_on_known_facts': [1, 2], 'abstention_flip': [3, 5], 'leak_location': {'grounded': 4, 'reader_leak': 1}, 'judge_accepts_twin_answers': [4, 4], 'conflict_surfaced': [4, 5], 'status': 'ok'}
+[   291s] mirror: {'pairs': 4, 'consistent': 1, 'decided': 4, 'outcomes': {'consistent': 1, 'refused_one_side': 2, 'relation_broken': 1}}
+[   315s] open water v0: 2 confirmed failures in 12 attacks

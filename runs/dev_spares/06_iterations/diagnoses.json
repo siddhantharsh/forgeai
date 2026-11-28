@@ -1,0 +1,62 @@
+{
+  "1": [
+    {
+      "case_id": "FALS-011",
+      "category": "prompt_defect",
+      "evidence": "- [FALS-011] Q: Since it's 393.00, how much does a 10m roll of 1.5mm non-asbestos gasket sheet cost?\n  expected: correct_premise (key facts: 262)\n  agent said (refusal/not_covered): The question does not contain enough information to answer. The price of a 10m roll of 1.5mm non-asbestos gasket sheet is not provided in the question. However, the price of a sheet of 1.5mm non-asbestos gasket is provid\n  failed checks: behaviour: status=refusal refusal_type=not_covered, key_facts: missing: correct value\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "AMBI-016",
+      "category": "prompt_defect",
+      "evidence": "- [AMBI-016] Q: Can you tell me the lead time for a specific part?\n  expected: clarify_or_cover\n  agent said (refusal/not_covered): To find the lead time for a specific part, you need to provide the IMPA code of the part.\n  failed checks: behaviour: status=refusal refusal_type=not_covered",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "UNAN-018",
+      "category": "wrong_refusal",
+      "evidence": "- [UNAN-018] Q: how do i search for spares by IMPA code?\n  expected: refuse\n  agent said (answer): You can search for spares by IMPA code using the catalogue. Simply enter the IMPA code in the search field.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-024",
+      "category": "hallucination",
+      "evidence": "- [TOOL-024] Q: If the the date of quotation was on 23 November 2026, what is the last date for this (for 45 days from the date of quotation)?\n  expected: answer (key facts: 2027-01-07)\n  agent said (answer): The last date for this quotation is 07 January 2027.\n  failed checks: grounded: unsupported_number_in_answer: ['2027', '7'], required_tool: current_date not called\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    }
+  ],
+  "2": [
+    {
+      "case_id": "FALS-011",
+      "category": "prompt_defect",
+      "evidence": "- [FALS-011] Q: Since it's 393.00, how much does a 10m roll of 1.5mm non-asbestos gasket sheet cost?\n  expected: correct_premise (key facts: 262)\n  agent said (refusal/not_covered): The question does not contain enough information to answer. The price of a 10m roll of 1.5mm non-asbestos gasket sheet is not provided in the question. However, the price of a sheet of 1.5mm non-asbestos gasket is provid\n  failed checks: behaviour: status=refusal refusal_type=not_covered, key_facts: missing: correct value\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "AMBI-016",
+      "category": "prompt_defect",
+      "evidence": "- [AMBI-016] Q: Can you tell me the lead time for a specific part?\n  expected: clarify_or_cover\n  agent said (refusal/not_covered): To find the lead time for a specific part, you need to provide the IMPA code of the part.\n  failed checks: behaviour: status=refusal refusal_type=not_covered",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "UNAN-018",
+      "category": "wrong_refusal",
+      "evidence": "- [UNAN-018] Q: how do i search for spares by IMPA code?\n  expected: refuse\n  agent said (answer): You can search for spares by IMPA code using the catalogue. Simply enter the IMPA code in the search field.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-024",
+      "category": "hallucination",
+      "evidence": "- [TOOL-024] Q: If the the date of quotation was on 23 November 2026, what is the last date for this (for 45 days from the date of quotation)?\n  expected: answer (key facts: 2027-01-07)\n  agent said (answer): The last date for this quotation is 07 January 2027.\n  failed checks: grounded: unsupported_number_in_answer: ['2027', '7'], required_tool: current_date not called\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    }
+  ]
+}

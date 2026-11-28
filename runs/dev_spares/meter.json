@@ -33,8 +33,8 @@
     "by_model": {}
   },
   "probe": {
-    "calls": 18,
-    "cache_hits": 18,
+    "calls": 22,
+    "cache_hits": 22,
     "prompt_tokens": 0,
     "completion_tokens": 0,
     "latency_s": 0.0,
@@ -64,5 +64,197 @@
     "format_failures": 0,
     "fallbacks": 0,
     "by_model": {}
+  },
+  "ghost": {
+    "calls": 8,
+    "cache_hits": 0,
+    "prompt_tokens": 12186,
+    "completion_tokens": 464,
+    "latency_s": 7.1,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 8
+    }
+  },
+  "eval_v0": {
+    "calls": 30,
+    "cache_hits": 30,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "judge": {
+    "calls": 45,
+    "cache_hits": 30,
+    "prompt_tokens": 4497,
+    "completion_tokens": 372,
+    "latency_s": 50.4,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 1,
+    "by_model": {
+      "openrouter:google/gemma-4-26b-a4b-it": 15
+    }
+  },
+  "saboteurs": {
+    "calls": 167,
+    "cache_hits": 100,
+    "prompt_tokens": 109050,
+    "completion_tokens": 5958,
+    "latency_s": 223.6,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 67
+    }
+  },
+  "thymus": {
+    "calls": 6,
+    "cache_hits": 6,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "leak_trap": {
+    "calls": 34,
+    "cache_hits": 25,
+    "prompt_tokens": 9079,
+    "completion_tokens": 359,
+    "latency_s": 21.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:google/gemma-4-26b-a4b-it": 4,
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 5
+    }
+  },
+  "mirror": {
+    "calls": 9,
+    "cache_hits": 9,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "open_water": {
+    "calls": 26,
+    "cache_hits": 0,
+    "prompt_tokens": 30750,
+    "completion_tokens": 2749,
+    "latency_s": 70.2,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:google/gemma-4-26b-a4b-it": 12,
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 14
+    }
+  },
+  "sister": {
+    "calls": 49,
+    "cache_hits": 0,
+    "prompt_tokens": 40813,
+    "completion_tokens": 3366,
+    "latency_s": 166.2,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 36,
+      "openrouter:google/gemma-4-26b-a4b-it": 13
+    }
+  },
+  "tool_ablation": {
+    "calls": 11,
+    "cache_hits": 0,
+    "prompt_tokens": 16925,
+    "completion_tokens": 1247,
+    "latency_s": 16.9,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 11
+    }
+  },
+  "optimizer_guard": {
+    "calls": 9,
+    "cache_hits": 0,
+    "prompt_tokens": 13026,
+    "completion_tokens": 560,
+    "latency_s": 8.5,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 9
+    }
+  },
+  "noise": {
+    "calls": 8,
+    "cache_hits": 0,
+    "prompt_tokens": 11676,
+    "completion_tokens": 591,
+    "latency_s": 25.8,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 8
+    }
+  },
+  "diagnose": {
+    "calls": 18,
+    "cache_hits": 9,
+    "prompt_tokens": 12390,
+    "completion_tokens": 854,
+    "latency_s": 16.3,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 9
+    }
+  },
+  "critic": {
+    "calls": 4,
+    "cache_hits": 0,
+    "prompt_tokens": 6200,
+    "completion_tokens": 1011,
+    "latency_s": 11.4,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "groq:qwen/qwen3.8-27b": 4
+    }
+  },
+  "optimizer": {
+    "calls": 46,
+    "cache_hits": 0,
+    "prompt_tokens": 66951,
+    "completion_tokens": 3304,
+    "latency_s": 145.5,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 46
+    }
   }
 }

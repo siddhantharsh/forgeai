@@ -95,18 +95,10 @@ retrieval:
   min_top_sim: 0.7096
   gate_ignores_lexical: false
 tools:
-- name: csv_lookup
-  reason: structured tables present; exact codes and filters are queries, not retrievals
-  requirement: R1
-  evidence: 'tables: catalogue'
 - name: calculator
   reason: the brief asks for arithmetic (totals/discounts); small models miscalculate
   requirement: R2
   evidence: 'capability kind: computation'
-- name: current_date
-  reason: answers depend on today's date (deadlines, validity, lead times)
-  requirement: R6
-  evidence: 2 time-relative user questions; 8 passages with day-based deadlines
 contract:
   refusal_types:
   - not_covered

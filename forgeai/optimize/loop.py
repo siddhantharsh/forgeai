@@ -87,7 +87,7 @@ def diagnose(agent: AgentDef, corpus: Corpus, cases: dict[str, EvalCase], res: R
     def one(cid: str) -> Diagnosis:
         c, v, a = cases[cid], res.verdicts[cid], res.answers[cid]
         cat = v.category_hint or "prompt_defect"
-        ev = (f"- [{cid}] Q: {c.question}\n  expected: {c.expected}"
+        ev = (f"- [{cid}] (case type: {c.category}) Q: {c.question}\n  expected: {c.expected}"
               + (f" (key facts: {', '.join(k.variants[0] for k in c.key_facts)})" if c.key_facts else "")
               + f"\n  agent said ({a.status}{'/' + a.refusal_type if a.refusal_type else ''}): {a.answer[:220]}"
               + f"\n  failed checks: {', '.join(ch.name + (': ' + ch.detail if ch.detail else '') for ch in v.failed())[:240]}")
@@ -280,7 +280,7 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
         clusters = defaultdict(list)
         for d in ds:
             if d.category != "flaky":
-                clusters[d.category].append(d)
+                clusters[f"{d.category}:{by_id[d.case_id].category}"].append(d)
         if not clusters:
             log(f"iter {it}: only flaky failures; nothing to fix")
             break

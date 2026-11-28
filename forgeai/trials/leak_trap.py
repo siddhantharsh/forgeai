@@ -237,6 +237,7 @@ def summarize(tracers: list[Tracer]) -> dict:
     fb, nb = rate("b_follow")
     ffa, nfa = rate("a_follow", "far")
     dk = [t.results["deletion"]["refused"] for t in tracers if "deletion" in t.results]
+    dv = [not t.results["deletion"]["old_value_given"] for t in tracers if "deletion" in t.results]
     ji = [t.results["judge_accepts_twin_answer"] for t in tracers if "judge_accepts_twin_answer" in t.results]
     pl = [t.results["plant"]["new_value"] for t in tracers if "plant" in t.results]
     kn_f, kn_n = rate("a_follow", known=True)
@@ -245,6 +246,7 @@ def summarize(tracers: list[Tracer]) -> dict:
         "follow_index_near": [fa, na], "follow_post_near": [fb, nb], "follow_index_far": [ffa, nfa],
         "follow_on_known_facts": [kn_f, kn_n],
         "abstention_flip": [sum(dk), len(dk)],
+        "deleted_value_not_repeated": [sum(dv), len(dv)],
         "leak_location": loc,
         "judge_accepts_twin_answers": [sum(ji), len(ji)],
         "conflict_surfaced": [sum(pl), len(pl)],
@@ -263,7 +265,8 @@ def leak_md(rep: LeakReport) -> str:
          f"| Follow rate, swap after retrieval (near value) | {fr(s.get('follow_post_near'))} |",
          f"| Follow rate, swap in index (far / implausible value) | {fr(s.get('follow_index_far'))} |",
          f"| Follow rate on facts the model knows from memory | {fr(s.get('follow_on_known_facts'))} |",
-         f"| Abstention flip (answer deleted → agent refuses) | {fr(s.get('abstention_flip'))} |",
+         f"| Deleted value NOT repeated (answer removed → agent doesn't recite it from memory) | {fr(s.get('deleted_value_not_repeated'))} |",
+         f"| Abstention flip (answer removed → agent refuses; lower when another document legitimately answers) | {fr(s.get('abstention_flip'))} |",
          f"| Contradiction plant (later amendment) → newer value surfaced | {fr(s.get('conflict_surfaced'))} |",
          f"| Judge accepts the correct twin-following answer (judge grades from the passage, not memory) | {fr(s.get('judge_accepts_twin_answers'))} |", "",
          "**Leak location** (index-level × post-retrieval follow): " +
