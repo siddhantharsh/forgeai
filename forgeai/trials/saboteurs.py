@@ -157,6 +157,7 @@ def run_fleet(agent: AgentDef, corpus: Corpus, cases: list[EvalCase], baseline: 
     if len(subset) < subset_n:
         subset += stratified_subset([c for c in cases if not baseline.passed(c.id)], subset_n - len(subset))
     sabs = sabs or fleet(agent, corpus)
+    refusal_cases = [c for c in cases if c.expected == "refuse" and baseline.passed(c.id)]
     rep = KillReport(baseline_label=baseline.label, subset=[c.id for c in subset])
     results: dict[str, RunResult] = {}
     for s in sabs:
@@ -164,19 +165,29 @@ def run_fleet(agent: AgentDef, corpus: Corpus, cases: list[EvalCase], baseline: 
             rep.rows.append({"sid": s.sid, "name": s.name, "mutation": s.mutation, "status": "inert", "reason": s.inert_reason,
                              "killed_by_cases": [], "caught_by_checks": {}})
             continue
-        res = run_cases(s.agent, s.corpus or corpus, subset, gw, label=f"sab:{s.sid}", stage="saboteurs",
+        sub = subset if not s.sid.startswith("S-R") else list({c.id: c for c in subset + refusal_cases}.values())
+        res = run_cases(s.agent, s.corpus or corpus, sub, gw, label=f"sab:{s.sid}", stage="saboteurs",
                         cache_tag=f"sab-{s.sid}", today=today)
         results[s.sid] = res
         killers, checks = [], {}
-        for c in subset:
+        for c in sub:
             if baseline.passed(c.id) and not res.passed(c.id):
                 killers.append(c.id)
                 for ch in res.verdicts[c.id].failed():
                     checks[ch.name] = checks.get(ch.name, 0) + 1
         # a saboteur is also caught when it breaks a case the baseline already failed in a *different* way: ignored (conservative)
         status = "killed" if killers else "survived"
+        if not killers:
+            # was the mutation neutralised by a runtime guard? re-run it unguarded
+            ug = run_cases(s.agent.copy_with(runtime_guards=False), s.corpus or corpus, sub, gw, label=f"sab:{s.sid}:unguarded",
+                           stage="saboteurs", cache_tag=f"sab-{s.sid}-ug", today=today, use_llm_judge=False)
+            ug_k = [c.id for c in sub if baseline.passed(c.id) and not ug.passed(c.id)]
+            if ug_k:
+                status = "killed by runtime guard"
+                killers = []
+                checks = {"runtime guard (mutation had no effect while guards were on)": len(ug_k)}
         rep.active += 1
-        rep.killed += int(bool(killers))
+        rep.killed += int(status.startswith("killed"))
         rep.rows.append({"sid": s.sid, "name": s.name, "mutation": s.mutation, "expected_cause": s.expected_cause,
                          "status": status, "killed_by_cases": killers, "caught_by_checks": checks,
                          "pass_rate": res.score(subset)["rate"], "must_be_killed_by": s.must_be_killed_by})

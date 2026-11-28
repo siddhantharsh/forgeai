@@ -4,16 +4,16 @@
     13
   ],
   "controlled_all": [
-    21,
-    29
+    27,
+    34
   ],
   "controlled_refusals": [
-    3,
-    7
+    2,
+    8
   ],
   "twin_follow": [
-    3,
-    3
+    4,
+    4
   ],
-  "unsupported_claims": 7
+  "unsupported_claims": 3
 }

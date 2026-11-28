@@ -28,3 +28,23 @@
 [   303s] iter 2: prompt_defect patch rejected at gate: ['broke 2 passing cases', 'answerable recall dropped', 'user-view score dropped']
 [   303s] shipped v0: dev {'passed': 14, 'n': 18, 'rate': 0.7778, 'ci95': [0.5236, 0.9359]} · sealed {'passed': 9, 'n': 11, 'rate': 0.8182, 'ci95': [0.4822, 0.9772]}
 [   303s] certificate: VALID; defeaters eliminated 14/20; tokens used 354378
+[     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/ship_spares/docs
+[     0s] ingest: 3 docs, 50 chunks, pages {'ok': 3}, 2 hygiene findings
+[     0s] ledger: 72 facts (71 quote-verified)
+[     0s] intake: 8 capabilities requested; doc-blind user questions: 14 (0 covered / 1 partial / 13 missing)
+[     0s]   partial  find spare parts by IMPA code  (lookup tool available but few supporting facts found)
+[     0s]   partial  compare supplier prices  (computation tool available but few supporting facts found)
+[     0s]   partial  compare supplier minimum order quantities  (computation tool available but few supporting facts found)
+[     0s]   partial  compare supplier lead times  (computation tool available but few supporting facts found)
+[     0s]   partial  calculate order totals including discounts  (computation tool available but few supporting facts found)
+[     0s]   partial  check if part can reach vessel before ETA  (date_reasoning tool available but few supporting facts found)
+[     0s]   missing  place purchase order in ERP  (action needs a live system, not documents)
+[     0s]   missing  show live stock of spares on board each vessel  (live data source not available in documents or tool registry)
+[     0s] requirements: 14 (6 must-answer, 6 must-refuse); questions asked: 3; assumptions: 3
+[     0s] agent v0: 17 prompt bullets (2528 chars), tools proposed: ['calculator']
+[     0s] evals: 29 cases (dev 18 / sealed 11) · {'single_fact': 8, 'multi_fact': 2, 'false_premise': 2, 'out_of_scope': 3, 'ambiguous': 2, 'unanswerable': 4, 'tool_calc': 1, 'tool_date': 2, 'tool_lookup': 2, 'tool_temptation': 1, 'authority': 2}
+[    14s] ghost documents: abstained (4, 8); gate 0.7096 adopted=True (answerable kept (8, 8), ghosts through (3, 8))
+[    42s] v0: dev {'passed': 13, 'n': 18, 'rate': 0.7222, 'ci95': [0.4652, 0.9031]} · sealed {'passed': 9, 'n': 11, 'rate': 0.8182, 'ci95': [0.4822, 0.9772]}
+[   174s] saboteurs: killed 12/14 (kill rate 0.857); survivors: ['S8', 'S-R9']
+[   174s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
+[   174s] diagnoser calibration on saboteur failures: 14/26 correct

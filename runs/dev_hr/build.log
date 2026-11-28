@@ -24,3 +24,9 @@
 [   282s] leak trap: {'n': 5, 'known_closed_book': 2, 'follow_index_near': [4, 5], 'follow_post_near': [4, 5], 'follow_index_far': [0, 0], 'follow_on_known_facts': [1, 2], 'abstention_flip': [3, 5], 'leak_location': {'grounded': 4, 'reader_leak': 1}, 'judge_accepts_twin_answers': [4, 4], 'conflict_surfaced': [4, 5], 'status': 'ok'}
 [   291s] mirror: {'pairs': 4, 'consistent': 1, 'decided': 4, 'outcomes': {'consistent': 1, 'refused_one_side': 2, 'relation_broken': 1}}
 [   315s] open water v0: 2 confirmed failures in 12 attacks
+[   368s] sister ship: self-reported [12, 13] vs controlled [27, 34]; twin follow [4, 4]
+[   379s] optimizer: noise floor 0 flips / 8 re-run cases; integrity v0 {'twin_follow': 2}
+[   436s] iter 1: prompt_defect patch rejected at gate: ['user-view score dropped']
+[   482s] iter 2: prompt_defect patch rejected at gate: ['fixed none of the targeted cases', 'user-view score dropped']
+[   482s] shipped v0: dev {'passed': 16, 'n': 21, 'rate': 0.7619, 'ci95': [0.5283, 0.9178]} · sealed {'passed': 11, 'n': 13, 'rate': 0.8462, 'ci95': [0.5455, 0.9808]}
+[   482s] certificate: VALID; defeaters eliminated 15/20; tokens used 539101

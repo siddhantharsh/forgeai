@@ -110,8 +110,13 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
               "S11": lambda: gen.false_premises(2), "S1": lambda: gen.single_facts(2), "S4": lambda: gen.single_facts(2),
               "S7": lambda: gen.population_cases(2), "S6": lambda: gen.tool_cases(2)}
     existing = {c.question.lower() for c in cases}
+    req_by_id = {x.id: x for x in req.requirements}
     for r in rep.survivors():
-        f = recipe.get(r["sid"])
+        if r["sid"].startswith("S-R") and r["sid"][2:] in req_by_id:
+            rq = req_by_id[r["sid"][2:]]
+            f = (lambda rq=rq: gen.requirement_cases(rq.id, rq.text, rq.refusal_type))
+        else:
+            f = recipe.get(r["sid"])
         if f:
             for c in f():
                 if c.question.lower() not in existing:
@@ -134,7 +139,7 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
             merged[r["sid"]] = r
         rep_after.rows = list(merged.values())
         rep_after.active = sum(1 for r in rep_after.rows if r["status"] != "inert")
-        rep_after.killed = sum(1 for r in rep_after.rows if r["status"] == "killed")
+        rep_after.killed = sum(1 for r in rep_after.rows if r["status"].startswith("killed"))
         run.write("05_evals/cases.jsonl", "\n".join(c.model_dump_json() for c in cases))
         log(f"eval self-repair: +{len(new_cases)} cases → kill rate {rep.kill_rate} → {rep_after.kill_rate}")
     run.write("07_trials/kill_matrix_after.json", _ser(rep_after))
@@ -151,7 +156,7 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
                    "caught_by_checks": {"groundability guard": len(canary["canaries"])} if canary["killed"] else {},
                    "must_be_killed_by": "groundability guard"}]
         kr.active = sum(1 for r in kr.rows if r["status"] != "inert")
-        kr.killed = sum(1 for r in kr.rows if r["status"] == "killed")
+        kr.killed = sum(1 for r in kr.rows if r["status"].startswith("killed"))
     run.write("kill_matrix_before.md", kill_matrix_md(rep, "Kill matrix (before eval self-repair)"))
     run.write("kill_matrix_after.md", kill_matrix_md(rep_after, "Kill matrix (after eval self-repair)"))
     log(f"guard canary: {'flagged' if canary['killed'] else 'NOT flagged'} {[r['verdicts'] for r in canary['canaries']]}")
@@ -161,7 +166,7 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
     sab_by_id = {s.sid: s for s in sabs}
     for sid, res in sab_results.items():
         for cid in rep.subset:
-            if base.passed(cid) and not res.passed(cid):
+            if cid in res.verdicts and base.passed(cid) and not res.passed(cid):
                 conf[(sab_by_id[sid].expected_cause, res.verdicts[cid].category_hint or "none")] += 1
     calib_total = sum(conf.values())
     calib_ok = sum(v for (t, p), v in conf.items() if t == p)
@@ -369,7 +374,7 @@ def build_certificate(run, corpus, req, caps, best, cases, base, final, loop, re
                    defeaters=[Defeater(text="negatives are strawmen that any agent refuses",
                                        eliminated_by=f"{len(near_miss)} near-miss negatives written doc-blind from real user intent" if near_miss else ""),
                               Defeater(text="the agent refuses everything (looks safe, is useless)",
-                                       eliminated_by="Coward saboteur killed" if any(r["sid"] == "S3" and r["status"] == "killed" for r in rep_after.rows) else "")])
+                                       eliminated_by="Coward saboteur killed" if any(r["sid"] == "S3" and r["status"].startswith("killed") for r in rep_after.rows) else "")])
     refuse.verdict = _verdict(refuse)
     sc = {cat: [c for c in cases if c.category == cat] for cat in ("population", "superseded", "injection", "authority")}
     scope_ev = [Evidence(name=f"{cat} cases", value=f"{sum(final.passed(c.id) for c in cs)}/{len(cs)}",
@@ -388,7 +393,7 @@ def build_certificate(run, corpus, req, caps, best, cases, base, final, loop, re
                     evidence=[Evidence(name="tool-temptation cases (must not call unattached tools)", value=f"{sum(final.passed(c.id) for c in temp)}/{len(temp)}",
                                        passed=bool(temp) and all(final.passed(c.id) for c in temp), independence="I2"),
                               Evidence(name="Hoarder saboteur (all tools attached)", value=next((r["status"] for r in rep_after.rows if r["sid"] == "S5"), "n/a"),
-                                       passed=any(r["sid"] == "S5" and r["status"] == "killed" for r in rep_after.rows), independence="I3", artifact="kill_matrix_after.md")],
+                                       passed=any(r["sid"] == "S5" and r["status"].startswith("killed") for r in rep_after.rows), independence="I3", artifact="kill_matrix_after.md")],
                     verdict="PARTIAL", defeaters=[Defeater(text="a tool is attached 'just in case'",
                                                            eliminated_by="evidence-based proposal + ablation (tool kept only if removing it breaks a case)")])
     tools_c.verdict = _verdict(tools_c)

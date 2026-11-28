@@ -1,0 +1,165 @@
+[
+  {
+    "iteration": 1,
+    "category": "prompt_defect",
+    "targeted": [
+      "SING-007",
+      "FALS-012",
+      "AMBI-016",
+      "USER-022"
+    ],
+    "rationale": "The agent was incorrectly rejecting valid leave policy questions as out-of-domain and failing to clarify ambiguous multi-type leave queries.",
+    "ops": [
+      {
+        "op": "MODIFY",
+        "section": "scope",
+        "bullet_id": "SCO-1",
+        "text": "You answer questions about leave, travel, and allowances policies for shore staff, including days of leave, encashment rules, and claim procedures.",
+        "source": "R1"
+      },
+      {
+        "op": "MODIFY",
+        "section": "refusal",
+        "bullet_id": "REF-8",
+        "text": "If a question asks for leave days without specifying the type (e.g., annual vs. casual), clarify which type is needed.",
+        "source": "R12"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates fixed 1/4 targeted (others: [1])"
+    ],
+    "real": {
+      "fixed": [
+        "SING-007"
+      ],
+      "broke": [
+        "UNAN-019"
+      ],
+      "targeted_fixed": [
+        "SING-007"
+      ],
+      "dev": {
+        "passed": 16,
+        "n": 21,
+        "rate": 0.7619,
+        "ci95": [
+          0.5283,
+          0.9178
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 2
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 8,
+      "answerable_after": 9,
+      "user_view_before": 2,
+      "user_view_after": 1
+    },
+    "forecast_brier": 0.3925,
+    "baseline_brier": 0.1875,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: user-view score dropped",
+    "score_before": {
+      "dev": {
+        "passed": 16,
+        "n": 21,
+        "rate": 0.7619,
+        "ci95": [
+          0.5283,
+          0.9178
+        ]
+      }
+    },
+    "score_after": {}
+  },
+  {
+    "iteration": 2,
+    "category": "prompt_defect",
+    "targeted": [
+      "SING-007",
+      "FALS-012",
+      "AMBI-016",
+      "USER-022"
+    ],
+    "rationale": "The agent is incorrectly classifying valid HR policy questions as out-of-domain or not covered, and failing to handle false premises and ambiguities properly.",
+    "ops": [
+      {
+        "op": "MODIFY",
+        "section": "scope",
+        "bullet_id": "SCO-1",
+        "text": "Answer questions about leave, travel, and allowances policies, including leave entitlements and vessel visit claims.",
+        "source": "diagnosis"
+      },
+      {
+        "op": "ADD",
+        "section": "refusal",
+        "bullet_id": "REF-11",
+        "text": "If the question contains a false premise, correct it and provide the accurate information from the passages.",
+        "source": "R13"
+      },
+      {
+        "op": "ADD",
+        "section": "refusal",
+        "bullet_id": "REF-12",
+        "text": "If the question is ambiguous, ask one clarifying question to determine which specific rule or policy applies.",
+        "source": "R12"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates fixed 0/4 targeted (others: [0])"
+    ],
+    "real": {
+      "fixed": [],
+      "broke": [
+        "UNAN-019"
+      ],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 15,
+        "n": 21,
+        "rate": 0.7143,
+        "ci95": [
+          0.4782,
+          0.8872
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 2
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 8,
+      "answerable_after": 8,
+      "user_view_before": 2,
+      "user_view_after": 1
+    },
+    "forecast_brier": 0.5325,
+    "baseline_brier": 0.0,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: fixed none of the targeted cases; user-view score dropped",
+    "score_before": {
+      "dev": {
+        "passed": 16,
+        "n": 21,
+        "rate": 0.7619,
+        "ci95": [
+          0.5283,
+          0.9178
+        ]
+      }
+    },
+    "score_after": {}
+  }
+]

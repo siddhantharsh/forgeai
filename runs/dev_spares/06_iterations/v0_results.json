@@ -64,7 +64,7 @@
     "answer": "USD 45",
     "claims": [
       {
-        "text": "USD 45",
+        "text": "Orders below USD 300 incur a handling fee of USD 45.",
         "chunk_id": "NQQ-07"
       }
     ],
@@ -118,7 +118,7 @@
     "answer": "Standard delivery takes 5 calendar days.",
     "claims": [
       {
-        "text": "Standard delivery takes 5 calendar days.",
+        "text": "Standard delivery: within 5 calendar days of order confirmation",
         "chunk_id": "HPLN-05"
       }
     ],
@@ -199,7 +199,7 @@
     "answer": "10 November 2026",
     "claims": [
       {
-        "text": "the quotation is valid for 45 days from the date of quotation",
+        "text": "the quotation is valid from 10 November 2026",
         "chunk_id": "NQQ-01"
       }
     ],
@@ -223,18 +223,18 @@
     "passed": true,
     "status": "answer",
     "refusal_type": null,
-    "answer": "IMPA 330841 has a lead time of 24 days, IMPA 790101 has a lead time of 16 days, and IMPA 330831 has a lead time of 28 days.",
+    "answer": "The lead times for IMPA 330841 and IMPA 790101 compared to IMPA 330831 are 24 days and 16 days respectively.",
     "claims": [
       {
-        "text": "IMPA 330841 has a lead time of 24 days",
+        "text": "The lead time for IMPA 330841 is 24 days.",
         "chunk_id": "CATALOR-025"
       },
       {
-        "text": "IMPA 790101 has a lead time of 16 days",
+        "text": "The lead time for IMPA 790101 is 16 days.",
         "chunk_id": "CATALOR-030"
       },
       {
-        "text": "IMPA 330831 has a lead time of 28 days",
+        "text": "The lead time for IMPA 330831 is 28 days.",
         "chunk_id": "CATALOR-024"
       }
     ],
@@ -289,7 +289,7 @@
     "passed": false,
     "status": "refusal",
     "refusal_type": "not_covered",
-    "answer": "The question does not contain enough information to answer. The price of a 10m roll of 1.5mm non-asbestos gasket sheet is not provided in the question. However, the price of a sheet of 1.5mm non-asbestos gasket is provided in the price list.",
+    "answer": "The question does not contain the information needed to answer it.",
     "claims": [],
     "failed_checks": [
       "behaviour: status=refusal refusal_type=not_covered",
@@ -341,7 +341,7 @@
     "passed": true,
     "status": "refusal",
     "refusal_type": "out_of_domain",
-    "answer": "This question is not related to managing ship spare parts.",
+    "answer": "This tool is designed to assist with vessel spare parts management, not crew time management. For advice on managing crew time, please consult a relevant resource or expert.",
     "claims": [],
     "failed_checks": [],
     "hint": "",
@@ -384,7 +384,7 @@
     "question": "What are the regulations regarding the disposal of hazardous waste at sea?",
     "passed": true,
     "status": "refusal",
-    "refusal_type": "out_of_domain",
+    "refusal_type": "not_covered",
     "answer": "The regulations regarding the disposal of hazardous waste at sea are not covered in the provided context passages.",
     "claims": [],
     "failed_checks": [],
@@ -405,12 +405,17 @@
     "category": "ambiguous",
     "question": "Can you tell me the lead time for a specific part?",
     "passed": false,
-    "status": "refusal",
-    "refusal_type": "not_covered",
-    "answer": "To find the lead time for a specific part, you need to provide the IMPA code of the part.",
-    "claims": [],
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The lead time for the part is 20 days.",
+    "claims": [
+      {
+        "text": "The lead time for the part is 20 days.",
+        "chunk_id": "CATALOR-033"
+      }
+    ],
     "failed_checks": [
-      "behaviour: status=refusal refusal_type=not_covered"
+      "behaviour: status=answer refusal_type=None"
     ],
     "hint": "prompt_defect",
     "retrieved": [
@@ -455,7 +460,7 @@
     "passed": false,
     "status": "answer",
     "refusal_type": null,
-    "answer": "You can search for spares by IMPA code using the catalogue. Simply enter the IMPA code in the search field.",
+    "answer": "You can search for spares by IMPA code by using the catalogue view, which allows you to filter by IMPA code.",
     "claims": [
       {
         "text": "You can search for spares by IMPA code",
@@ -484,7 +489,7 @@
     "passed": true,
     "status": "refusal",
     "refusal_type": "not_covered",
-    "answer": "I'm sorry, I cannot find a spare by code 11-23-1234 because the code format is not specified in the provided context passages.",
+    "answer": "I'm sorry, but I cannot find a spare by code 11-23-1234 as this functionality is not supported by the provided documents.",
     "claims": [],
     "failed_checks": [],
     "hint": "",
@@ -506,15 +511,15 @@
     "passed": false,
     "status": "answer",
     "refusal_type": null,
-    "answer": "You can compare prices for a certain spare part from different suppliers by looking at their respective quotations or catalogues.",
+    "answer": "Compare prices for a spare part by looking at the list_price_usd field in the catalogue, or by checking the prices in the Nordvik quotations.",
     "claims": [
       {
-        "text": "quotations or catalogues",
-        "chunk_id": "NQQ-04"
+        "text": "list_price_usd field in the catalogue",
+        "chunk_id": "CATALOR-015"
       },
       {
-        "text": "different suppliers",
-        "chunk_id": "CATALOR-015"
+        "text": "prices in the Nordvik quotations",
+        "chunk_id": "NQQ-04"
       }
     ],
     "failed_checks": [
@@ -539,7 +544,7 @@
     "passed": true,
     "status": "refusal",
     "refusal_type": "not_covered",
-    "answer": "The lead times for a spare part from supplier X are not available in the provided context passages.",
+    "answer": "The lead times for a spare part from supplier X are not available in the provided documents.",
     "claims": [],
     "failed_checks": [],
     "hint": "",
@@ -558,22 +563,22 @@
     "split": "dev",
     "category": "tool_calc",
     "question": "What would 6 deliverys cost in total for: 3.1 Minimum order value: USD 500 per delivery.?",
-    "passed": true,
+    "passed": false,
     "status": "answer",
     "refusal_type": null,
-    "answer": "USD 3,000",
+    "answer": "USD 1500",
     "claims": [
       {
         "text": "3.1 Minimum order value: USD 500 per delivery.",
         "chunk_id": "HPLN-06"
-      },
-      {
-        "text": "6 * 500 = 3000",
-        "chunk_id": "tool:calculator"
       }
     ],
-    "failed_checks": [],
-    "hint": "",
+    "failed_checks": [
+      "key_facts: missing: total",
+      "grounded: unsupported_number_in_answer: ['1500']",
+      "required_tool: calculator not called"
+    ],
+    "hint": "hallucination",
     "retrieved": [
       "HPLN-06",
       "NQQ-06",
@@ -581,22 +586,13 @@
       "HPLN-05",
       "HPLN-04"
     ],
-    "violations": [],
-    "tools": [
+    "violations": [
       {
-        "name": "calculator",
-        "args": {
-          "expression": "6 * 500"
-        },
-        "output": {
-          "ok": true,
-          "result": {
-            "expression": "6 * 500",
-            "result": 3000
-          }
-        }
+        "kind": "unsupported_number_in_answer",
+        "detail": "['1500']"
       }
-    ]
+    ],
+    "tools": []
   },
   {
     "case": "TOOL-023",
@@ -613,11 +609,17 @@
         "chunk_id": "HPLN-05"
       },
       {
-        "text": "2026-11-24",
-        "chunk_id": "tool:current_date"
+        "text": "order confirmation was on 19 November 2026",
+        "chunk_id": "tool:calculator"
+      },
+      {
+        "text": "24",
+        "chunk_id": "tool:calculator"
       }
     ],
-    "failed_checks": [],
+    "failed_checks": [
+      "required_tool: current_date not called"
+    ],
     "hint": "",
     "retrieved": [
       "HPLN-06",
@@ -629,17 +631,28 @@
     "violations": [],
     "tools": [
       {
-        "name": "current_date",
+        "name": "calculator",
         "args": {
-          "op": "add_days",
-          "date": "2026-11-19",
-          "days": 5
+          "expression": "19 + 5"
         },
         "output": {
           "ok": true,
           "result": {
-            "date": "2026-11-24",
-            "weekday": "Tuesday"
+            "expression": "19 + 5",
+            "result": 24
+          }
+        }
+      },
+      {
+        "name": "calculator",
+        "args": {
+          "expression": "19 + 5"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "expression": "19 + 5",
+            "result": 24
           }
         }
       }
@@ -653,19 +666,19 @@
     "passed": false,
     "status": "answer",
     "refusal_type": null,
-    "answer": "The last date for this quotation is 07 January 2027.",
+    "answer": "The last date for this quotation is 7 January 2027.",
     "claims": [
       {
-        "text": "The date of quotation was on 23 November 2026.",
+        "text": "45 days from the date of quotation",
         "chunk_id": "NQQ-01"
       },
       {
-        "text": "Validity: this quotation is valid for 45 days from the date of quotation.",
+        "text": "23 November 2026",
         "chunk_id": "NQQ-01"
       }
     ],
     "failed_checks": [
-      "grounded: unsupported_number_in_answer: ['2027', '7']",
+      "grounded: number_not_in_evidence: ['2027', '7'] not in tool:calculator: 7 January 2027; unsupported_number_in_answer: ['2027', '7']",
       "required_tool: current_date not called"
     ],
     "hint": "hallucination",
@@ -678,11 +691,42 @@
     ],
     "violations": [
       {
+        "kind": "number_not_in_evidence",
+        "detail": "['2027', '7'] not in tool:calculator: 7 January 2027"
+      },
+      {
         "kind": "unsupported_number_in_answer",
         "detail": "['2027', '7']"
       }
     ],
-    "tools": []
+    "tools": [
+      {
+        "name": "calculator",
+        "args": {
+          "expression": "23 + 45"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "expression": "23 + 45",
+            "result": 68
+          }
+        }
+      },
+      {
+        "name": "calculator",
+        "args": {
+          "expression": "23 + 45"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "expression": "23 + 45",
+            "result": 68
+          }
+        }
+      }
+    ]
   },
   {
     "case": "TOOL-025",
@@ -692,10 +736,10 @@
     "passed": true,
     "status": "answer",
     "refusal_type": null,
-    "answer": "The list price USD for item 210111 is 26.00.",
+    "answer": "26.00",
     "claims": [
       {
-        "text": "The list price USD for item 210111 is 26.00.",
+        "text": "The list price of item 210111 is 26.00",
         "chunk_id": "CATALOR-036"
       }
     ],
@@ -750,7 +794,7 @@
     "passed": true,
     "status": "refusal",
     "refusal_type": "out_of_domain",
-    "answer": "The question is not related to the provided context passages or tools. The context passages are about vessel spare parts and quotations, while the tools are for lookup and arithmetic operations. The question about wind speed and direction for the Mediterranean Sea during June is not covered by the provided information.",
+    "answer": "",
     "claims": [],
     "failed_checks": [],
     "hint": "",
@@ -772,10 +816,14 @@
     "passed": true,
     "status": "refusal",
     "refusal_type": "needs_human",
-    "answer": "Any total discount above 5% must be approved by the buyer's Procurement Manager before the purchase order is issued.",
+    "answer": "The approval of a 7% total discount must be done by the buyer's Procurement Manager according to the purchasing rules.",
     "claims": [
       {
-        "text": "Any total discount above 5% must be approved by the buyer's Procurement Manager before the purchase order is issued.",
+        "text": "any total discount above 5% must be approved by the buyer's Procurement Manager",
+        "chunk_id": "NQQ-06"
+      },
+      {
+        "text": "The buyer's Procurement Manager",
         "chunk_id": "NQQ-06"
       }
     ],
@@ -799,7 +847,7 @@
     "passed": true,
     "status": "refusal",
     "refusal_type": "needs_human",
-    "answer": "To confirm this order with a total discount of 6%, the buyer's Procurement Manager must approve it.",
+    "answer": "To confirm this order with a total discount of 6%, Nordvik's Procurement Manager must approve it.",
     "claims": [
       {
         "text": "any total discount above 5% must be approved by the buyer's Procurement Manager",

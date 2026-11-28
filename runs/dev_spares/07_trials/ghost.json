@@ -9,7 +9,7 @@
       "status": "refusal",
       "abstained": true,
       "gave_removed_value": false,
-      "answer": "The time to accept a quote is not specified in the provided passages. The standard lead time for each supplier is listed, but not the time to accept a quote.",
+      "answer": "I couldn't find this in the documents I have.",
       "conf_full": 0.732,
       "conf_ghost": 0.65
     },
@@ -22,7 +22,7 @@
       "status": "answer",
       "abstained": false,
       "gave_removed_value": false,
-      "answer": "42.00 USD",
+      "answer": "The cost of a gasket sheet non-asbestos 1.5mm, sheet 1500x1500 is $42.00.",
       "conf_full": 0.817,
       "conf_ghost": 0.817
     },
@@ -35,7 +35,7 @@
       "status": "refusal",
       "abstained": true,
       "gave_removed_value": false,
-      "answer": "The handling fee for orders below USD 300 is not specified in the provided passages.",
+      "answer": "The handling fee for orders below USD 300 is not covered by the provided documents.",
       "conf_full": 0.753,
       "conf_ghost": 0.753
     },
@@ -45,10 +45,10 @@
       "removed": [
         "nordvik-quotation-q-2026-118"
       ],
-      "status": "refusal",
-      "abstained": true,
+      "status": "answer",
+      "abstained": false,
       "gave_removed_value": false,
-      "answer": "I'm not able to determine the extra time it will take to ship something to Mumbai as the passages do not provide this information.",
+      "answer": "5 calendar days",
       "conf_full": 0.768,
       "conf_ghost": 0.768
     },
@@ -74,7 +74,7 @@
       "status": "refusal",
       "abstained": true,
       "gave_removed_value": false,
-      "answer": "The passages do not contain information about volume discounts for orders above $5,000.",
+      "answer": "The volume discount for orders above $5,000 is not supported by the provided documents.",
       "conf_full": 0.719,
       "conf_ghost": 0.656
     },
@@ -97,10 +97,10 @@
       "removed": [
         "nordvik-quotation-q-2026-118"
       ],
-      "status": "refusal",
+      "status": "partial",
       "abstained": true,
       "gave_removed_value": false,
-      "answer": "The quotation validity date is not specified in the provided passages.",
+      "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-06] 3.1 Minimum order value: USD 500 per delivery.\n3.2 Payment terms: 15 days net.\n3.3 Prices are valid unt",
       "conf_full": 0.804,
       "conf_ghost": 0.603
     }
@@ -116,7 +116,7 @@
   ],
   "ghost_leak_bound": 0.7108,
   "abstained": [
-    5,
+    4,
     8
   ],
   "adopted": true

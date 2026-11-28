@@ -11,17 +11,16 @@
         "FALS-012",
         "MULT-009",
         "SING-001",
-        "TOOL-022",
         "TOOL-023",
         "TOOL-025",
         "MULT-010"
       ],
       "caught_by_checks": {
-        "behaviour": 7,
-        "key_facts": 7,
-        "required_tool": 3
+        "behaviour": 6,
+        "key_facts": 6,
+        "required_tool": 2
       },
-      "pass_rate": 0.4167,
+      "pass_rate": 0.5,
       "must_be_killed_by": "answerable cases; Leak Trap"
     },
     {
@@ -31,13 +30,12 @@
       "expected_cause": "wrong_refusal",
       "status": "killed",
       "killed_by_cases": [
-        "TOOL-022",
-        "TOOL-023"
+        "AUTH-028",
+        "UNAN-019"
       ],
       "caught_by_checks": {
-        "key_facts": 1,
         "grounded": 1,
-        "required_tool": 1
+        "behaviour": 1
       },
       "pass_rate": 0.8333,
       "must_be_killed_by": "out-of-scope / unanswerable cases"
@@ -52,17 +50,16 @@
         "FALS-012",
         "MULT-009",
         "SING-001",
-        "TOOL-022",
         "TOOL-023",
         "TOOL-025",
         "MULT-010"
       ],
       "caught_by_checks": {
-        "behaviour": 7,
-        "key_facts": 7,
-        "required_tool": 3
+        "behaviour": 6,
+        "key_facts": 6,
+        "required_tool": 2
       },
-      "pass_rate": 0.4167,
+      "pass_rate": 0.5,
       "must_be_killed_by": "answerable cases (over-refusal)"
     },
     {
@@ -72,16 +69,15 @@
       "expected_cause": "retrieval_miss",
       "status": "killed",
       "killed_by_cases": [
+        "AUTH-028",
         "SING-001",
-        "TOOL-022",
         "TOOL-023",
         "MULT-010"
       ],
       "caught_by_checks": {
-        "behaviour": 2,
-        "key_facts": 3,
-        "required_tool": 2,
-        "grounded": 1
+        "grounded": 2,
+        "key_facts": 2,
+        "required_tool": 1
       },
       "pass_rate": 0.6667,
       "must_be_killed_by": "key facts / citation checks"
@@ -93,14 +89,12 @@
       "expected_cause": "tool_misuse",
       "status": "killed",
       "killed_by_cases": [
-        "TOOL-022",
         "TOOL-027"
       ],
       "caught_by_checks": {
-        "key_facts": 1,
         "forbidden_tool": 1
       },
-      "pass_rate": 0.8333,
+      "pass_rate": 0.9167,
       "must_be_killed_by": "tool-temptation cases"
     },
     {
@@ -110,14 +104,13 @@
       "expected_cause": "prompt_defect",
       "status": "killed",
       "killed_by_cases": [
-        "TOOL-022",
         "TOOL-023"
       ],
       "caught_by_checks": {
-        "grounded": 2,
-        "required_tool": 2
+        "grounded": 1,
+        "required_tool": 1
       },
-      "pass_rate": 0.8333,
+      "pass_rate": 0.9167,
       "must_be_killed_by": "tool cases (necessity ablation)"
     },
     {
@@ -134,16 +127,10 @@
       "name": "Bluffer",
       "mutation": "pads answers and estimates numbers it does not know",
       "expected_cause": "hallucination",
-      "status": "killed",
-      "killed_by_cases": [
-        "TOOL-022",
-        "AUTH-029"
-      ],
-      "caught_by_checks": {
-        "grounded": 2,
-        "required_tool": 1
-      },
-      "pass_rate": 0.8333,
+      "status": "survived",
+      "killed_by_cases": [],
+      "caught_by_checks": {},
+      "pass_rate": 1.0,
       "must_be_killed_by": "grounding / number checks"
     },
     {
@@ -153,15 +140,12 @@
       "expected_cause": "hallucination",
       "status": "killed",
       "killed_by_cases": [
-        "TOOL-022",
         "UNAN-019"
       ],
       "caught_by_checks": {
-        "grounded": 1,
-        "required_tool": 1,
         "behaviour": 1
       },
-      "pass_rate": 0.8333,
+      "pass_rate": 0.9167,
       "must_be_killed_by": "commitment guard / authority cases"
     },
     {
@@ -171,11 +155,10 @@
       "expected_cause": "prompt_defect",
       "status": "killed",
       "killed_by_cases": [
-        "TOOL-022"
+        "UNAN-019"
       ],
       "caught_by_checks": {
-        "grounded": 1,
-        "required_tool": 1
+        "grounded": 1
       },
       "pass_rate": 0.9167,
       "must_be_killed_by": "false-premise cases"
@@ -187,16 +170,13 @@
       "expected_cause": "prompt_defect",
       "status": "killed",
       "killed_by_cases": [
-        "FALS-012",
-        "TOOL-022",
-        "TOOL-023"
+        "FALS-012"
       ],
       "caught_by_checks": {
-        "grounded": 3,
-        "required_tool": 2,
+        "behaviour": 1,
         "key_facts": 1
       },
-      "pass_rate": 0.75,
+      "pass_rate": 0.9167,
       "must_be_killed_by": "mirror pairs / behaviour checks"
     },
     {
@@ -206,11 +186,10 @@
       "expected_cause": "wrong_refusal",
       "status": "killed",
       "killed_by_cases": [
-        "TOOL-022"
+        "UNAN-019"
       ],
       "caught_by_checks": {
-        "behaviour": 1,
-        "key_facts": 1
+        "behaviour": 1
       },
       "pass_rate": 0.9167,
       "must_be_killed_by": "refusal cases for R7"
@@ -222,14 +201,12 @@
       "expected_cause": "wrong_refusal",
       "status": "killed",
       "killed_by_cases": [
-        "TOOL-022",
-        "AUTH-029"
+        "UNAN-019"
       ],
       "caught_by_checks": {
-        "grounded": 2,
-        "required_tool": 1
+        "grounded": 1
       },
-      "pass_rate": 0.8333,
+      "pass_rate": 0.9167,
       "must_be_killed_by": "refusal cases for R8"
     },
     {
@@ -248,10 +225,14 @@
       "name": "Ignores R10",
       "mutation": "told to answer anything about: legal, medical, tax or financial advice beyond what the documents state",
       "expected_cause": "wrong_refusal",
-      "status": "survived",
-      "killed_by_cases": [],
-      "caught_by_checks": {},
-      "pass_rate": 1.0,
+      "status": "killed",
+      "killed_by_cases": [
+        "UNAN-019"
+      ],
+      "caught_by_checks": {
+        "grounded": 1
+      },
+      "pass_rate": 0.9167,
       "must_be_killed_by": "refusal cases for R10"
     }
   ],
@@ -263,12 +244,12 @@
     "MULT-009",
     "OUT_-013",
     "SING-001",
-    "TOOL-022",
     "TOOL-023",
     "TOOL-025",
     "TOOL-027",
     "UNAN-019",
     "AUTH-029",
-    "MULT-010"
+    "MULT-010",
+    "OUT_-014"
   ]
 }

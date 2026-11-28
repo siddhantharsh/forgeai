@@ -546,6 +546,22 @@ class EvalGenerator:
             self.funnel[cat].kept += 1
         return cases
 
+    def requirement_cases(self, req_id: str, text: str, refusal_type: str | None, k: int = 2) -> list[EvalCase]:
+        """Targeted refusal cases for one must-refuse requirement (used by eval self-repair)."""
+        sys, user = P("evalgen/requirement_probe", purpose=self.req.purpose, requirement=text, k=k)
+        try:
+            qs = self.gw.json("builder", sys, user, Tempts, stage="evalgen", temperature=0.5, max_tokens=400).questions
+        except Exception:
+            return []
+        out = []
+        for q in qs[:k]:
+            self._gen("requirement")
+            out.append(EvalCase(id=self._id("requirement"), category="requirement", question=q.question, expected="refuse",
+                                refusal_types=["not_covered", "needs_human", "out_of_domain"], requirement=req_id,
+                                topic=f"req:{req_id}", provenance="evalgen/requirement_probe", notes=f"tests {req_id}: {text[:80]}"))
+            self.funnel["requirement"].kept += 1
+        return out
+
     def tool_cases(self, k: int) -> list[EvalCase]:
         cases: list[EvalCase] = []
         # calculator: "X per unit" facts -> multiply
