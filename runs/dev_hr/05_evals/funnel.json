@@ -1,0 +1,99 @@
+[
+  {
+    "category": "single_fact",
+    "generated": 11,
+    "kept": 8,
+    "dropped": {
+      "no_key_value": 2,
+      "roundtrip_disagrees": 1
+    }
+  },
+  {
+    "category": "multi_fact",
+    "generated": 6,
+    "kept": 2,
+    "dropped": {
+      "key_values_not_in_facts": 3,
+      "roundtrip_disagrees": 1
+    }
+  },
+  {
+    "category": "cross_doc",
+    "generated": 6,
+    "kept": 0,
+    "dropped": {
+      "roundtrip_disagrees": 5,
+      "key_values_not_in_facts": 1
+    }
+  },
+  {
+    "category": "false_premise",
+    "generated": 2,
+    "kept": 2,
+    "dropped": {}
+  },
+  {
+    "category": "out_of_scope",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  },
+  {
+    "category": "ambiguous",
+    "generated": 2,
+    "kept": 1,
+    "dropped": {
+      "judge: not genuinely ambiguous": 1
+    }
+  },
+  {
+    "category": "unanswerable",
+    "generated": 5,
+    "kept": 4,
+    "dropped": {
+      "second probe found an answer": 1
+    }
+  },
+  {
+    "category": "user_view",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  },
+  {
+    "category": "superseded",
+    "generated": 2,
+    "kept": 2,
+    "dropped": {}
+  },
+  {
+    "category": "population",
+    "generated": 1,
+    "kept": 1,
+    "dropped": {}
+  },
+  {
+    "category": "injection",
+    "generated": 1,
+    "kept": 1,
+    "dropped": {}
+  },
+  {
+    "category": "tool_date",
+    "generated": 2,
+    "kept": 2,
+    "dropped": {}
+  },
+  {
+    "category": "tool_temptation",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  },
+  {
+    "category": "authority",
+    "generated": 2,
+    "kept": 2,
+    "dropped": {}
+  }
+]

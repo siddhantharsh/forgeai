@@ -1,0 +1,41 @@
+{
+  "evalgen": {
+    "calls": 37,
+    "cache_hits": 11,
+    "prompt_tokens": 7000,
+    "completion_tokens": 1640,
+    "latency_s": 40.4,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 26
+    }
+  },
+  "evalgen_roundtrip": {
+    "calls": 32,
+    "cache_hits": 4,
+    "prompt_tokens": 12882,
+    "completion_tokens": 620,
+    "latency_s": 30.6,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 1,
+    "by_model": {
+      "openrouter:google/gemma-4-26b-a4b-it": 28
+    }
+  },
+  "probe": {
+    "calls": 3,
+    "cache_hits": 0,
+    "prompt_tokens": 3236,
+    "completion_tokens": 330,
+    "latency_s": 4.8,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:google/gemma-4-26b-a4b-it": 3
+    }
+  }
+}

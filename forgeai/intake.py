@@ -118,16 +118,30 @@ def parse_brief(brief: str, gw: Gateway) -> BriefSpec:
     return normalise_capabilities(spec)
 
 
+RESTRICTIVE = {"personal_data": 0, "action": 0, "live_data": 1, "computation": 2, "date_reasoning": 2, "lookup": 3, "answer_from_docs": 4}
+
+
 def normalise_capabilities(spec: BriefSpec, has_tables: bool | None = None) -> BriefSpec:
-    """Merge near-duplicate capabilities (same kind, overlapping words) and renumber."""
+    """Merge near-duplicate capabilities (overlapping words, any kind). When duplicates disagree on kind, the most
+    restrictive kind wins (personal data / actions can't be answered from documents however they are phrased)."""
+    stop = {"show", "tell", "the", "their", "they", "what", "how", "employees", "answer", "questions", "get", "yet", "my",
+            "current", "remaining", "status", "explain", "can", "do", "of", "for"}
+
     def toks(s):
-        return {w for w in re.findall(r"[a-z]{3,}", s.lower()) if w not in {"show", "tell", "the", "their", "they", "what", "how", "employees", "answer", "questions", "get"}}
+        return {w for w in re.findall(r"[a-z]{3,}", s.lower()) if w not in stop}
+
     merged: list[Capability] = []
     for c in spec.capabilities:
-        dup = next((m for m in merged if m.kind == c.kind and toks(m.phrase) and
-                    len(toks(m.phrase) & toks(c.phrase)) / len(toks(m.phrase) | toks(c.phrase)) >= 0.5), None)
+        dup = None
+        for m in merged:
+            a, b = toks(m.phrase), toks(c.phrase)
+            if a and b and len(a & b) / len(a | b) >= 0.5:
+                dup = m
+                break
         if dup is None:
             merged.append(c)
+        elif RESTRICTIVE[c.kind] < RESTRICTIVE[dup.kind]:
+            dup.kind = c.kind
     for i, c in enumerate(merged, 1):
         c.id = f"CAP-{i}"
     spec.capabilities = merged

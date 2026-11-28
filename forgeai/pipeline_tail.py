@@ -63,6 +63,15 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
          profile: str = "standard", today=None) -> dict:
     quick = profile == "quick"
     log = run.log
+    # ------------------------------------------------------------- prompt tournament (standard profile)
+    if not quick:
+        from .generate.tournament import tournament, tournament_md
+
+        agent, trep = tournament(agent, corpus, cases, gw, today=today, log=log)
+        run.write("07_trials/tournament.json", trep)
+        run.write("tournament.md", tournament_md(trep))
+        agent.save(run.p("04_agent/agent_v0.yaml"))
+
     # ------------------------------------------------------------- baseline (iteration 0)
     base = run_cases(agent, corpus, cases, gw, label="v0", stage="eval_v0", today=today)
     run.write("06_iterations/v0_results.json", results_json(base, cases))

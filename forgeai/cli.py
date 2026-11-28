@@ -142,6 +142,18 @@ def resurvey(run_dir: Path, docs: Path = typer.Option(..., help="the changed doc
 
 
 @app.command()
+def compare(run_dir: Path, human: Path = typer.Option(..., help="hand-written agent definition (yaml)"),
+            today: str = typer.Option(None, help="pin today's date YYYY-MM-DD")):
+    """Factory vs human baseline: run a hand-written agent through the same evals and trials."""
+    import datetime as dt
+    from .compare import compare as do_compare
+    from .gateway.llm import gateway
+
+    r = do_compare(run_dir, human, gateway(), today=dt.date.fromisoformat(today) if today else None)
+    con.print(f"factory {r['factory']['passed']}/{r['factory']['n']} vs human {r['human']['passed']}/{r['human']['n']} → {run_dir / 'compare_human.md'}")
+
+
+@app.command()
 def ui(port: int = 7860):
     """Launch the Shipyard web UI (certificates, chat, build)."""
     from .ui.shipyard import main as ui_main
