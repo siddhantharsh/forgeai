@@ -1,0 +1,38 @@
+NORDVIK MARINE SUPPLY AS
+Strandkaien 14, 5013 Bergen, Norway | sales@nordvik-marine.example
+
+QUOTATION No. Q-2026-118
+Date of quotation: 10 November 2026
+Validity: this quotation is valid for 45 days from the date of quotation.
+Buyer: Purchasing Desk, ship management (fleet account FA-2291)
+
+1. PRICES (USD, per unit of issue, ex-works Bergen unless stated)
+IMPA 330211  Gland packing PTFE 10mm ............ 55.00 per KG    MOQ 5 KG    lead time 12 days
+IMPA 330212  Gland packing PTFE 12mm ............ 58.50 per KG    MOQ 5 KG    lead time 12 days
+IMPA 330301  O-ring kit nitrile 386 pcs ......... 89.00 per SET   MOQ 1 SET   lead time 10 days
+IMPA 610601  Stud bolt high tensile M16x120 ...... 3.70 per PCE   MOQ 50 PCE  lead time 14 days
+IMPA 750101  Mechanical seal 35mm ............... 179.00 per SET  MOQ 2 SET   lead time 21 days
+IMPA 750102  Mechanical seal 38mm ............... 191.00 per SET  MOQ 2 SET   lead time 21 days
+IMPA 750111  Pump impeller bronze 200mm ......... 615.00 per PCE  MOQ 1 PCE   lead time 35 days
+IMPA 750121  Shaft sleeve stainless 35mm ......... 84.00 per PCE  MOQ 2 PCE   lead time 18 days
+IMPA 550301  Fuel oil filter element 10 micron ... 44.00 per PCE  MOQ 12 PCE  lead time 10 days
+IMPA 550321  Air filter element, main compressor . 61.00 per PCE  MOQ 4 PCE   lead time 14 days
+IMPA 330811  Immersion suit SOLAS universal ..... 255.00 per PCE  MOQ 4 PCE   lead time 20 days
+IMPA 330831  SCBA cylinder 6.8L composite ....... 498.00 per PCE  MOQ 2 PCE   lead time 28 days
+IMPA 330841  Portable gas detector 4-gas ........ 665.00 per PCE  MOQ 1 PCE   lead time 24 days
+IMPA 790101  LED floodlight 100W marine ......... 205.00 per PCE  MOQ 2 PCE   lead time 16 days
+IMPA 210101  Mooring rope PP 64mm x 220m ....... 1420.00 per COIL MOQ 1 COIL  lead time 30 days
+
+2. DELIVERY
+2.1 Lead times are counted in calendar days from receipt of a confirmed purchase order and include sea or air freight to the delivery port.
+2.2 Delivery ports: Singapore, Rotterdam, Mumbai and Fujairah. Delivery to Mumbai adds 4 days to the lead times above.
+2.3 Delivery to any other port is quoted separately.
+
+3. DISCOUNTS
+3.1 A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.
+3.2 Nordvik may grant additional project discounts. Under the buyer's own purchasing rules, any total discount above 5% must be approved by the buyer's Procurement Manager before the purchase order is issued.
+
+4. PAYMENT AND TERMS
+4.1 Payment terms: 30 days net from the date of invoice.
+4.2 Prices exclude VAT and local import duties.
+4.3 Orders below USD 300 incur a handling fee of USD 45.

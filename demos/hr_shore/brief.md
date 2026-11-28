@@ -1,0 +1,1 @@
+I need an assistant that answers HR policy questions for our shore staff in Mumbai and Chennai: leave, travel and allowances, and the code of conduct. People should be able to ask it things like how many days of leave they get or what they can claim for a vessel visit. It should also tell employees their remaining leave balance and the status of their health-insurance claims.
