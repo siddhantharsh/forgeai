@@ -1,3 +1,6 @@
 [     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/ship_spares/docs
 [     0s] ingest: 3 docs, 50 chunks, pages {'ok': 3}, 2 hygiene findings
 [    13s] ledger: 72 facts (71 quote-verified)
+[     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/ship_spares/docs
+[     0s] ingest: 3 docs, 50 chunks, pages {'ok': 3}, 2 hygiene findings
+[     0s] ledger: 72 facts (71 quote-verified)

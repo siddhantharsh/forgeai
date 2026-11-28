@@ -1,0 +1,48 @@
+{
+  "purpose": "Answer HR policy questions for shore staff in Mumbai and Chennai",
+  "audience": "shore staff in Mumbai and Chennai",
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "phrase": "explain leave policy",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-2",
+      "phrase": "explain code of conduct",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-3",
+      "phrase": "how many days of leave do I get",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-4",
+      "phrase": "what can I claim for a vessel visit",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-5",
+      "phrase": "show my current leave balance",
+      "kind": "personal_data"
+    },
+    {
+      "id": "CAP-6",
+      "phrase": "show my remaining leave balance",
+      "kind": "date_reasoning"
+    },
+    {
+      "id": "CAP-7",
+      "phrase": "show the status of my health-insurance claims",
+      "kind": "personal_data"
+    },
+    {
+      "id": "CAP-8",
+      "phrase": "show the status of my health-insurance claims yet",
+      "kind": "date_reasoning"
+    }
+  ],
+  "tone": "professional",
+  "out_of_scope": []
+}

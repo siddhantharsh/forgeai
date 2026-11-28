@@ -24,6 +24,7 @@ roles:
   # judge + eval round-trip: deliberately a different model family from the agent
   judge:
     - google:gemma-4-26b-a4b-it
+    - openrouter:google/gemma-4-26b-a4b-it
     - groq:qwen/qwen3.8-27b
     - openrouter:google/gemma-4-26b-a4b-it:free
     - ollama:gemma3:4b

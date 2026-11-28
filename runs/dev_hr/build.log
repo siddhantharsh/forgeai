@@ -2,3 +2,15 @@
 [     1s] ingest: 4 docs, 32 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
 [     1s]   ⚠ 04_Code_of_Conduct_scan.pdf p1: ocr: no text layer; OCR recovered 894 chars (verify: OCR can misread numbers)
 [    33s] ledger: 81 facts (76 quote-verified)
+[   142s] intake: 8 capabilities requested; doc-blind user questions: 14 (3 covered / 2 partial / 9 missing)
+[   142s]   partial  explain leave policy  (1.5/4 user questions answerable from the documents)
+[   142s]   partial  explain code of conduct  (no user questions probed)
+[   142s]   covered  how many days of leave do I get  (1/1 user questions answerable from the documents)
+[   142s]   covered  what can I claim for a vessel visit  (1.5/2 user questions answerable from the documents)
+[   142s]   missing  show my current leave balance  (personal data needs a live system, not documents)
+[   142s]   partial  show my remaining leave balance  (date_reasoning tool available but few supporting facts found)
+[   142s]   missing  show the status of my health-insurance claims  (personal data needs a live system, not documents)
+[   142s]   partial  show the status of my health-insurance claims yet  (date_reasoning tool available but few supporting facts found)
+[   142s] requirements: 16 (6 must-answer, 7 must-refuse); questions asked: 5; assumptions: 5
+[   142s] agent v0: 17 prompt bullets (2478 chars), tools proposed: ['current_date']
+[     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/hr_shore/docs

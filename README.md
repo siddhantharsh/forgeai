@@ -1,0 +1,115 @@
+# ForgeAI
+
+**Give it a one-paragraph brief and a folder of documents. It builds a working, tested agent, then puts every claim about
+that agent on trial against a control, and hands back the agent with a certificate that says what was proven, how,
+and what is still open.**
+
+```
+forge build --brief brief.md --docs ./docs        # interview → guard → generate → test → trials → controlled fixes → certificate
+forge chat runs/<run>/agent.yaml                   # talk to the produced agent (any definition, one generic runtime)
+forge verify runs/<run>                            # is the certificate still valid for these documents / models?
+forge resurvey runs/<run> --docs ./docs_v2         # documents changed: what broke, and why
+forge ui                                           # Shipyard web UI: certificates, chat, build
+```
+
+## The idea
+
+Every stage of a factory like this runs on a small, imperfect model, including the parts that grade the others. A judge
+saying "grounded, 85%" is just another small model's opinion. So ForgeAI doesn't treat any of its own measurements as
+evidence until they have **beaten a control**:
+
+| Claim ForgeAI makes about the agent | Control it must beat | Trial | Decision it drives |
+|---|---|---|---|
+| "Answers come from the documents" | a hidden **twin corpus** where facts were changed (aimed first at facts the model already knows from memory) | **Leak Trap** | patch accept guard, certificate claim |
+| "It refuses what the documents don't cover" | the same question after the answering sentence is **deleted** | Leak Trap | certificate claim |
+| "It applies the rules correctly" | a **mirror question** on the other side of the same threshold: the verdicts must differ | **Mirror Questions** | certificate claim |
+| "The tests reflect real users" | questions written by a model that **never saw the documents** | Two views | groundability guard, inflation gap |
+| "This fix improved the agent" | a **sham patch** with the same length and position and neutral content | **Sham Arm** | accept / reject every patch |
+| "This failure is caused by X" | the same case with only the gold passage, and a fresh re-run | counterfactual diagnosis | which fix is allowed |
+| "The tests and judge would catch a broken agent" | **saboteur agents**, each with one property broken | **Saboteur Fleet** | kill-rate gate, eval self-repair |
+| "The checks don't raise false alarms" | **known-good answers** (agent given only the gold passage) | **Thymus** | checks that misfire lose their vote |
+| "The groundability guard works" | a **fake capability** injected into the brief | guard canary | guard trust |
+
+The output is a **Class Certificate**: each claim lists its evidence with an independence level (I0 builder-only, which
+can't certify anything, up to I3 intervention with a control) and its *defeaters* (reasons the claim could be false),
+each either eliminated by a named trial or printed as **OPEN**. The certificate expires (`SURVEY-DUE`) when the documents,
+model set or eval set change.
+
+## What a run produces
+
+<!-- filled from the committed demo runs -->
+
+## Pipeline (requirements R1–R9)
+
+1. **Ingest + audit.** PDF / DOCX / MD / TXT / HTML / CSV / XLSX. Every page gets an audit row: text layer, OCR
+   (flagged as unverified), or empty. Hygiene pass: instruction-like strings and draft blocks are **quarantined** (and
+   reused as injection tests), version collisions are detected with the newer version identified, PII is flagged. Tables
+   are indexed twice: as a typed DuckDB table and as `header: value` row chunks.
+2. **Fact ledger.** Atomic facts with verbatim quotes (verified against the source), conditions and the population they
+   apply to. This is the shared spine for intake, evals, the Leak Trap and Mirror Questions.
+3. **Intake (R1).** The brief is parsed into capabilities. A model that has **not seen the documents** writes the questions
+   real users would ask, and a cross-family judge checks whether the documents answer them (quote first, then verdict).
+   Questions to the requester come from **gaps between the brief and the documents**: unsupported capabilities, version
+   conflicts, populations the documents mix, missing or OCR-only escalation contacts, authority limits. They are ranked
+   in code by consequence × how much behaviour they change, phrased as concrete scenarios with a default, and capped at 5.
+   Unattended runs take the defaults and log them as assumptions (each becomes a certificate defeater).
+4. **Groundability guard (R2).** Promised capabilities the documents cannot support are BLOCKING: they compile into
+   refusal-with-hand-off rules and refusal tests, never into an agent that improvises. A guard canary checks the guard.
+5. **Agent generator (R3).** Requirements are routed to the cheapest enforcer: runtime guards (citations restricted to
+   retrieved passages, numbers checked against evidence, commitment guard), retrieval settings (superseded tagging,
+   applicability), tool gates, the output contract, and only then short ID'd prompt rules under a length budget. Tools
+   are proposed from evidence and kept only if **ablation** shows a case breaks without them.
+6. **Eval generator (R4).** ≥20 cases generated from the documents across 14 types: single fact (with a lexical-distance
+   rewrite kept only if the source passage's BM25 rank drops), multi-fact, cross-document (checked by deleting each
+   document in turn), false premise, judge-validated ambiguity, doc-blind unanswerable near-misses (second-opinion
+   probed), out-of-scope, superseded version, wrong population, injection, authority, tool, tool-temptation.
+   Gold for table, arithmetic and date questions is **computed in code**. Every answerable item must survive a
+   cross-family round trip from its gold passage. Topic-grouped **dev / sealed** split; the funnel is published.
+7. **Judge (R5).** Deterministic first (behaviour and refusal type, key values, grounding violations, forbidden content
+   and tools, partial refusals, unbacked commitments), then a binary checklist from a model of a **different family**
+   only for what code can't decide. The judge's own reliability is measured, not asserted (saboteurs, Thymus, twin).
+8. **Critic–optimizer (R6).** Failures are diagnosed by counterfactual re-runs, clustered, and patched with ≤3 small
+   operations on ID'd rules. Code-level lint (size budget, **answer-key detector**), a **real arm** with an integrity
+   gate (Leak Trap follow rate, user-view score and answerable recall must not drop), then the **sham arm**. Max 3
+   iterations; the best accepted version ships, and that can be v0.
+9. **Honest report (R7):** the Class Certificate, per-iteration scorecard (exact intervals), remaining failures with the
+   human action that would fix each, blind spots, tools with evidence, assumptions.
+10. **Runtime (R8).** `forge chat` / the UI load any definition. The same code path runs every eval and trial.
+
+## Stretch goals
+
+- **Regression mode:** `forge resurvey` diffs the documents, re-runs the old eval set three ways and classifies each break
+  as REGRESSION, STALE_GOLD (the test is outdated, not the agent) or ORPHANED.
+- **Human checkpoint:** `--checkpoint` pauses for the requester to approve or edit the requirements; edits are validated,
+  diffed and logged.
+- **Budget:** per-stage token, latency and cache metering; quick and standard profiles.
+- **UI:** `forge ui` (Gradio): certificate and trial replay, chat with citations and guard decisions, live builds.
+
+## Models
+
+All stages use small open-weight models through an OpenAI-compatible gateway with automatic fallback, pacing, JSON
+validation with one repair turn, and an on-disk cache (re-runs and demos cost nothing):
+
+| Role | Default | Fallbacks |
+|---|---|---|
+| agent / builder / critic | Llama-3.1-8B-Instruct | gpt-oss-20b, local Qwen3-4B via Ollama |
+| judge (different family) | Gemma-4-26B-A4B / Qwen3.8-27B | local Gemma3-4B |
+
+Edit `forgeai/models.yaml`; `forge ping` shows what is reachable.
+
+## Setup
+
+```
+uv venv --python 3.12 && uv pip install -e ".[dev,ui]"
+cp .env.example .env    # add GROQ_API_KEY, OPENROUTER_API_KEY, GOOGLE_API_KEY (any subset works; Ollama works offline)
+forge ping
+pytest -q
+```
+
+## Limitations (said plainly)
+
+- Every test question is generated. The doc-blind user view narrows the gap to real traffic; it doesn't close it.
+- With 20–50 cases most patches cannot be *proven* better than their sham. ForgeAI says so ("provisional" or
+  "rejected") instead of claiming the gain.
+- Saboteurs are easier to catch than real failures, so kill rates are an upper bound on check quality.
+- OCR'd pages and the escalation contact found on them are marked unverified.
