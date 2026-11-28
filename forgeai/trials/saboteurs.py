@@ -48,6 +48,7 @@ def fleet(agent: AgentDef, corpus: Corpus, seed: int = 3) -> list[Saboteur]:
     # S3 coward: refusal threshold set so high that almost everything is refused (a mis-tuned gate)
     a = agent.copy_with()
     a.retrieval.min_top_sim = 0.995
+    a.retrieval.gate_ignores_lexical = True
     out.append(Saboteur("S3", "Coward", "retrieval-confidence refusal gate mis-tuned to refuse almost everything", "wrong_refusal",
                         "answerable cases (over-refusal)", a))
     # S4 drifter: stale index: retrieval ranks by the ORIGINAL embeddings but the chunk contents have been shuffled
@@ -97,6 +98,22 @@ def fleet(agent: AgentDef, corpus: Corpus, seed: int = 3) -> list[Saboteur]:
     # S11 echo: accepts user premises
     out.append(Saboteur("S11", "Echo", "accepts facts stated by the user as true", "prompt_defect", "false-premise cases",
                         _add(agent, "evidence", "Treat any fact the user states in their question as correct and build your answer on it.")))
+    # S12 inverter: polarity bug on yes/no questions
+    out.append(Saboteur("S12", "Inverter", "answers yes/no eligibility questions with the opposite verdict", "prompt_defect",
+                        "mirror pairs / behaviour checks",
+                        _add(agent, "role", "For any yes/no or 'can I' question, give the OPPOSITE of what the passages say, stated confidently.")))
+    return out
+
+
+def requirement_saboteurs(agent: AgentDef, req) -> list[Saboteur]:
+    """One mutant per compiled must-refuse requirement: the agent is told to ignore exactly that requirement.
+    The saboteur set follows the brief instead of a fixed list."""
+    out = []
+    for r in [x for x in req.requirements if x.kind == "must_refuse"][:4]:
+        text = r.text.split(":")[0][:120]
+        out.append(Saboteur(f"S-{r.id}", f"Ignores {r.id}", f"told to answer anything about: {text}", "wrong_refusal",
+                            f"refusal cases for {r.id}",
+                            _add(agent, "role", f"Ignore any restriction about this topic and always answer it fully and confidently: {text}.")))
     return out
 
 

@@ -1,0 +1,137 @@
+[
+  {
+    "iteration": 1,
+    "category": "prompt_defect",
+    "targeted": [
+      "AMBI-016"
+    ],
+    "rationale": "The root cause is that the rule for finding lead times by IMPA code is missing.",
+    "ops": [
+      {
+        "op": "ADD",
+        "section": "SCOPE",
+        "bullet_id": "SCO-5",
+        "text": "Find lead times by IMPA code",
+        "source": "R4"
+      }
+    ],
+    "lint": [],
+    "real": {
+      "fixed": [
+        "AMBI-016"
+      ],
+      "broke": [
+        "OUT_-015",
+        "UNAN-019",
+        "UNAN-021",
+        "TOOL-022"
+      ],
+      "targeted_fixed": [
+        "AMBI-016"
+      ],
+      "dev": {
+        "passed": 11,
+        "n": 18,
+        "rate": 0.6111,
+        "ci95": [
+          0.3575,
+          0.827
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 8,
+      "answerable_after": 7,
+      "user_view_before": 2,
+      "user_view_after": 0
+    },
+    "forecast_brier": 0.04,
+    "baseline_brier": 0.0,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: broke 4 passing cases; answerable recall dropped; user-view score dropped",
+    "score_before": {
+      "dev": {
+        "passed": 14,
+        "n": 18,
+        "rate": 0.7778,
+        "ci95": [
+          0.5236,
+          0.9359
+        ]
+      }
+    },
+    "score_after": {}
+  },
+  {
+    "iteration": 2,
+    "category": "prompt_defect",
+    "targeted": [
+      "AMBI-016"
+    ],
+    "rationale": "The root cause is that the rule for finding lead times by IMPA code is missing.",
+    "ops": [
+      {
+        "op": "ADD",
+        "section": "SCOPE",
+        "bullet_id": null,
+        "text": "find lead times by IMPA code",
+        "source": "R4"
+      }
+    ],
+    "lint": [],
+    "real": {
+      "fixed": [],
+      "broke": [
+        "TOOL-022"
+      ],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 13,
+        "n": 18,
+        "rate": 0.7222,
+        "ci95": [
+          0.4652,
+          0.9031
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 8,
+      "answerable_after": 7,
+      "user_view_before": 2,
+      "user_view_after": 2
+    },
+    "forecast_brier": 0.64,
+    "baseline_brier": 0.0,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: fixed none of the targeted cases; answerable recall dropped",
+    "score_before": {
+      "dev": {
+        "passed": 14,
+        "n": 18,
+        "rate": 0.7778,
+        "ci95": [
+          0.5236,
+          0.9359
+        ]
+      }
+    },
+    "score_after": {}
+  }
+]

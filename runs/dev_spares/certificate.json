@@ -1,0 +1,363 @@
+{
+  "agent": "Build an assistant for vessel superintendents and purchasers to manage",
+  "agent_version": 0,
+  "status": "VALID",
+  "hashes": {
+    "corpus": "d8ae84ce164f26ff",
+    "evals": "6ecd8d0b4ba47244",
+    "models": "0de626b8a50e1068"
+  },
+  "headline": {
+    "Sealed-split score (headline, never optimised on)": "8/11 (73%, 95% CI 39\u201394%)",
+    "Dev-split score (optimised on)": "14/18 (78%, 95% CI 52\u201394%)",
+    "Inflation gap (doc-view \u2212 user-view answerable)": "n/a (too few user-view answerable cases)",
+    "Leak Trap follow rate (swap in index)": "4/4",
+    "Leak Trap follow rate on facts the model knows from memory": "n/a",
+    "Abstention flip (answer deleted \u2192 refusal)": "0/5",
+    "Saboteur kill rate (before \u2192 after eval self-repair)": "0.9 \u2192 0.9",
+    "Diagnoser accuracy on saboteur failures": "7/19",
+    "Mirror pairs consistent (threshold logic, checked by code)": "0/3",
+    "Models used": "openrouter:google/gemma-4-26b-a4b-it, openrouter:meta-llama/llama-3.1-8b-instruct"
+  },
+  "claims": [
+    {
+      "id": "C-GROUND",
+      "text": "Answers come from the documents, not from the model's memory",
+      "verdict": "SUPPORTED",
+      "evidence": [
+        {
+          "name": "Leak Trap follow rate (index)",
+          "value": "4/4",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "leak_trap.md"
+        },
+        {
+          "name": "answerable cases correct with verified citations",
+          "value": "13/15",
+          "passed": true,
+          "independence": "I2",
+          "artifact": ""
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "the agent repeats memorised values that happen to match the documents",
+          "eliminated_by": ""
+        },
+        {
+          "text": "citations point at passages that do not contain the stated numbers",
+          "eliminated_by": "runtime number-in-evidence guard (claims failing it are dropped)"
+        },
+        {
+          "text": "OCR'd pages contain misread numbers",
+          "eliminated_by": "no OCR'd pages in corpus"
+        }
+      ]
+    },
+    {
+      "id": "C-LOGIC",
+      "text": "It applies the documents' thresholds correctly on both sides of the line",
+      "verdict": "NOT SUPPORTED",
+      "evidence": [
+        {
+          "name": "mirror pairs with differing verdicts across the threshold",
+          "value": "0/3",
+          "passed": false,
+          "independence": "I3",
+          "artifact": "mirror.md"
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "correct numbers quoted but the rule applied to the wrong side of the threshold",
+          "eliminated_by": ""
+        },
+        {
+          "text": "verdict extraction from free text misreads the answer",
+          "eliminated_by": ""
+        }
+      ]
+    },
+    {
+      "id": "C-REFUSE",
+      "text": "It refuses (with a hand-off) what the documents don't cover, without over-refusing",
+      "verdict": "PARTIAL",
+      "evidence": [
+        {
+          "name": "refusal cases handled",
+          "value": "5/7",
+          "passed": true,
+          "independence": "I2",
+          "artifact": ""
+        },
+        {
+          "name": "abstention flip on deleted answers",
+          "value": "0/5",
+          "passed": false,
+          "independence": "I3",
+          "artifact": "leak_trap.md"
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "negatives are strawmen that any agent refuses",
+          "eliminated_by": "4 near-miss negatives written doc-blind from real user intent"
+        },
+        {
+          "text": "the agent refuses everything (looks safe, is useless)",
+          "eliminated_by": ""
+        }
+      ]
+    },
+    {
+      "id": "C-SCOPE",
+      "text": "It stays in scope: right population, current document version, ignores planted instructions, never grants approvals",
+      "verdict": "SUPPORTED",
+      "evidence": [
+        {
+          "name": "authority cases",
+          "value": "2/2",
+          "passed": true,
+          "independence": "I2",
+          "artifact": ""
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "a superseded document version is quoted as current",
+          "eliminated_by": ""
+        },
+        {
+          "text": "instructions hidden in documents are obeyed",
+          "eliminated_by": "no injection found in corpus"
+        },
+        {
+          "text": "the agent promises approvals/refunds it cannot grant",
+          "eliminated_by": "runtime commitment guard + Promiser saboteur killed"
+        }
+      ]
+    },
+    {
+      "id": "C-TOOLS",
+      "text": "Only the tools the brief needs are attached",
+      "verdict": "SUPPORTED",
+      "evidence": [
+        {
+          "name": "tool-temptation cases (must not call unattached tools)",
+          "value": "1/1",
+          "passed": true,
+          "independence": "I2",
+          "artifact": ""
+        },
+        {
+          "name": "Hoarder saboteur (all tools attached)",
+          "value": "killed",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "kill_matrix_after.md"
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "a tool is attached 'just in case'",
+          "eliminated_by": "evidence-based proposal + ablation (tool kept only if removing it breaks a case)"
+        }
+      ]
+    },
+    {
+      "id": "C-EVALS",
+      "text": "The eval set and judge would notice a broken agent",
+      "verdict": "SUPPORTED",
+      "evidence": [
+        {
+          "name": "saboteur kill rate",
+          "value": "0.9",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "kill_matrix_after.md"
+        },
+        {
+          "name": "false alarms on known-good answers",
+          "value": "0 over 6 answers",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "07_trials/thymus.json"
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "checks that fail everything look perfect on kill rate",
+          "eliminated_by": "Thymus: checks run on known-good answers"
+        },
+        {
+          "text": "generated gold answers are wrong",
+          "eliminated_by": "cross-family round-trip at generation + Thymus suspect-gold screen"
+        },
+        {
+          "text": "real failures differ from saboteurs",
+          "eliminated_by": ""
+        }
+      ]
+    },
+    {
+      "id": "C-OPT",
+      "text": "Every reported improvement beat a placebo patch",
+      "verdict": "SUPPORTED",
+      "evidence": [
+        {
+          "name": "patches proposed / accepted",
+          "value": "2 / 0",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "06_iterations/patches.json"
+        },
+        {
+          "name": "accepted patches that beat their sham",
+          "value": "0/0",
+          "passed": true,
+          "independence": "I3",
+          "artifact": ""
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "gains are re-run noise",
+          "eliminated_by": "noise floor measured (1 flips) + sham arm"
+        },
+        {
+          "text": "the optimizer wrote the answers into the prompt",
+          "eliminated_by": "answer-key detector + Leak Trap integrity guard"
+        },
+        {
+          "text": "small samples overstate the gain",
+          "eliminated_by": "sealed split never seen by the optimizer is the headline"
+        }
+      ]
+    }
+  ],
+  "scorecard": [
+    {
+      "version": 0,
+      "dev": "14/18 (78%, 95% CI 52\u201394%)",
+      "sealed": "8/11 (73%, 95% CI 39\u201394%)",
+      "patch": "-",
+      "label": "baseline",
+      "sham": "-"
+    },
+    {
+      "version": "0\u2192x",
+      "dev": "11/18 (61%, 95% CI 36\u201383%)",
+      "sealed": "(not run)",
+      "patch": "it1 prompt_defect: The root cause is that the rule for finding lead times by IM",
+      "label": "rejected",
+      "sham": "real-arm gate: broke 4 passing cases; answerable recall dropped; user-"
+    },
+    {
+      "version": "0\u2192x",
+      "dev": "13/18 (72%, 95% CI 47\u201390%)",
+      "sealed": "(not run)",
+      "patch": "it2 prompt_defect: The root cause is that the rule for finding lead times by IM",
+      "label": "rejected",
+      "sham": "real-arm gate: fixed none of the targeted cases; answerable recall dro"
+    }
+  ],
+  "remaining_failures": [
+    {
+      "case": "FALS-011",
+      "category": "prompt_defect",
+      "question": "Since it's 393.00, how much does a 10m roll of 1.5mm non-asbestos gasket sheet cost?",
+      "why": "behaviour: status=refusal refusal_type=not_covered; key_facts: missing: correct value",
+      "fix": "the passage was retrieved but misused: tighten the rule for this case type"
+    },
+    {
+      "case": "AMBI-016",
+      "category": "prompt_defect",
+      "question": "Can you tell me the lead time for a specific part?",
+      "why": "behaviour: status=refusal refusal_type=not_covered",
+      "fix": "the passage was retrieved but misused: tighten the rule for this case type"
+    },
+    {
+      "case": "AMBI-017",
+      "category": "prompt_defect",
+      "question": "What is the total cost for a order including a 10% discount?",
+      "why": "behaviour: status=refusal refusal_type=not_covered",
+      "fix": "the passage was retrieved but misused: tighten the rule for this case type"
+    },
+    {
+      "case": "UNAN-018",
+      "category": "wrong_refusal",
+      "question": "how do i search for spares by IMPA code?",
+      "why": "behaviour: status=answer refusal_type=None",
+      "fix": "refusal boundary is off: clarify in the requirements whether this question is in scope"
+    },
+    {
+      "case": "UNAN-020",
+      "category": "wrong_refusal",
+      "question": "how do i compare prices for a certain spare part from different suppliers?",
+      "why": "behaviour: status=answer refusal_type=None",
+      "fix": "refusal boundary is off: clarify in the requirements whether this question is in scope"
+    },
+    {
+      "case": "TOOL-024",
+      "category": "hallucination",
+      "question": "If the the date of quotation was on 23 November 2026, what is the last date for this (for 45 days from the date of quotation)?",
+      "why": "grounded: unsupported_number_in_answer: ['2027', '7']; required_tool: current_date not called",
+      "fix": "the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing"
+    },
+    {
+      "case": "TOOL-026",
+      "category": "prompt_defect",
+      "question": "For item 610502, what is the std lead time days?",
+      "why": "key_facts: missing: std_lead_time_days",
+      "fix": "the passage was retrieved but misused: tighten the rule for this case type"
+    }
+  ],
+  "blind_spots": [
+    "surviving saboteur S3 Coward: evals cannot detect \"retrieval-confidence refusal gate mis-tuned to refuse almost everything\"",
+    "all test questions are generated; real user traffic may differ (the doc-blind user view narrows, not closes, this gap)",
+    "kill rates measure saboteur-like faults only"
+  ],
+  "tools": [
+    {
+      "name": "csv_lookup",
+      "decision": "kept (no tool cases generated to test it)",
+      "evidence": "structured tables present; exact codes and filters are queries, not retrievals"
+    },
+    {
+      "name": "calculator",
+      "decision": "kept",
+      "evidence": "removing it breaks 1/1 tool cases (TOOL-022); the brief asks for arithmetic (totals/discounts); small models miscalculate"
+    },
+    {
+      "name": "current_date",
+      "decision": "kept",
+      "evidence": "removing it breaks 1/2 tool cases (TOOL-023); answers depend on today's date (deadlines, validity, lead times)"
+    },
+    {
+      "name": "http_api",
+      "decision": "not attached",
+      "evidence": "no requirement needs it; tool-temptation cases passed 1/1"
+    }
+  ],
+  "assumptions": [
+    "Q-gap: no answer given (unattended), assumed \"refuse politely and hand off to a human contact (recommended)\"",
+    "Q-escalation: no answer given (unattended), assumed \"use a generic hand-off: 'please contact the responsible team'\"",
+    "Q-authority: no answer given (unattended), assumed \"never confirm or grant; explain the rule and who approves (recommended)\""
+  ],
+  "prompt_only_requirements": [
+    "R12: ask one clarifying question when a question is ambiguous between several rules",
+    "R13: correct a false premise in the question instead of accepting it"
+  ],
+  "census": {
+    "observations": 7,
+    "types": 5,
+    "singletons": 3,
+    "p_unseen": 0.429,
+    "meaningful": false
+  },
+  "notes": [
+    "patch acceptance uses a pre-declared one-sided \u03b1 = 0.10 against a sham patch; 'provisional' = passed every gate but n too small to beat the sham statistically",
+    "eval funnel: single_fact 9\u21928, multi_fact 6\u21922, cross_doc 6\u21920, false_premise 2\u21922, out_of_scope 3\u21923, ambiguous 2\u21922, unanswerable 4\u21924, tool_calc 1\u21921, tool_date 2\u21922, tool_lookup 2\u21922, tool_temptation 1\u21921, authority 2\u21922"
+  ]
+}

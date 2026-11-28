@@ -21,6 +21,11 @@ roles:
     - openrouter:meta-llama/llama-3.1-8b-instruct
     - groq:openai/gpt-oss-20b|reasoning_effort=low
     - ollama:qwen3:4b
+  # critic / optimizer: a third family (neither the agent's nor the judge's), so patches can't learn the judge's tastes
+  critic:
+    - groq:qwen/qwen3.8-27b
+    - openrouter:qwen/qwen3-14b
+    - openrouter:meta-llama/llama-3.1-8b-instruct
   # judge + eval round-trip: deliberately a different model family from the agent
   judge:
     - google:gemma-4-26b-a4b-it

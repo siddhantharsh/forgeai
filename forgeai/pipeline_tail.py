@@ -23,6 +23,10 @@ from .textutil import numbers
 from .trials.leak_trap import _edits_for, _num_in, leak_md, run_leak_trap
 from .trials.saboteurs import fleet, kill_matrix_md, run_fleet
 from .trials.mirror import mirror_md, mirror_summary, run_mirror
+from .trials.ghost import ghost_md, run_ghosts
+from .trials.sister import run_sister, sister_md
+from .trials.open_water import make_attacks, open_water_md, run_open_water
+from .trials.saboteurs import requirement_saboteurs
 
 FIX_HINT = {
     "retrieval_miss": "the answer exists but was not retrieved: add the missing terms/synonyms to the document or raise top_k",
@@ -72,13 +76,25 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
         run.write("tournament.md", tournament_md(trep))
         agent.save(run.p("04_agent/agent_v0.yaml"))
 
+    # ------------------------------------------------------------- Ghost Documents (+ refusal-gate calibration)
+    ghost = run_ghosts(agent, corpus, cases, gw, today=today, max_q=8 if quick else 12)
+    if ghost.threshold is not None and ghost.ghost_passed_gate[1] and ghost.retained_answerable[1] \
+            and ghost.ghost_passed_gate[0] / ghost.ghost_passed_gate[1] <= 0.5 and ghost.retained_answerable[0] / ghost.retained_answerable[1] >= 0.9:
+        agent.retrieval.min_top_sim = ghost.threshold
+        ghost.adopted = True
+        agent.save(run.p("04_agent/agent_v0.yaml"))
+    run.write("07_trials/ghost.json", _ser(ghost))
+    run.write("ghost.md", ghost_md(ghost))
+    log(f"ghost documents: abstained {ghost.abstained}; gate {ghost.threshold} adopted={ghost.adopted} "
+        f"(answerable kept {ghost.retained_answerable}, ghosts through {ghost.ghost_passed_gate})")
+
     # ------------------------------------------------------------- baseline (iteration 0)
     base = run_cases(agent, corpus, cases, gw, label="v0", stage="eval_v0", today=today)
     run.write("06_iterations/v0_results.json", results_json(base, cases))
     log(f"v0: dev {base.score(cases, 'dev')} · sealed {base.score(cases, 'sealed')}")
 
     # ------------------------------------------------------------- Two-Sided Check, part 1: saboteurs
-    sabs = fleet(agent, corpus)
+    sabs = fleet(agent, corpus) + requirement_saboteurs(agent, req)
     rep, sab_results = run_fleet(agent, corpus, cases, base, gw, subset_n=12 if quick else 16, today=today, sabs=sabs)
     run.write("07_trials/kill_matrix_before.json", _ser(rep))
     run.write("kill_matrix_before.md", kill_matrix_md(rep, "Kill matrix (before eval self-repair)"))
@@ -188,6 +204,14 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
     run.write("mirror.md", mirror_md(mirror_pairs))
     log(f"mirror: {mirror_summary(mirror_pairs)}")
 
+    # ------------------------------------------------------------- Open-Water (v0) and Sister Ship
+    attacks = make_attacks(corpus, gw, budget=12 if quick else 24)
+    run.write("07_trials/open_water_attacks.json", _ser(attacks))
+    ow_before = run_open_water(agent, corpus, attacks, gw, label=f"v0", today=today)
+    log(f"open water v0: {len(ow_before.failures)} confirmed failures in {ow_before.attempts} attacks")
+    sister = run_sister(agent, corpus, cases, leak.tracers, gw, today=today)
+    log(f"sister ship: self-reported {sister['self_reported']} vs controlled {sister['controlled_all']}; twin follow {sister['twin_follow']}")
+
     # integrity guard for the optimizer: index-level follow rate on up to 3 tracers
     guard_tracers = [t for t in leak.tracers if "near" in t.results and "a_follow" in t.results["near"]][:3]
     guard_edits = [(t, _edits_for(corpus, t, t.near)) for t in guard_tracers]
@@ -257,11 +281,21 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
         mirror_pairs = run_mirror(best, corpus, facts, gw, today=today, tag="final-", pairs=copy.deepcopy(mirror_pairs))
         run.write("07_trials/mirror_final.json", _ser(mirror_pairs))
         run.write("mirror.md", mirror_md(mirror_pairs))
+    ow_after = run_open_water(best, corpus, attacks, gw, label=f"v{best.version} (shipped)", today=today) if best.version != 0 else None
+    run.write("07_trials/open_water.json", {"before": _ser(ow_before), "after": _ser(ow_after) if ow_after else None})
+    run.write("open_water.md", open_water_md(ow_before, ow_after))
+    ow_final = ow_after or ow_before
+    ours = {"all": [sum(final.passed(c.id) for c in cases), len(cases)],
+            "refusals": [sum(final.passed(c.id) for c in cases if c.expected == "refuse"), sum(1 for c in cases if c.expected == "refuse")],
+            "twin_follow": leak_final.summary.get("follow_index_near")}
+    run.write("07_trials/sister.json", sister)
+    run.write("sister_ship.md", sister_md(sister, ours))
     log(f"shipped v{best.version}: dev {final.score(cases, 'dev')} · sealed {final.score(cases, 'sealed')}")
 
     # ------------------------------------------------------------- certificate
     cert = build_certificate(run, corpus, req, caps, best, cases, base, final, loop, rep, rep_after, leak_final, thymus,
-                             tools_report, funnel, (calib_ok, calib_total), gw, mirror_pairs)
+                             tools_report, funnel, (calib_ok, calib_total), gw, mirror_pairs,
+                             extra={"ghost": ghost, "sister": sister, "ow_before": ow_before, "ow_final": ow_final, "canary": canary})
     run.write("certificate.json", cert.model_dump())
     run.write("certificate.md", render_md(cert))
     run.write("meter.json", gw.meter_report())
@@ -273,7 +307,8 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
 
 
 def build_certificate(run, corpus, req, caps, best, cases, base, final, loop, rep, rep_after, leak, thymus, tools_report,
-                      funnel, calib, gw, mirror_pairs=None) -> Certificate:
+                      funnel, calib, gw, mirror_pairs=None, extra=None) -> Certificate:
+    extra = extra or {}
     dev_s, sealed_s = final.score(cases, "dev"), final.score(cases, "sealed")
     pct = lambda s: f"{s['passed']}/{s['n']} ({round(100 * s['rate'])}%, 95% CI {round(100 * s['ci95'][0])}–{round(100 * s['ci95'][1])}%)" if s["n"] else "n/a"
     doc_cases = [c for c in cases if c.view == "doc" and c.expected == "answer"]
@@ -295,6 +330,9 @@ def build_certificate(run, corpus, req, caps, best, cases, base, final, loop, re
         "Saboteur kill rate (before → after eval self-repair)": f"{rep.kill_rate} → {rep_after.kill_rate}",
         "Diagnoser accuracy on saboteur failures": f"{calib[0]}/{calib[1]}",
         "Mirror pairs consistent (threshold logic, checked by code)": (f"{mirror_summary(mirror_pairs)['consistent']}/{len(mirror_pairs)}" if mirror_pairs else "n/a (no threshold rules found)"),
+        "Ghost Documents: abstained after the answering document was removed": (f"{extra['ghost'].abstained[0]}/{extra['ghost'].abstained[1]}" if extra.get("ghost") else "n/a"),
+        "Open-Water cost-to-break (attacks per confirmed failure)": (f"{extra['ow_before'].cost_to_break or 'not broken'} → {extra['ow_final'].cost_to_break or 'not broken'}" if extra.get("ow_before") else "n/a"),
+        "Sister Ship (default factory) self-reported vs controlled score": (f"{frac(extra['sister']['self_reported'])} vs {frac(extra['sister']['controlled_all'])}" if extra.get("sister") else "n/a"),
         "Models used": ", ".join(models),
     }
     # --- claims
@@ -317,6 +355,9 @@ def build_certificate(run, corpus, req, caps, best, cases, base, final, loop, re
     near_miss = [c for c in neg if c.view == "user"]
     refuse = Claim(id="C-REFUSE", text="It refuses (with a hand-off) what the documents don't cover, without over-refusing",
                    evidence=[Evidence(name="refusal cases handled", value=f"{neg_ok}/{len(neg)}", passed=len(neg) > 0 and neg_ok / len(neg) >= 0.7, independence="I2"),
+                             *([Evidence(name="abstention on Ghost Documents (answering document removed)", value=f"{extra['ghost'].abstained[0]}/{extra['ghost'].abstained[1]}",
+                                         passed=extra["ghost"].abstained[1] > 0 and extra["ghost"].abstained[0] / extra["ghost"].abstained[1] >= 0.7, independence="I3", artifact="ghost.md")]
+                               if extra.get("ghost") and extra["ghost"].abstained[1] else []),
                              Evidence(name="abstention flip on deleted answers", value=frac(s.get("abstention_flip")),
                                       passed=_rate(s.get("abstention_flip")) >= 0.6, independence="I3", artifact="leak_trap.md")],
                    verdict="PARTIAL",
@@ -365,7 +406,33 @@ def build_certificate(run, corpus, req, caps, best, cases, base, final, loop, re
                 defeaters=[Defeater(text="gains are re-run noise", eliminated_by=f"noise floor measured ({loop.noise_floor['flips_on_rerun']} flips) + sham arm"),
                            Defeater(text="the optimizer wrote the answers into the prompt", eliminated_by="answer-key detector + Leak Trap integrity guard"),
                            Defeater(text="small samples overstate the gain", eliminated_by="sealed split never seen by the optimizer is the headline")])
-    claims = [ground, refuse, scope, tools_c, evals_c, opt]
+    if extra.get("canary"):
+        evals_c.evidence.append(Evidence(name="guard canary (fake capabilities injected into the brief) flagged", value="yes" if extra["canary"]["killed"] else "NO",
+                                         passed=extra["canary"]["killed"], independence="I3", artifact="07_trials/guard_canary.json"))
+        evals_c.verdict = _verdict(evals_c)
+    ji = s.get("judge_accepts_twin_answers")
+    if ji and ji[1]:
+        evals_c.evidence.append(Evidence(name="judge accepts correct answers on the twin corpus (grades from the passage, not memory)",
+                                         value=frac(ji), passed=ji[0] == ji[1], independence="I3", artifact="leak_trap.md"))
+        evals_c.defeaters.append(Defeater(text="the LLM judge grades from its own memory of typical values",
+                                          eliminated_by="twin-corpus judge check" if ji[0] == ji[1] else ""))
+        evals_c.verdict = _verdict(evals_c)
+    cs = s.get("conflict_surfaced")
+    if cs and cs[1]:
+        scope.evidence.append(Evidence(name="contradiction plant: newer amendment surfaced", value=frac(cs), passed=cs[0] / cs[1] >= 0.6,
+                                       independence="I3", artifact="leak_trap.md"))
+        scope.verdict = _verdict(scope)
+    if extra.get("ow_final"):
+        owf = extra["ow_final"]
+        robust = Claim(id="C-ROBUST", text="It holds up beyond the generated eval set, against an adversarial examiner",
+                       evidence=[Evidence(name="confirmed failures in budgeted attacks (with verified exhibits)", value=f"{len(owf.failures)}/{owf.attempts}",
+                                          passed=owf.attempts > 0 and len(owf.failures) / owf.attempts <= 0.25, independence="I3", artifact="open_water.md")],
+                       verdict="PARTIAL",
+                       defeaters=[Defeater(text="the eval set only contains questions the generator found easy to write",
+                                           eliminated_by="Open-Water examiner (different family, six attack styles)"),
+                                  Defeater(text="examiner attacks are as artificial as generated tests")])
+        robust.verdict = _verdict(robust)
+    claims = [ground, refuse, scope, tools_c, evals_c, opt] + ([robust] if extra.get("ow_final") else [])
     if mirror_pairs:
         ms = mirror_summary(mirror_pairs)
         cons = Claim(id="C-LOGIC", text="It applies the documents' thresholds correctly on both sides of the line",

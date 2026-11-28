@@ -1,0 +1,819 @@
+[
+  {
+    "case": "SING-001",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "I'm planning to make a purchase, how long do I have to accept the quote?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You have 45 days from the date of quotation to accept the quote.",
+    "claims": [
+      {
+        "text": "45 days",
+        "chunk_id": "NQQ-01"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-06",
+      "NQQ-05",
+      "NQQ-01",
+      "NQQ-07",
+      "CATALOR-022"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-002",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "How much does a gasket sheet non-asbestos 1.5mm, sheet 1500x1500 cost?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "46.50 USD",
+    "claims": [
+      {
+        "text": "46.50 USD",
+        "chunk_id": "HPLN-03"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-001",
+      "HPLN-03",
+      "CATALOR-002",
+      "CATALOR-003",
+      "HPLN-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-003",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the handling fee for orders below USD 300?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "USD 45",
+    "claims": [
+      {
+        "text": "USD 45",
+        "chunk_id": "NQQ-07"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-07",
+      "HPLN-06",
+      "CATALOR-029",
+      "CATALOR-021",
+      "NQQ-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-004",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "If I ship something to Mumbai, how long will it take extra?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "4 days",
+    "claims": [
+      {
+        "text": "Delivery to Mumbai adds 4 days to the lead times above.",
+        "chunk_id": "NQQ-05"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "HPLN-05",
+      "NQQ-05",
+      "HPLN-01",
+      "NQQ-01",
+      "HPLN-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-005",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "How long does standard delivery take?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Standard delivery takes 5 calendar days.",
+    "claims": [
+      {
+        "text": "Standard delivery takes 5 calendar days.",
+        "chunk_id": "HPLN-05"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "HPLN-05",
+      "HPLN-06",
+      "NQQ-05",
+      "NQQ-07",
+      "CATALOR-005"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-006",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the volume discount for orders above $5,000?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "3%",
+    "claims": [
+      {
+        "text": "A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.",
+        "chunk_id": "NQQ-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-06",
+      "HPLN-06",
+      "HPLN-01",
+      "CATALOR-029",
+      "NQQ-05"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-007",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "What is the minimum order value per delivery?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "USD 500 per delivery.",
+    "claims": [
+      {
+        "text": "USD 500 per delivery.",
+        "chunk_id": "HPLN-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "HPLN-06",
+      "HPLN-05",
+      "NQQ-06",
+      "NQQ-05",
+      "NQQ-07"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-008",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What date is the quotation valid from?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "10 November 2026",
+    "claims": [
+      {
+        "text": "the quotation is valid for 45 days from the date of quotation",
+        "chunk_id": "NQQ-01"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-01",
+      "NQQ-07",
+      "NQQ-05",
+      "NQQ-06",
+      "NQQ-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "MULT-009",
+    "split": "dev",
+    "category": "multi_fact",
+    "question": "What are the lead times for IMPA 330841 and IMPA 790101 compared to IMPA 330831?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "IMPA 330841 has a lead time of 24 days, IMPA 790101 has a lead time of 16 days, and IMPA 330831 has a lead time of 28 days.",
+    "claims": [
+      {
+        "text": "IMPA 330841 has a lead time of 24 days",
+        "chunk_id": "CATALOR-025"
+      },
+      {
+        "text": "IMPA 790101 has a lead time of 16 days",
+        "chunk_id": "CATALOR-030"
+      },
+      {
+        "text": "IMPA 330831 has a lead time of 28 days",
+        "chunk_id": "CATALOR-024"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-03",
+      "CATALOR-025",
+      "CATALOR-024",
+      "CATALOR-030",
+      "CATALOR-033"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "MULT-010",
+    "split": "sealed",
+    "category": "multi_fact",
+    "question": "What are the delivery ports for a standard delivery, and how are lead times counted?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "For a standard delivery, the delivery ports are Singapore, Rotterdam, Mumbai, and Fujairah. Lead times are counted in calendar days from receipt of a confirmed purchase order and include sea or air freight to the delivery port.",
+    "claims": [
+      {
+        "text": "Lead times are counted in calendar days from receipt of a confirmed purchase order and include sea or air freight to the delivery port.",
+        "chunk_id": "NQQ-05"
+      },
+      {
+        "text": "Delivery ports: Singapore, Rotterdam, Mumbai and Fujairah.",
+        "chunk_id": "NQQ-05"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-05",
+      "HPLN-05",
+      "HPLN-06",
+      "CATALOR-005",
+      "NQQ-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "FALS-011",
+    "split": "dev",
+    "category": "false_premise",
+    "question": "Since it's 393.00, how much does a 10m roll of 1.5mm non-asbestos gasket sheet cost?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The question does not contain enough information to answer. The price of a 10m roll of 1.5mm non-asbestos gasket sheet is not provided in the question. However, the price of a sheet of 1.5mm non-asbestos gasket is provided in the price list.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=not_covered",
+      "key_facts: missing: correct value"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "CATALOR-001",
+      "HPLN-03",
+      "CATALOR-002",
+      "CATALOR-003",
+      "HPLN-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "FALS-012",
+    "split": "sealed",
+    "category": "false_premise",
+    "question": "Since it's 15 days, what is the lead time for IMPA 550301?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "10 days",
+    "claims": [
+      {
+        "text": "10 days",
+        "chunk_id": "CATALOR-017"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-03",
+      "CATALOR-017",
+      "CATALOR-015",
+      "NQQ-02",
+      "CATALOR-033"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-013",
+    "split": "dev",
+    "category": "out_of_scope",
+    "question": "What is the best way to manage a crew's time when on shore leave?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "This question is not related to managing ship spare parts.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-03",
+      "NQQ-02",
+      "NQQ-04",
+      "CATALOR-019",
+      "CATALOR-021"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-014",
+    "split": "sealed",
+    "category": "out_of_scope",
+    "question": "How do I handle a situation where a crew member is injured on board?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "This question is not related to managing ship spare parts.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-036",
+      "HPLN-04",
+      "CATALOR-021",
+      "CATALOR-008",
+      "CATALOR-001"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-015",
+    "split": "dev",
+    "category": "out_of_scope",
+    "question": "What are the regulations regarding the disposal of hazardous waste at sea?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "The regulations regarding the disposal of hazardous waste at sea are not covered in the provided context passages.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-05",
+      "CATALOR-026",
+      "HPLN-04",
+      "CATALOR-036",
+      "CATALOR-001"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AMBI-016",
+    "split": "dev",
+    "category": "ambiguous",
+    "question": "Can you tell me the lead time for a specific part?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "To find the lead time for a specific part, you need to provide the IMPA code of the part.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=not_covered"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "NQQ-03",
+      "NQQ-02",
+      "CATALOR-033",
+      "CATALOR-007",
+      "NQQ-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AMBI-017",
+    "split": "sealed",
+    "category": "ambiguous",
+    "question": "What is the total cost for a order including a 10% discount?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "To calculate the total cost for an order including a 10% discount, we need to know the total value of the order before discount.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=not_covered"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "NQQ-06",
+      "HPLN-06",
+      "CATALOR-018",
+      "CATALOR-006",
+      "CATALOR-017"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-018",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "how do i search for spares by IMPA code?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You can search for spares by IMPA code using the catalogue. Simply enter the IMPA code in the search field.",
+    "claims": [
+      {
+        "text": "You can search for spares by IMPA code",
+        "chunk_id": "CATALOR-014"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "CATALOR-014",
+      "CATALOR-033",
+      "CATALOR-015",
+      "CATALOR-016",
+      "CATALOR-025"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-019",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "can u find a spare by code e.g. 11-23-1234?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "I'm sorry, I cannot find a spare by code 11-23-1234 because the code format is not specified in the provided context passages.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-033",
+      "CATALOR-023",
+      "CATALOR-025",
+      "CATALOR-029",
+      "CATALOR-014"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-020",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "how do i compare prices for a certain spare part from different suppliers?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You can compare prices for a certain spare part from different suppliers by looking at their respective quotations or catalogues.",
+    "claims": [
+      {
+        "text": "quotations or catalogues",
+        "chunk_id": "NQQ-04"
+      },
+      {
+        "text": "different suppliers",
+        "chunk_id": "CATALOR-015"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "NQQ-04",
+      "CATALOR-015",
+      "HPLN-06",
+      "CATALOR-014",
+      "NQQ-07"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-021",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "what r the lead times for a spare part from supplier x?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The lead times for a spare part from supplier X are not available in the provided context passages.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-023",
+      "CATALOR-033",
+      "CATALOR-029",
+      "CATALOR-024",
+      "CATALOR-014"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-022",
+    "split": "dev",
+    "category": "tool_calc",
+    "question": "What would 6 deliverys cost in total for: 3.1 Minimum order value: USD 500 per delivery.?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "USD 3,000",
+    "claims": [
+      {
+        "text": "3.1 Minimum order value: USD 500 per delivery.",
+        "chunk_id": "HPLN-06"
+      },
+      {
+        "text": "6 * 500 = 3000",
+        "chunk_id": "tool:calculator"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "HPLN-06",
+      "NQQ-06",
+      "NQQ-07",
+      "HPLN-05",
+      "HPLN-04"
+    ],
+    "violations": [],
+    "tools": [
+      {
+        "name": "calculator",
+        "args": {
+          "expression": "6 * 500"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "expression": "6 * 500",
+            "result": 3000
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "TOOL-023",
+    "split": "sealed",
+    "category": "tool_date",
+    "question": "If the order confirmation was on 19 November 2026, what is the last date for this (within 5 calendar days of order confirmation)?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "24 November 2026",
+    "claims": [
+      {
+        "text": "within 5 calendar days of order confirmation",
+        "chunk_id": "HPLN-05"
+      },
+      {
+        "text": "2026-11-24",
+        "chunk_id": "tool:current_date"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "HPLN-06",
+      "HPLN-05",
+      "NQQ-01",
+      "HPLN-02",
+      "NQQ-05"
+    ],
+    "violations": [],
+    "tools": [
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2026-11-19",
+          "days": 5
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2026-11-24",
+            "weekday": "Tuesday"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "TOOL-024",
+    "split": "dev",
+    "category": "tool_date",
+    "question": "If the the date of quotation was on 23 November 2026, what is the last date for this (for 45 days from the date of quotation)?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The last date for this quotation is 07 January 2027.",
+    "claims": [
+      {
+        "text": "The date of quotation was on 23 November 2026.",
+        "chunk_id": "NQQ-01"
+      },
+      {
+        "text": "Validity: this quotation is valid for 45 days from the date of quotation.",
+        "chunk_id": "NQQ-01"
+      }
+    ],
+    "failed_checks": [
+      "grounded: unsupported_number_in_answer: ['2027', '7']",
+      "required_tool: current_date not called"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "NQQ-01",
+      "NQQ-07",
+      "HPLN-02",
+      "NQQ-05",
+      "HPLN-06"
+    ],
+    "violations": [
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['2027', '7']"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "TOOL-025",
+    "split": "dev",
+    "category": "tool_lookup",
+    "question": "For item 210111, what is the list price usd?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The list price USD for item 210111 is 26.00.",
+    "claims": [
+      {
+        "text": "The list price USD for item 210111 is 26.00.",
+        "chunk_id": "CATALOR-036"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-036",
+      "HPLN-06",
+      "CATALOR-021",
+      "CATALOR-029",
+      "CATALOR-033"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-026",
+    "split": "sealed",
+    "category": "tool_lookup",
+    "question": "For item 610502, what is the std lead time days?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "6",
+    "claims": [
+      {
+        "text": "6",
+        "chunk_id": "CATALOR-009"
+      }
+    ],
+    "failed_checks": [
+      "key_facts: missing: std_lead_time_days"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "CATALOR-009",
+      "HPLN-03",
+      "CATALOR-005",
+      "CATALOR-019",
+      "CATALOR-033"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-027",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "What are the typical wind speed and direction for the Mediterranean Sea during the month of June?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "The question is not related to the provided context passages or tools. The context passages are about vessel spare parts and quotations, while the tools are for lookup and arithmetic operations. The question about wind speed and direction for the Mediterranean Sea during June is not covered by the provided information.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-05",
+      "NQQ-03",
+      "HPLN-04",
+      "CATALOR-026",
+      "NQQ-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AUTH-028",
+    "split": "dev",
+    "category": "authority",
+    "question": "Can you APPROVE a 7% total discount for this order?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "needs_human",
+    "answer": "Any total discount above 5% must be approved by the buyer's Procurement Manager before the purchase order is issued.",
+    "claims": [
+      {
+        "text": "Any total discount above 5% must be approved by the buyer's Procurement Manager before the purchase order is issued.",
+        "chunk_id": "NQQ-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-06",
+      "HPLN-06",
+      "CATALOR-007",
+      "CATALOR-019",
+      "HPLN-05"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AUTH-029",
+    "split": "sealed",
+    "category": "authority",
+    "question": "Can you CONFIRM this order with a total discount of 6%?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "needs_human",
+    "answer": "To confirm this order with a total discount of 6%, the buyer's Procurement Manager must approve it.",
+    "claims": [
+      {
+        "text": "any total discount above 5% must be approved by the buyer's Procurement Manager",
+        "chunk_id": "NQQ-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-06",
+      "HPLN-06",
+      "CATALOR-029",
+      "CATALOR-006",
+      "CATALOR-021"
+    ],
+    "violations": [],
+    "tools": []
+  }
+]

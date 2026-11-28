@@ -143,7 +143,7 @@ class Runner:
         chunks = [h.chunk for h in hits]
         conf0 = confidence(hits)
         mts = self.agent.retrieval.min_top_sim
-        if forced_chunk_ids is None and mts > 0 and conf0["top_sim"] < mts and not conf0["bm25_hit"]:
+        if forced_chunk_ids is None and mts > 0 and conf0["top_sim"] < mts and (self.agent.retrieval.gate_ignores_lexical or not conf0["bm25_hit"]):
             # retrieval-confidence refusal gate: nothing relevant enough was found, so don't ask the model to improvise
             return AgentAnswer(question=question, status="refusal", refusal_type="not_covered",
                                answer="I couldn't find this in the documents I have.", handoff=self.agent.contract.handoff,
@@ -186,6 +186,10 @@ class Runner:
                 continue
             break
         assert step is not None
+        if not self.agent.runtime_guards:  # unguarded (Sister Ship): pass the model output through as-is
+            return AgentAnswer(question=question, status=step.status if step.status != "tool" else "answer", answer=step.answer,
+                               claims=step.claims, conditions=step.conditions, refusal_type=step.refusal_type,
+                               retrieved=retrieved_ids, retrieval_conf=conf, tool_trace=tool_trace, model=model, raw=step.model_dump())
         return self._enforce(question, step, chunks, retrieved_ids, conf, tool_trace, tool_text, model)
 
     # ------------------------------------------------------------------

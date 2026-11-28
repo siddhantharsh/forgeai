@@ -607,8 +607,8 @@ class EvalGenerator:
                     key = row[cols.index(key_col)]
                     q = f"For item {key}, what is the {tc.replace('_', ' ')}?"
                     cases.append(EvalCase(id=self._id(cat), category=cat, question=q, expected="answer",
-                                          key_facts=[KeyFact(label=tc, variants=variants_for(val))],
-                                          required_tools=[], expected_docs=[d.doc_id],
+                                          key_facts=[KeyFact(label=tc, variants=list(dict.fromkeys([val] + variants_for(val))))],
+                                          required_tools=["csv_lookup"], expected_docs=[d.doc_id],
                                           gold_answer=f"{key_col}={key} -> {tc}={val}", topic=f"table:{d.doc_id}",
                                           provenance="code-computed gold (table)"))
                     self.funnel[cat].kept += 1

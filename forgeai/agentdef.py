@@ -52,6 +52,7 @@ class RetrievalSpec(BaseModel):
     applicability_mode: Literal["off", "soft", "filter"] = "off"
     applicability: dict[str, str] = Field(default_factory=dict)  # axis -> value (e.g. who: <served group>)
     min_top_sim: float = 0.0  # below this dense similarity with no lexical hit -> not_covered
+    gate_ignores_lexical: bool = False  # if True the gate applies even when BM25 found a keyword match
 
 
 class ToolBinding(BaseModel):
@@ -82,6 +83,7 @@ class AgentDef(BaseModel):
     corpus_path: str = ""
     corpus_hash: str = ""
     model_role: str = "agent"
+    runtime_guards: bool = True  # citation / number / commitment enforcement (off only for the Sister Ship comparison)
 
     @property
     def tool_names(self) -> set[str]:

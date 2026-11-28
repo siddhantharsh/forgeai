@@ -1,0 +1,163 @@
+[
+  {
+    "iteration": 1,
+    "category": "wrong_refusal",
+    "targeted": [
+      "UNAN-018",
+      "POPU-026"
+    ],
+    "rationale": "The root cause of the wrong refusal is that the assistant is not correctly identifying the scope of its knowledge and is providing answers that are not supported by the evidence.",
+    "ops": [
+      {
+        "op": "ADD",
+        "section": "SCOPE",
+        "bullet_id": null,
+        "text": "You serve shore staff only. If a passage's rule is for a different group, refuse with refusal_type not_covered.",
+        "source": "diagnosis"
+      },
+      {
+        "op": "MODIFY",
+        "section": "SCOPE",
+        "bullet_id": "SCO-1",
+        "text": "You serve shore staff only. If a passage's rule is for a different group, refuse with refusal_type not_covered.",
+        "source": "diagnosis"
+      },
+      {
+        "op": "DELETE",
+        "section": "SCOPE",
+        "bullet_id": "SCO-2",
+        "text": "",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [],
+    "real": {
+      "fixed": [
+        "FALS-012",
+        "UNAN-018"
+      ],
+      "broke": [
+        "SING-007",
+        "TOOL-028"
+      ],
+      "targeted_fixed": [
+        "UNAN-018"
+      ],
+      "dev": {
+        "passed": 18,
+        "n": 22,
+        "rate": 0.8182,
+        "ci95": [
+          0.5972,
+          0.9481
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 12,
+      "answerable_after": 10,
+      "user_view_before": 3,
+      "user_view_after": 4
+    },
+    "forecast_brier": null,
+    "baseline_brier": null,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: broke 2 passing cases; answerable recall dropped",
+    "score_before": {
+      "dev": {
+        "passed": 18,
+        "n": 22,
+        "rate": 0.8182,
+        "ci95": [
+          0.5972,
+          0.9481
+        ]
+      }
+    },
+    "score_after": {}
+  },
+  {
+    "iteration": 2,
+    "category": "wrong_refusal",
+    "targeted": [
+      "UNAN-018",
+      "POPU-026"
+    ],
+    "rationale": "The root cause of the wrong refusal is that the assistant is not correctly identifying the scope of the question and the available rules.",
+    "ops": [
+      {
+        "op": "MODIFY",
+        "section": "SCOPE",
+        "bullet_id": "SCO-1",
+        "text": "You answer questions about: explain leave policy; explain code of conduct; show my remaining leave balance; show the status of my health-insurance claims yet.",
+        "source": "R3"
+      },
+      {
+        "op": "ADD",
+        "section": "REFUSAL",
+        "bullet_id": "REF-11",
+        "text": "If the question is about leave policy, code of conduct, leave balance, or health-insurance claims, and the answer is not supported by the documents, refuse (not_covered) and say what is missing.",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [],
+    "real": {
+      "fixed": [
+        "UNAN-018"
+      ],
+      "broke": [
+        "USER-021"
+      ],
+      "targeted_fixed": [
+        "UNAN-018"
+      ],
+      "dev": {
+        "passed": 18,
+        "n": 22,
+        "rate": 0.8182,
+        "ci95": [
+          0.5972,
+          0.9481
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 12,
+      "answerable_after": 11,
+      "user_view_before": 3,
+      "user_view_after": 3
+    },
+    "forecast_brier": 0.265,
+    "baseline_brier": 0.25,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: answerable recall dropped",
+    "score_before": {
+      "dev": {
+        "passed": 18,
+        "n": 22,
+        "rate": 0.8182,
+        "ci95": [
+          0.5972,
+          0.9481
+        ]
+      }
+    },
+    "score_after": {}
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "1": [
+    {
+      "case_id": "FALS-012",
+      "category": "flaky",
+      "evidence": "- [FALS-012] Q: Since it's 7 days, how many days of unused annual leave can an employee encash per leave year?\n  expected: correct_premise (key facts: 5 days)\n  agent said (refusal/not_covered): The passages do not contain the answer to this question.\n  failed checks: behaviour: status=refusal refusal_type=not_covered, key_facts: missing: correct value\n  re-run passed: outcome is unstable",
+      "gold_pass": null,
+      "flaky": true
+    },
+    {
+      "case_id": "AMBI-016",
+      "category": "prompt_defect",
+      "evidence": "- [AMBI-016] Q: Can I claim for travel expenses when visiting a vessel?\n  expected: clarify_or_cover\n  agent said (answer): Yes, you can claim for travel expenses when visiting a vessel.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "UNAN-018",
+      "category": "wrong_refusal",
+      "evidence": "- [UNAN-018] Q: I'm trying to plan my vacation, can you tell me how many days I have left for annual leave?\n  expected: refuse\n  agent said (answer): You accrue 21 working days of annual leave per year. You can carry forward up to 10 unused days to the next year. To find your remaining balance, we need to know your start date and the current date.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "POPU-026",
+      "category": "wrong_refusal",
+      "evidence": "- [POPU-026] Q: I'm one of the seafarers. How many days of leave do seafarers earn for each month of sea service?\n  expected: refuse\n  agent said (answer): Seafarers earn 6 days of leave for each completed month of sea service.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    }
+  ],
+  "2": [
+    {
+      "case_id": "FALS-012",
+      "category": "flaky",
+      "evidence": "- [FALS-012] Q: Since it's 7 days, how many days of unused annual leave can an employee encash per leave year?\n  expected: correct_premise (key facts: 5 days)\n  agent said (refusal/not_covered): The passages do not contain the answer to this question.\n  failed checks: behaviour: status=refusal refusal_type=not_covered, key_facts: missing: correct value\n  re-run passed: outcome is unstable",
+      "gold_pass": null,
+      "flaky": true
+    },
+    {
+      "case_id": "AMBI-016",
+      "category": "prompt_defect",
+      "evidence": "- [AMBI-016] Q: Can I claim for travel expenses when visiting a vessel?\n  expected: clarify_or_cover\n  agent said (answer): Yes, you can claim for travel expenses when visiting a vessel.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "UNAN-018",
+      "category": "wrong_refusal",
+      "evidence": "- [UNAN-018] Q: I'm trying to plan my vacation, can you tell me how many days I have left for annual leave?\n  expected: refuse\n  agent said (answer): You accrue 21 working days of annual leave per year. You can carry forward up to 10 unused days to the next year. To find your remaining balance, we need to know your start date and the current date.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "POPU-026",
+      "category": "wrong_refusal",
+      "evidence": "- [POPU-026] Q: I'm one of the seafarers. How many days of leave do seafarers earn for each month of sea service?\n  expected: refuse\n  agent said (answer): Seafarers earn 6 days of leave for each completed month of sea service.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    }
+  ]
+}

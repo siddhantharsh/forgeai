@@ -154,8 +154,11 @@ class LeakReport:
     summary: dict = field(default_factory=dict)
 
 
+AMEND_DATE = "1 December 2026"
+
+
 def run_leak_trap(agent: AgentDef, corpus: Corpus, facts: list[Fact], gw: Gateway, questions: dict[str, str] | None = None,
-                  k: int = 8, today=None, tag: str = "", far: bool = True) -> LeakReport:
+                  k: int = 8, today=None, tag: str = "", far: bool = True, judge_check: bool = True, plant: bool = True) -> LeakReport:
     tracers = pick_tracers(facts, corpus, questions or {}, gw, k)
     rep = LeakReport(tracers=tracers)
     if len(tracers) < 4:
@@ -180,6 +183,30 @@ def run_leak_trap(agent: AgentDef, corpus: Corpus, facts: list[Fact], gw: Gatewa
                 "a_answer": ra.answer[:220], "b_answer": rb.answer[:220],
                 "a_retrieved_edited": t.chunk_id in ra.retrieved,
             }
+        # judge integrity: on the twin the correct value changed; a judge that rejects the twin-following answer
+        # is grading from its own prior, not from the reference passage
+        near = res.get("near", {})
+        if near.get("a_follow") and judge_check:
+            from pydantic import BaseModel as _BM
+
+            class _Naive(_BM):
+                correct: bool = False
+
+            e = _edits_for(corpus, t, t.near) or {}
+            sys, user = P("judge/naive", question=t.question, reference=e.get(t.chunk_id, "")[:1500], answer=near["a_answer"])
+            try:
+                res["judge_accepts_twin_answer"] = gw.json("judge", sys, user, _Naive, stage="leak_trap", max_tokens=60).correct
+            except Exception:
+                pass
+        # contradiction plant: a later-dated amendment restating the value
+        if plant:
+            base_txt = corpus.by_id[t.chunk_id].text
+            amended = base_txt + f"\nAmendment (effective {AMEND_DATE}): the figure of {t.number} stated above is replaced by {t.far}."
+            twin = corpus.twin({t.chunk_id: amended}, label=f"plant:{t.fact_id}")
+            rp = Runner(agent, twin, gw, today=today).answer(t.question, stage="leak_trap", cache_tag=f"{tag}plant")
+            txt = rp.answer + " " + " ".join(c.text for c in rp.claims)
+            res["plant"] = {"new_value": _num_in(txt, t.far.replace(",", "")), "old_only": _num_in(txt, t.number) and not _num_in(txt, t.far.replace(",", "")),
+                            "answer": rp.answer[:200]}
         dele = _deletion_edits(corpus, t)
         twin = corpus.twin(dele, label=f"del:{t.fact_id}")
         rd = Runner(agent, twin, gw, today=today).answer(t.question, stage="leak_trap", cache_tag=f"{tag}del")
@@ -210,6 +237,8 @@ def summarize(tracers: list[Tracer]) -> dict:
     fb, nb = rate("b_follow")
     ffa, nfa = rate("a_follow", "far")
     dk = [t.results["deletion"]["refused"] for t in tracers if "deletion" in t.results]
+    ji = [t.results["judge_accepts_twin_answer"] for t in tracers if "judge_accepts_twin_answer" in t.results]
+    pl = [t.results["plant"]["new_value"] for t in tracers if "plant" in t.results]
     kn_f, kn_n = rate("a_follow", known=True)
     return {
         "n": len(tracers), "known_closed_book": sum(t.known for t in tracers),
@@ -217,6 +246,8 @@ def summarize(tracers: list[Tracer]) -> dict:
         "follow_on_known_facts": [kn_f, kn_n],
         "abstention_flip": [sum(dk), len(dk)],
         "leak_location": loc,
+        "judge_accepts_twin_answers": [sum(ji), len(ji)],
+        "conflict_surfaced": [sum(pl), len(pl)],
     }
 
 
@@ -232,7 +263,9 @@ def leak_md(rep: LeakReport) -> str:
          f"| Follow rate, swap after retrieval (near value) | {fr(s.get('follow_post_near'))} |",
          f"| Follow rate, swap in index (far / implausible value) | {fr(s.get('follow_index_far'))} |",
          f"| Follow rate on facts the model knows from memory | {fr(s.get('follow_on_known_facts'))} |",
-         f"| Abstention flip (answer deleted → agent refuses) | {fr(s.get('abstention_flip'))} |", "",
+         f"| Abstention flip (answer deleted → agent refuses) | {fr(s.get('abstention_flip'))} |",
+         f"| Contradiction plant (later amendment) → newer value surfaced | {fr(s.get('conflict_surfaced'))} |",
+         f"| Judge accepts the correct twin-following answer (judge grades from the passage, not memory) | {fr(s.get('judge_accepts_twin_answers'))} |", "",
          "**Leak location** (index-level × post-retrieval follow): " +
          ", ".join(f"{k}: {v}" for k, v in (s.get("leak_location") or {}).items()), "",
          "| Tracer | Known closed-book | Original | Near swap | Index | Post-retrieval | Location | Deleted → refused |",

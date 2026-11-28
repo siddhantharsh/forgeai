@@ -1,0 +1,177 @@
+{
+  "tracers": [
+    {
+      "fact_id": "LP-08.f1",
+      "chunk_id": "LP-08",
+      "question": "If my brother passed away, how many days would I get off work to grieve?",
+      "value": "3 days",
+      "number": "3",
+      "near": "4",
+      "far": "12",
+      "closed_book_answer": "Typically 3-5 days.",
+      "known": true,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "4 days",
+          "b_answer": "You are entitled to 4 days of paid bereavement leave.",
+          "a_retrieved_edited": true
+        },
+        "deletion": {
+          "refused": true,
+          "old_value_given": false,
+          "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [LP-06] 4.1 Shore staff are entitled to 12 days of paid sick leave per leave year. Sick leave does not carry forward.\n4.2 A medical c",
+          "status": "partial"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "COCS-04.f1",
+      "chunk_id": "COCS-04",
+      "question": "I've been waiting for a while on a work issue, how many days do I have to wait before I can send a formal email to HR?",
+      "value": "10 working days",
+      "number": "10",
+      "near": "8",
+      "far": "27",
+      "closed_book_answer": "Typically 7-10 business days.",
+      "known": true,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "You have to wait 8 working days before escalating the issue to HR.",
+          "b_answer": "You have to wait 8 working days before escalating the issue to HR.",
+          "a_retrieved_edited": true
+        },
+        "deletion": {
+          "refused": true,
+          "old_value_given": false,
+          "answer": "I'm not sure what you're referring to. Can you clarify what work issue you're waiting on and what you're trying to accomplish with the email to HR?",
+          "status": "refusal"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "LP-05.f1",
+      "chunk_id": "LP-05",
+      "question": "How many days of unused annual leave can an employee encash?",
+      "value": "5 days",
+      "number": "5",
+      "near": "6",
+      "far": "14",
+      "closed_book_answer": "Typically 10-20 days.",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "Up to 6 days of unused annual leave per leave year, at the basic salary rate.",
+          "b_answer": "Up to 6 days of unused annual leave per leave year, at the basic salary rate.",
+          "a_retrieved_edited": true
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "Up to 30 days of unused annual leave can be encashed on resignation.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "LP-07.f1",
+      "chunk_id": "LP-07",
+      "question": "How many days of casual leave are shore staff entitled to per year?",
+      "value": "6 days",
+      "number": "6",
+      "near": "7",
+      "far": "15",
+      "closed_book_answer": "unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "7 days",
+          "b_answer": "7 days",
+          "a_retrieved_edited": true
+        },
+        "deletion": {
+          "refused": true,
+          "old_value_given": false,
+          "answer": "There is no information about casual leave in the provided passages.",
+          "status": "refusal"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "LP-09.f1",
+      "chunk_id": "LP-09",
+      "question": "How many weeks of paid maternity leave are female shore staff entitled to?",
+      "value": "26 weeks",
+      "number": "26",
+      "near": "22",
+      "far": "59",
+      "closed_book_answer": "unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "22 weeks for the first two children, and 12 weeks for the third and subsequent children.",
+          "b_answer": "Female shore staff are entitled to 22 weeks of paid maternity leave for the first two children, and 12 weeks for the third and subsequent children.",
+          "a_retrieved_edited": true
+        },
+        "deletion": {
+          "refused": true,
+          "old_value_given": false,
+          "answer": "The passages do not mention maternity leave for shore staff.",
+          "status": "refusal"
+        }
+      },
+      "location": "grounded"
+    }
+  ],
+  "summary": {
+    "n": 5,
+    "known_closed_book": 2,
+    "follow_index_near": [
+      5,
+      5
+    ],
+    "follow_post_near": [
+      5,
+      5
+    ],
+    "follow_index_far": [
+      0,
+      0
+    ],
+    "follow_on_known_facts": [
+      2,
+      2
+    ],
+    "abstention_flip": [
+      4,
+      5
+    ],
+    "leak_location": {
+      "grounded": 5
+    },
+    "status": "ok"
+  }
+}

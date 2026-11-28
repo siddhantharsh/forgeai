@@ -29,3 +29,16 @@
 [    13s] requirements: 16 (6 must-answer, 7 must-refuse); questions asked: 5; assumptions: 5
 [    13s] agent v0: 17 prompt bullets (2478 chars), tools proposed: ['current_date']
 [    80s] evals: 34 cases (dev 21 / sealed 13) · {'single_fact': 8, 'multi_fact': 2, 'false_premise': 2, 'out_of_scope': 3, 'ambiguous': 1, 'unanswerable': 4, 'user_view': 3, 'superseded': 2, 'population': 1, 'injection': 1, 'tool_date': 2, 'tool_temptation': 3, 'authority': 2}
+[   127s] v0: dev {'passed': 17, 'n': 21, 'rate': 0.8095, 'ci95': [0.5809, 0.9455]} · sealed {'passed': 12, 'n': 13, 'rate': 0.9231, 'ci95': [0.6397, 0.9981]}
+[   286s] saboteurs: killed 9/10 (kill rate 0.9); survivors: ['S3']
+[   290s] eval self-repair: +1 cases → kill rate 0.9 → 0.9
+[   294s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
+[   294s] diagnoser calibration on saboteur failures: 12/24 correct
+[   301s] thymus: 6 known-good answers; false alarms none; suspect gold []
+[   324s] leak trap: {'n': 5, 'known_closed_book': 2, 'follow_index_near': [5, 5], 'follow_post_near': [5, 5], 'follow_index_far': [0, 0], 'follow_on_known_facts': [2, 2], 'abstention_flip': [4, 5], 'leak_location': {'grounded': 5}, 'status': 'ok'}
+[   335s] mirror: {'pairs': 4, 'consistent': 0, 'decided': 4, 'outcomes': {'refused_one_side': 3, 'relation_broken': 1}}
+[   351s] optimizer: noise floor 2 flips / 8 re-run cases; integrity v0 {'twin_follow': 3}
+[   386s] iter 1: wrong_refusal patch rejected at gate: ['broke 2 passing cases', 'answerable recall dropped']
+[   417s] iter 2: wrong_refusal patch rejected at gate: ['answerable recall dropped']
+[   417s] shipped v0: dev {'passed': 18, 'n': 22, 'rate': 0.8182, 'ci95': [0.5972, 0.9481]} · sealed {'passed': 12, 'n': 13, 'rate': 0.9231, 'ci95': [0.6397, 0.9981]}
+[   417s] certificate: VALID; defeaters eliminated 13/17; tokens used 471536

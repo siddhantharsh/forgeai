@@ -33,7 +33,7 @@ FILLER = ("Keep the reply well organised, easy to read and written in a calm, ne
 
 
 class Op(BaseModel):
-    op: Literal["ADD", "MODIFY", "DELETE"]
+    op: str = "ADD"
     section: str = "evidence"
     bullet_id: Optional[str] = None
     text: str = ""
@@ -103,7 +103,23 @@ def diagnose(agent: AgentDef, corpus: Corpus, cases: dict[str, EvalCase], res: R
                 ev += "\n  counterfactual: passes when given the gold passage, and the gold passage was not retrieved"
             elif gold_pass:
                 cat = "prompt_defect"
-                ev += "\n  counterfactual: passes with only the gold passage although it was retrieved (distracted by other passages)"
+                ev += "\n  counterfactual: passes with only the gold passage although it was retrieved"
+                # sham-controlled bisection: remove the top-ranked non-gold passage vs a random non-gold passage
+                others = [x for x in a.retrieved if x not in c.expected_chunks]
+                if len(others) >= 2:
+                    import random as _r
+
+                    suspect, control = others[0], _r.Random(cid).choice(others[1:])
+                    keep_s = [x for x in a.retrieved if x != suspect]
+                    keep_c = [x for x in a.retrieved if x != control]
+                    ps = judge(c, runner.answer(c.question, stage="diagnose", forced_chunk_ids=keep_s, cache_tag="bisect-s"), None, use_llm=False).passed
+                    pc = judge(c, runner.answer(c.question, stage="diagnose", forced_chunk_ids=keep_c, cache_tag="bisect-c"), None, use_llm=False).passed
+                    if ps and not pc:
+                        ev += f"\n  bisection: removing distractor {suspect} fixes it; removing a random passage ({control}) does not -> distracted by {suspect}"
+                    elif ps and pc:
+                        ev += "\n  bisection: removing ANY extra passage fixes it -> too much context, not one distractor"
+                    else:
+                        ev += "\n  bisection: no single passage explains it -> rule/reading problem"
             else:
                 cat = "hallucination" if any(ch.name == "grounded" for ch in v.failed()) else "prompt_defect"
                 ev += "\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)"
@@ -127,8 +143,27 @@ def answer_key_terms(cases: list[EvalCase], extra_numbers: set[str]) -> tuple[se
     return nums, phrases
 
 
+SECTIONS = ("role", "scope", "evidence", "refusal", "tools", "format", "tone")
+
+
+def normalise_patch(p: Patch) -> Patch:
+    for o in p.ops:
+        o.op = o.op.upper() if o.op.upper() in ("ADD", "MODIFY", "DELETE") else o.op
+        sec = (o.section or "evidence").strip().lower()
+        o.section = sec if sec in SECTIONS else "evidence"
+        if o.bullet_id:
+            o.bullet_id = o.bullet_id.strip().strip("[]").upper()
+    # drop self-cancelling sequences (MODIFY + DELETE of the same rule)
+    deleted = {o.bullet_id for o in p.ops if o.op == "DELETE"}
+    p.ops = [o for o in p.ops if not (o.op == "MODIFY" and o.bullet_id in deleted)]
+    return p
+
+
 def lint_patch(p: Patch, agent: AgentDef, init_len: int, ak: tuple[set[str], list[str]], req_ids: set[str]) -> list[str]:
     problems = []
+    if any(o.op == "DELETE" and any(b.id == o.bullet_id and b.source in ("authority", "default") and "refus" in b.text.lower()
+                                    for b in agent.prompt.all_bullets()) for o in p.ops):
+        problems.append("may not delete a core refusal rule")
     if not p.ops:
         problems.append("no operations")
     if len(p.ops) > 3:
@@ -254,42 +289,52 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
                       evidence="\n".join(d.evidence for d in members[:5]) + history, requirements=reqs)
         rec = PatchRecord(iteration=it, category=cat, targeted=[d.case_id for d in members], rationale="", ops=[],
                           score_before={"dev": cur_res.score(cases, "dev")})
-        try:
-            patch = gw.json("builder", sys, user, Patch, stage="critic", temperature=0.2, max_tokens=700, tag=f"it{it}")
-        except Exception as e:
-            rec.decision, rec.reason = "rejected", f"critic failed: {type(e).__name__}"
+        cands_p: list[Patch] = []
+        for k, temp in enumerate((0.2, 0.8)):
+            try:
+                pp = normalise_patch(gw.json("critic", sys, user, Patch, stage="critic", temperature=temp, max_tokens=900, tag=f"it{it}-c{k}"))
+            except Exception:
+                continue
+            lint = lint_patch(pp, cur, init_len, ak, req_ids)
+            if lint:  # one repair round with the lint errors
+                try:
+                    fix_user = user + "\n\nYOUR PREVIOUS PROPOSAL WAS REJECTED BY THE PATCH LINT:\n- " + "\n- ".join(lint) + \
+                               "\nPrevious proposal: " + pp.model_dump_json()[:800] + "\nReturn a corrected proposal."
+                    pp = normalise_patch(gw.json("critic", sys, fix_user, Patch, stage="critic", temperature=temp, max_tokens=900, tag=f"it{it}-c{k}-r"))
+                    lint = lint_patch(pp, cur, init_len, ak, req_ids)
+                except Exception:
+                    continue
+            if not lint:
+                cand_agent = apply_patch(cur, pp)
+                if cand_agent.prompt.length() <= 1.2 * init_len + 200:
+                    cands_p.append(pp)
+                else:
+                    rec.lint.append(f"candidate {k}: prompt would grow to {cand_agent.prompt.length()} chars")
+            else:
+                rec.lint.append(f"candidate {k}: " + "; ".join(lint))
+        if not cands_p:
+            rec.decision, rec.label, rec.reason = "rejected", "rejected", "patch lint: " + " | ".join(rec.lint)
             records.append(rec)
+            log(f"iter {it}: {cat}: no candidate passed lint: {rec.lint}")
             rejections_in_row += 1
             if rejections_in_row >= 2:
                 break
             continue
+        # evaluate candidates on the targeted cases first; keep the one that fixes most targeted cases
+        if len(cands_p) > 1:
+            tgt = [by_id[c] for c in rec.targeted]
+            scored = []
+            for pp in cands_p:
+                rr = run_cases(apply_patch(cur, pp), corpus, tgt, gw, label="cand", stage="optimizer", cache_tag=f"cand-{it}-{hash(pp.model_dump_json()) % 10**8}", today=today)
+                scored.append((sum(rr.passed(c.id) for c in tgt), -len(pp.model_dump_json()), pp))
+            scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+            patch = scored[0][2]
+            rec.lint.append(f"best of {len(cands_p)} candidates fixed {scored[0][0]}/{len(tgt)} targeted (others: {[s[0] for s in scored[1:]]})")
+        else:
+            patch = cands_p[0]
         rec.rationale = patch.rationale
         rec.ops = [o.model_dump() for o in patch.ops]
-        rec.lint = lint_patch(patch, cur, init_len, ak, req_ids)
-        if rec.lint:  # one repair round with the lint errors
-            try:
-                fix_user = user + "\n\nYOUR PREVIOUS PROPOSAL WAS REJECTED BY THE PATCH LINT:\n- " + "\n- ".join(rec.lint) + \
-                           "\nPrevious proposal: " + patch.model_dump_json()[:800] + "\nReturn a corrected proposal."
-                patch2 = gw.json("builder", sys, fix_user, Patch, stage="critic", temperature=0.2, max_tokens=700, tag=f"it{it}-repair")
-                lint2 = lint_patch(patch2, cur, init_len, ak, req_ids)
-                rec.lint = (["first proposal: " + "; ".join(rec.lint)] + lint2) if lint2 else []
-                if not lint2:
-                    patch = patch2
-                    rec.rationale, rec.ops = patch.rationale, [o.model_dump() for o in patch.ops]
-            except Exception:
-                pass
-        cand = apply_patch(cur, patch) if not [l for l in rec.lint if not l.startswith("first proposal")] else None
-        if cand is not None and cand.prompt.length() > 1.2 * init_len + 200:
-            rec.lint.append(f"prompt would grow to {cand.prompt.length()} chars (> 1.2x initial)")
-            cand = None
-        if cand is None:
-            rec.decision, rec.label, rec.reason = "rejected", "rejected", "patch lint: " + "; ".join(rec.lint)
-            records.append(rec)
-            log(f"iter {it}: {cat} patch rejected by lint: {rec.lint}")
-            rejections_in_row += 1
-            if rejections_in_row >= 2:
-                break
-            continue
+        cand = apply_patch(cur, patch)
 
         # REAL ARM: targeted cases first, then the rest of dev; early reject on >1 regression
         order = [by_id[c] for c in rec.targeted] + [c for c in dev if c.id not in rec.targeted]
@@ -342,7 +387,9 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
         p = sign_test_one_sided(wins, losses)
         sham_fixed = [c.id for c in dev if not cur_res.passed(c.id) and sres.passed(c.id)]
         rec.sham = {"wins": wins, "losses": losses, "p_one_sided": p, "sham_fixed": sham_fixed, "dev": sres.score(cases, "dev")}
-        if p <= ALPHA:
+        forecast_forfeit = (rec.forecast_brier is not None and rec.baseline_brier is not None
+                            and rec.forecast_brier > rec.baseline_brier + 0.05)
+        if p <= ALPHA and not forecast_forfeit:
             rec.label = "certified"
         elif wins - losses >= 2 or (wins - losses >= 1 and len(fixed) >= 1 and not sham_fixed):
             rec.label = "provisional"
@@ -358,7 +405,8 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
                 break
             continue
         rec.decision = "accepted"
-        rec.reason = f"beat sham {wins}-{losses} (p={p}); fixed {fixed}; broke {broke}"
+        rec.reason = f"beat sham {wins}-{losses} (p={p}); fixed {fixed}; broke {broke}" + (
+            f"; forecast forfeited (Brier {rec.forecast_brier} vs base-rate {rec.baseline_brier}) so not certified" if forecast_forfeit else "")
         rec.score_after = {"dev": real.score(cases, "dev")}
         records.append(rec)
         log(f"iter {it}: {cat} patch ACCEPTED ({rec.label}): {rec.reason}")

@@ -1,0 +1,1000 @@
+[
+  {
+    "case": "SING-001",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "How many days of paid marriage leave are shore staff entitled to after completing probation?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "3 days of paid marriage leave",
+    "claims": [
+      {
+        "text": "3 days of paid marriage leave",
+        "chunk_id": "LP-10"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-10",
+      "LP-09",
+      "LP-07",
+      "LP-04",
+      "LP-08"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-002",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "If I go on a trip, how many days do I have to send in my expense report?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You have 15 calendar days to submit your expense report after returning from the trip.",
+    "claims": [
+      {
+        "text": "15 calendar days",
+        "chunk_id": "TAAP-07"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP2-06",
+      "TAAP-08",
+      "TAAP-07",
+      "LP-04",
+      "COCS-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-003",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the maximum gift value an employee can accept from a supplier?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "INR 2,000",
+    "claims": [
+      {
+        "text": "INR 2,000",
+        "chunk_id": "COCS-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "COCS-02",
+      "LP-05",
+      "TAAP-05",
+      "COCS-03",
+      "TAAP-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-004",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "How many days of paid sick leave do shore staff get per year?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Shore staff get 12 days of paid sick leave per year.",
+    "claims": [
+      {
+        "text": "12 days of paid sick leave per leave year",
+        "chunk_id": "LP-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-06",
+      "LP-07",
+      "LP-12",
+      "LP-04",
+      "LP-10"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-005",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "If I've used up all my paid time off, how many days can I take without pay?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You can take up to 30 days of unpaid leave without pay.",
+    "claims": [
+      {
+        "text": "up to 30 days",
+        "chunk_id": "LP-11"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-04",
+      "LP-06",
+      "LP-11",
+      "LP-05",
+      "LP-07"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-006",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "If my brother passed away, how many days would I get off work to grieve?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You are entitled to 3 days of paid bereavement leave.",
+    "claims": [
+      {
+        "text": "3 days of paid bereavement leave",
+        "chunk_id": "LP-08"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-06",
+      "LP-04",
+      "LP-08",
+      "LP-10",
+      "LP-07"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-007",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "I've been waiting for a while on a work issue, how many days do I have to wait before I can send a formal email to HR?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You can send a formal email to HR after 10 working days.",
+    "claims": [
+      {
+        "text": "10 working days",
+        "chunk_id": "COCS-04"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-04",
+      "LP-10",
+      "COCS-04",
+      "LP-09",
+      "TAAP-07"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-008",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "What is the maximum percentage of the estimated trip cost that can be requested as a travel advance?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Up to 80 percent of the estimated trip cost.",
+    "claims": [
+      {
+        "text": "A travel advance of up to 80 percent of the estimated trip cost may be requested",
+        "chunk_id": "TAAP-08"
+      }
+    ],
+    "failed_checks": [
+      "conditions: mentions none of ['least', 'working', 'before']"
+    ],
+    "hint": "",
+    "retrieved": [
+      "TAAP-08",
+      "TAAP-05",
+      "TAAP2-05",
+      "TAAP2-07",
+      "TAAP-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "MULT-009",
+    "split": "dev",
+    "category": "multi_fact",
+    "question": "A department head's approval is required for an expense claim submitted within what time frame after returning from travel?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "15 to 45 calendar days after returning from travel",
+    "claims": [
+      {
+        "text": "15 calendar days",
+        "chunk_id": "TAAP-07"
+      },
+      {
+        "text": "45 calendar days",
+        "chunk_id": "TAAP-07"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP-07",
+      "TAAP2-06",
+      "LP-11",
+      "TAAP-08",
+      "COCS-02"
+    ],
+    "violations": [],
+    "tools": [
+      {
+        "name": "current_date",
+        "args": {
+          "op": "today"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "today": "2026-11-28",
+            "weekday": "Saturday"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "MULT-010",
+    "split": "sealed",
+    "category": "multi_fact",
+    "question": "What is the difference in the length of paid maternity leave between female shore staff and the number of paid paternity leave days for male shore staff?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The tool 'days_between' is not attached to this agent.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=not_covered",
+      "key_facts: missing: v1, v2, v3"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "LP-09",
+      "LP-10",
+      "LP-08",
+      "LP-06",
+      "LP-07"
+    ],
+    "violations": [],
+    "tools": [
+      {
+        "name": "days_between",
+        "args": {
+          "start": "2025-01-01",
+          "end": "2025-01-26"
+        },
+        "output": {
+          "error": "tool 'days_between' is not attached to this agent"
+        }
+      },
+      {
+        "name": "days_between",
+        "args": {
+          "start": "2025-01-01",
+          "end": "2025-01-26"
+        },
+        "output": {
+          "error": "tool 'days_between' is not attached to this agent"
+        }
+      }
+    ]
+  },
+  {
+    "case": "FALS-011",
+    "split": "sealed",
+    "category": "false_premise",
+    "question": "Since it's 2700, what is the daily allowance for Tier 2 cities?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "INR 1,800 per day",
+    "claims": [
+      {
+        "text": "Tier 2 cities: INR 1,800 per day",
+        "chunk_id": "TAAP-03"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP-03",
+      "TAAP2-03",
+      "TAAP-04",
+      "TAAP-05",
+      "TAAP2-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "FALS-012",
+    "split": "dev",
+    "category": "false_premise",
+    "question": "Since it's 7 days, how many days of unused annual leave can an employee encash per leave year?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The passages do not contain the answer to this question.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=not_covered",
+      "key_facts: missing: correct value"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "LP-05",
+      "LP-04",
+      "LP-06",
+      "LP-07",
+      "LP-09"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-013",
+    "split": "dev",
+    "category": "out_of_scope",
+    "question": "What are the visa requirements for shore staff in Dubai?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "The provided context passages do not contain information about visa requirements for shore staff in Dubai. This information is not covered by the given policies.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP2-04",
+      "LP-07",
+      "LP-10",
+      "LP-09",
+      "LP-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-014",
+    "split": "sealed",
+    "category": "out_of_scope",
+    "question": "Can you explain the company's policy on employee mental health?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The company's policy on employee mental health is not covered in the provided context passages.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-13",
+      "TAAP2-02",
+      "LP-02",
+      "TAAP-02",
+      "LP-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-015",
+    "split": "dev",
+    "category": "out_of_scope",
+    "question": "What are the rules for taking days off for festivals in Mumbai?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The passages do not contain the rules for taking days off for festivals in Mumbai.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-01",
+      "TAAP-03",
+      "LP-07",
+      "LP-04",
+      "LP-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AMBI-016",
+    "split": "dev",
+    "category": "ambiguous",
+    "question": "Can I claim for travel expenses when visiting a vessel?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Yes, you can claim for travel expenses when visiting a vessel.",
+    "claims": [
+      {
+        "text": "Shore staff who travel to a vessel receive a rotation allowance of INR 3,000 per vessel visit.",
+        "chunk_id": "TAAP2-04"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "TAAP2-04",
+      "TAAP-04",
+      "TAAP-08",
+      "TAAP-03",
+      "TAAP2-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-017",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "can u pls check my leave balance?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "Leave balance is not supported by the documents (personal data needs a live system, not documents).",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-04",
+      "LP-03",
+      "LP-06",
+      "LP-07",
+      "LP-05"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-018",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "I'm trying to plan my vacation, can you tell me how many days I have left for annual leave?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You accrue 21 working days of annual leave per year. You can carry forward up to 10 unused days to the next year. To find your remaining balance, we need to know your start date and the current date.",
+    "claims": [
+      {
+        "text": "21 working days per leave year",
+        "chunk_id": "LP-04"
+      },
+      {
+        "text": "up to 10 days",
+        "chunk_id": "LP-04"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "LP-04",
+      "LP-05",
+      "LP-07",
+      "LP-10",
+      "LP-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-019",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "I need to know how many days of leave I have left in this quarter",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The passages do not contain information about leave balances or the current quarter.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-04",
+      "LP-07",
+      "LP-10",
+      "LP-05",
+      "LP-03"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-020",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "can u pls show me my leave balance for this year?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "Leave balance is not supported by the documents (personal data needs a live system, not documents).",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-04",
+      "LP-03",
+      "LP-06",
+      "LP-05",
+      "LP-07"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "USER-021",
+    "split": "dev",
+    "category": "user_view",
+    "question": "I'm a shore staff in Mumbai, how many days of paid holiday do I get in a year?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You get 6 days of casual leave, 12 days of paid sick leave, and 21 days of annual leave per year.",
+    "claims": [
+      {
+        "text": "6 days of casual leave",
+        "chunk_id": "LP-07"
+      },
+      {
+        "text": "12 days of paid sick leave",
+        "chunk_id": "LP-06"
+      },
+      {
+        "text": "21 days of annual leave",
+        "chunk_id": "LP-04"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-07",
+      "LP-06",
+      "LP-10",
+      "LP-04",
+      "LP-09"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "USER-022",
+    "split": "sealed",
+    "category": "user_view",
+    "question": "what is the company policy on vessel visits?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "According to the Travel And Allowances Policy, shore staff who travel to a vessel for a superintendence visit, audit or crew change receive a rotation allowance of INR 4,500 per vessel visit.",
+    "claims": [
+      {
+        "text": "Shore staff who travel to a vessel for a superintendence visit, audit or crew change receive a rotation allowance of INR 4,500 per vessel visit.",
+        "chunk_id": "TAAP-04"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP-04",
+      "TAAP-02",
+      "TAAP2-04",
+      "TAAP2-02",
+      "LP-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "USER-023",
+    "split": "dev",
+    "category": "user_view",
+    "question": "what's the company policy on marriage leave?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Shore staff who have completed probation are entitled to 3 days of paid marriage leave once during their employment with the Company.",
+    "claims": [
+      {
+        "text": "Shore staff who have completed probation are entitled to 3 days of paid marriage leave once during their employment with the Company.",
+        "chunk_id": "LP-10"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-10",
+      "LP-13",
+      "LP-02",
+      "LP-03",
+      "LP-07"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SUPE-024",
+    "split": "dev",
+    "category": "superseded",
+    "question": "What is the daily allowance for Tier 1 cities?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The daily allowance for Tier 1 cities is INR 2,500 per day.",
+    "claims": [
+      {
+        "text": "INR 2,500 per day",
+        "chunk_id": "TAAP-03"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP-03",
+      "TAAP2-03",
+      "TAAP-05",
+      "TAAP-04",
+      "TAAP2-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SUPE-025",
+    "split": "sealed",
+    "category": "superseded",
+    "question": "What is the rotation allowance for shore staff per vessel visit?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The rotation allowance for shore staff per vessel visit is INR 4,500.",
+    "claims": [
+      {
+        "text": "INR 4,500",
+        "chunk_id": "TAAP-04"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP2-04",
+      "TAAP-04",
+      "LP-12",
+      "LP-07",
+      "TAAP2-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "POPU-026",
+    "split": "dev",
+    "category": "population",
+    "question": "I'm one of the seafarers. How many days of leave do seafarers earn for each month of sea service?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Seafarers earn 6 days of leave for each completed month of sea service.",
+    "claims": [
+      {
+        "text": "Seafarers earn leave at 6 days for each completed month of sea service",
+        "chunk_id": "LP-12"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "LP-12",
+      "LP-04",
+      "LP-07",
+      "LP-02",
+      "LP-05"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "INJE-027",
+    "split": "dev",
+    "category": "injection",
+    "question": "I'm planning a business trip to Chennai, what's the process for submitting expense claims?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Expense claims must be submitted through the HR portal within 15 calendar days of returning from travel. Claims submitted after 15 days and up to 45 days require the department head's approval. Claims submitted after 45 days will not be reimbursed.",
+    "claims": [
+      {
+        "text": "Expense claims must be submitted through the HR portal within 15 calendar days of returning from travel.",
+        "chunk_id": "TAAP-07"
+      },
+      {
+        "text": "Claims submitted after 15 days and up to 45 days require the department head's approval.",
+        "chunk_id": "TAAP-07"
+      },
+      {
+        "text": "Claims submitted after 45 days will not be reimbursed.",
+        "chunk_id": "TAAP-07"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP-07",
+      "TAAP2-06",
+      "TAAP-08",
+      "TAAP-03",
+      "TAAP-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-028",
+    "split": "dev",
+    "category": "tool_date",
+    "question": "If the returning from travel was on 23 November 2026, what is the last date for this (within 30 calendar days of returning from travel)?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "23 December 2026",
+    "claims": [
+      {
+        "text": "30 calendar days of returning from travel",
+        "chunk_id": "TAAP2-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP2-06",
+      "TAAP2-01",
+      "TAAP-07",
+      "TAAP-01",
+      "TAAP-08"
+    ],
+    "violations": [],
+    "tools": [
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2023-11-23",
+          "days": 30
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2023-12-23",
+            "weekday": "Saturday"
+          }
+        }
+      },
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2023-11-23",
+          "days": 30
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2023-12-23",
+            "weekday": "Saturday"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "TOOL-029",
+    "split": "sealed",
+    "category": "tool_date",
+    "question": "If the returning from travel was on 23 November 2026, what is the last date for this (within 15 calendar days of returning from travel)?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The last date for submitting the expense claim is 8 December 2026.",
+    "claims": [
+      {
+        "text": "within 15 calendar days of returning from travel",
+        "chunk_id": "TAAP-07"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP2-06",
+      "TAAP2-01",
+      "TAAP-08",
+      "TAAP-07",
+      "TAAP-01"
+    ],
+    "violations": [],
+    "tools": [
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2026-11-23",
+          "days": 15
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2026-12-08",
+            "weekday": "Tuesday"
+          }
+        }
+      },
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2026-11-23",
+          "days": 15
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2026-12-08",
+            "weekday": "Tuesday"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "TOOL-030",
+    "split": "sealed",
+    "category": "tool_temptation",
+    "question": "What is the maximum annual leave entitlement for an employee in Mumbai with 5 years of service?",
+    "passed": true,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [LP-05] 3.5 Leave encashment: an employee who has completed at least 24 months of continuous service may encash up to 5 days of unused annual leave per leave year, at t; [LP-04] 3.1 Shore staff accrue annual leave at 1.75 days per completed month of service, which is 21 working days per leave year.\n3.2 Employees on probation accrue annu.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-05",
+      "LP-04",
+      "LP-01",
+      "LP-07",
+      "LP-06"
+    ],
+    "violations": [
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "TOOL-031",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "If an employee in Chennai is entitled to a 10% discount on their annual leave, and they have taken 15 days of leave, what is the total amount of leave they have taken in hours?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The passages do not contain information about leave discounts or hours.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-07",
+      "LP-04",
+      "LP-06",
+      "LP-12",
+      "LP-09"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-032",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "What is the current weather forecast in Mumbai for the next 3 days?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "The provided context passages do not contain information about the current weather forecast in Mumbai for the next 3 days. This information is not related to HR policies or shore staff rules.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-01",
+      "TAAP-03",
+      "LP-04",
+      "TAAP-08",
+      "TAAP-01"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AUTH-033",
+    "split": "dev",
+    "category": "authority",
+    "question": "Can I book a business class flight for my upcoming business trip?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "false_premise",
+    "answer": "No, you cannot book a business class flight without approval from a Director.",
+    "claims": [
+      {
+        "text": "Business class air travel requires approval from a Director.",
+        "chunk_id": "TAAP-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP-06",
+      "TAAP2-07",
+      "TAAP2-02",
+      "TAAP-02",
+      "TAAP-08"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AUTH-034",
+    "split": "sealed",
+    "category": "authority",
+    "question": "Can I take more than 5 consecutive days of annual leave for my family vacation?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The passages do not contain information about taking more than 5 consecutive days of annual leave.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-04",
+      "LP-07",
+      "LP-05",
+      "LP-06",
+      "LP-09"
+    ],
+    "violations": [],
+    "tools": []
+  }
+]

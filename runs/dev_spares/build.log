@@ -15,3 +15,16 @@
 [    36s]   missing  show live stock of spares on board each vessel  (live data source not available in documents or tool registry)
 [    36s] requirements: 14 (6 must-answer, 6 must-refuse); questions asked: 3; assumptions: 3
 [    36s] agent v0: 17 prompt bullets (2528 chars), tools proposed: ['calculator', 'csv_lookup', 'current_date']
+[   100s] evals: 29 cases (dev 18 / sealed 11) · {'single_fact': 8, 'multi_fact': 2, 'false_premise': 2, 'out_of_scope': 3, 'ambiguous': 2, 'unanswerable': 4, 'tool_calc': 1, 'tool_date': 2, 'tool_lookup': 2, 'tool_temptation': 1, 'authority': 2}
+[   136s] v0: dev {'passed': 14, 'n': 18, 'rate': 0.7778, 'ci95': [0.5236, 0.9359]} · sealed {'passed': 8, 'n': 11, 'rate': 0.7273, 'ci95': [0.3903, 0.9398]}
+[   284s] saboteurs: killed 8/9 (kill rate 0.889); survivors: ['S3']
+[   290s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
+[   290s] diagnoser calibration on saboteur failures: 7/19 correct
+[   297s] thymus: 6 known-good answers; false alarms none; suspect gold []
+[   320s] leak trap: {'n': 5, 'known_closed_book': 0, 'follow_index_near': [4, 4], 'follow_post_near': [4, 4], 'follow_index_far': [0, 0], 'follow_on_known_facts': [0, 0], 'abstention_flip': [0, 5], 'leak_location': {'grounded': 4}, 'status': 'ok'}
+[   330s] mirror: {'pairs': 3, 'consistent': 0, 'decided': 1, 'outcomes': {'unclear': 2, 'relation_broken': 1}}
+[   349s] optimizer: noise floor 1 flips / 8 re-run cases; integrity v0 {'twin_follow': 3}
+[   382s] iter 1: prompt_defect patch rejected at gate: ['broke 4 passing cases', 'answerable recall dropped', 'user-view score dropped']
+[   405s] iter 2: prompt_defect patch rejected at gate: ['fixed none of the targeted cases', 'answerable recall dropped']
+[   405s] shipped v0: dev {'passed': 14, 'n': 18, 'rate': 0.7778, 'ci95': [0.5236, 0.9359]} · sealed {'passed': 8, 'n': 11, 'rate': 0.7273, 'ci95': [0.3903, 0.9398]}
+[   405s] certificate: VALID; defeaters eliminated 11/17; tokens used 462463
