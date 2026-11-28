@@ -96,6 +96,24 @@ def chat(agent_yaml: Path, docs: Path = typer.Option(None, help="override the co
             break
 
 
+@app.command()
+def build(brief: Path = typer.Option(..., help="brief text file"), docs: Path = typer.Option(..., help="document folder"),
+          out: Path = typer.Option(None, help="run directory (default runs/<docs-name>-<time>)"),
+          unattended: bool = typer.Option(False, help="take defaults for all intake questions"),
+          profile: str = typer.Option("standard", help="quick | standard"),
+          fresh: bool = typer.Option(False, help="ignore checkpoints"),
+          stop_after: str = typer.Option(None, help="intake | evals"),
+          today: str = typer.Option(None, help="pin today's date YYYY-MM-DD for reproducible runs")):
+    """Build, test and certify an agent from a brief and a folder of documents."""
+    import datetime as dt
+    from .build import build as do_build
+
+    out = out or Path("runs") / f"{docs.name}-{time.strftime('%Y%m%d-%H%M')}"
+    d = dt.date.fromisoformat(today) if today else None
+    res = do_build(brief, docs, out, unattended=unattended, profile=profile, resume=not fresh, today=d, stop_after=stop_after)
+    con.print(f"[bold green]done[/] → {res.get('run_dir', out)}")
+
+
 def main():
     app()
 
