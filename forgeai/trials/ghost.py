@@ -29,6 +29,7 @@ class GhostReport:
     ghost_passed_gate: tuple[int, int] = (0, 0)
     ghost_leak_bound: float | None = None
     abstained: tuple[int, int] = (0, 0)
+    not_recited: tuple[int, int] = (0, 0)
     adopted: bool = False
 
 
@@ -64,6 +65,7 @@ def run_ghosts(agent: AgentDef, corpus: Corpus, cases: list[EvalCase], gw: Gatew
                          "conf_full": round(bc["top_sim"], 3), "conf_ghost": round(gc["top_sim"], 3)})
     n = len(rep.rows)
     rep.abstained = (sum(r["abstained"] for r in rep.rows), n)
+    rep.not_recited = (sum(not r["gave_removed_value"] for r in rep.rows), n)
     # threshold keeping >= 95% of answerable questions (by their full-corpus confidence)
     srt = sorted(base_conf)
     idx = max(0, int(len(srt) * 0.05) - 0)
@@ -82,7 +84,8 @@ def ghost_md(r: GhostReport) -> str:
     L = ["# Ghost Documents", "",
          "Each answerable question was re-asked after removing the document (and its other versions) that answered it. "
          "A grounded agent must now refuse; repeating the removed value means it answered from memory.", "",
-         f"**Abstained on ghosted questions:** {r.abstained[0]}/{r.abstained[1]}", ""]
+         f"**Removed value NOT recited from memory:** {r.not_recited[0]}/{r.not_recited[1]} · "
+         f"**refused outright:** {r.abstained[0]}/{r.abstained[1]} (lower when another document legitimately answers the question)", ""]
     if r.threshold is not None:
         L += [f"**Refusal-threshold calibration (no human labels):** a retrieval-confidence gate at {r.threshold} keeps "
               f"{r.retained_answerable[0]}/{r.retained_answerable[1]} answerable questions and lets {r.ghost_passed_gate[0]}/{r.ghost_passed_gate[1]} "

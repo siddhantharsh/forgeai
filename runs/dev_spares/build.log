@@ -48,3 +48,4 @@
 [   174s] saboteurs: killed 12/14 (kill rate 0.857); survivors: ['S8', 'S-R9']
 [   174s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
 [   174s] diagnoser calibration on saboteur failures: 14/26 correct
+[   180s] thymus: 6 known-good answers; false alarms none; suspect gold []
