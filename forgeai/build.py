@@ -153,7 +153,7 @@ def build(brief_path: Path, docs: Path, out: Path, *, unattended: bool = False, 
         caps = [CapCoverage.model_validate(x) for x in run.read("02_intake/capabilities.json")]
     else:
         spec = parse_brief(brief, gw)
-        uqs = user_view_questions(spec, gw, n=14 if profile == "quick" else 18)
+        uqs = user_view_questions(spec, gw, n=18 if profile == "standard" else 14)
         probed, caps = coverage(spec, uqs, corpus, gw)
         run.write("02_intake/brief_spec.json", spec)
         run.write("02_intake/user_view.json", probed)

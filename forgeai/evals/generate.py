@@ -655,7 +655,7 @@ class EvalGenerator:
     # ------------------------------------------------------------- assemble
     def generate(self, profile: str = "standard") -> tuple[list[EvalCase], list[FunnelRow]]:
         q = {"quick": dict(single=8, multi=3, cross=2, fp=2, oos=3, amb=2, una=4, uv=4, sup=2, pop=2, tool=2),
-             "standard": dict(single=12, multi=4, cross=3, fp=3, oos=3, amb=2, una=5, uv=6, sup=2, pop=2, tool=3)}[profile]
+             "standard": dict(single=12, multi=4, cross=3, fp=3, oos=3, amb=2, una=5, uv=6, sup=2, pop=2, tool=3)}["standard" if profile == "standard" else "quick"]
         cases: list[EvalCase] = []
         cases += self.single_facts(q["single"])
         cases += self.multi_facts(q["multi"], cross_doc=False)
@@ -672,7 +672,7 @@ class EvalGenerator:
         cases += self.commitment_cases(2)
         from .oracle import oracle_cases
 
-        oc, self.oracle_tables = oracle_cases(self.facts, self.corpus, self.gw, limit=2 if profile == "quick" else 4)
+        oc, self.oracle_tables = oracle_cases(self.facts, self.corpus, self.gw, limit=4 if profile == "standard" else 2)
         self._gen("policy_oracle", len(oc))
         self.funnel["policy_oracle"].kept += len(oc)
         cases += oc
