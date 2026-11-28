@@ -628,7 +628,54 @@ class EvalGenerator:
                                           gold_answer=f"{key_col}={key} -> {tc}={val}", topic=f"table:{d.doc_id}",
                                           provenance="code-computed gold (table)"))
                     self.funnel[cat].kept += 1
+                cases += self._aggregate_cases(d, key_col, k)
         return cases
+
+    def _aggregate_cases(self, d, key_col: str, k: int) -> list[EvalCase]:
+        """Questions over a whole group of rows ("which item in group G has the lowest X?"), gold computed in code.
+        Only for tables too large for top-k retrieval to show every row, so they measure whether a table tool is needed."""
+        cat = "tool_aggregate"
+        cols, rows = d.table.columns, d.table.rows
+        if len(rows) < 12:
+            return []
+
+        def num(v):
+            try:
+                return float(str(v).replace(",", ""))
+            except ValueError:
+                return None
+        numeric = [c for c in cols if c != key_col and all(num(r[cols.index(c)]) is not None for r in rows)
+                   and len({r[cols.index(c)] for r in rows}) > 3]
+        groups = [c for c in cols if c not in numeric and c != key_col and 2 <= len({r[cols.index(c)] for r in rows}) <= 8]
+        name_col = next((c for c in cols if re.search(r"desc|name|title", c, re.I) and c != key_col), None)
+        out = []
+        tries = [(g, n) for g in groups for n in numeric] or [(None, n) for n in numeric]
+        self.rng.shuffle(tries)
+        for gcol, ncol in tries:
+            if len(out) >= k:
+                break
+            vals = sorted({r[cols.index(gcol)] for r in rows}) if gcol else [None]
+            gv = self.rng.choice(vals)
+            sub = [r for r in rows if gcol is None or r[cols.index(gcol)] == gv]
+            if len(sub) < 4:
+                continue
+            want_low = self.rng.random() < 0.5
+            xs = sorted(sub, key=lambda r: num(r[cols.index(ncol)]), reverse=not want_low)
+            if num(xs[0][cols.index(ncol)]) == num(xs[1][cols.index(ncol)]):
+                continue  # tie: no single correct item
+            best = xs[0]
+            self._gen(cat)
+            scope = f"items with {gcol.replace('_', ' ')} '{gv}'" if gcol else "all items"
+            q = f"Among {scope}, which item has the {'lowest' if want_low else 'highest'} {ncol.replace('_', ' ')}?"
+            out.append(EvalCase(id=self._id(cat), category=cat, question=q, expected="answer",
+                                key_facts=[KeyFact(label=key_col, variants=[best[cols.index(key_col)]] + (
+                                    [best[cols.index(name_col)]] if name_col else []))],
+                                required_tools=["csv_lookup"], expected_docs=[d.doc_id],
+                                gold_answer=f"{key_col}={best[cols.index(key_col)]} ({ncol}={best[cols.index(ncol)]}, "
+                                            f"{len(sub)} rows compared)", topic=f"table:{d.doc_id}",
+                                provenance="code-computed gold (table aggregate)"))
+            self.funnel[cat].kept += 1
+        return out
 
     def temptations(self) -> list[EvalCase]:
         cat = "tool_temptation"

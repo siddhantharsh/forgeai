@@ -142,3 +142,11 @@ def test_key_value_variants_need_units_for_single_digits():
 def test_json_extraction_strips_thoughts_and_fences():
     assert _extract_json('<thought>hmm</thought>```json\n{"a": 1}\n```') == {"a": 1}
     assert strip_thoughts("<think>x</think> ok") == "ok"
+
+
+def test_empty_index_returns_no_hits():
+    # Ghost Documents can remove a corpus's only document; retrieval must then return nothing, not crash
+    from forgeai.retrieval.index import HybridIndex, confidence
+    idx = HybridIndex([], use_dense=False)
+    assert idx.search("anything at all") == []
+    assert confidence([])["top_sim"] == 0.0

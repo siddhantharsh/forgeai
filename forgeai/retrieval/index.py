@@ -89,12 +89,15 @@ class HybridIndex:
 
         self.chunks = [c for c in chunks if c.kind != "schema"] or chunks
         self.by_id = {c.chunk_id: c for c in chunks}
+        self.use_dense = use_dense
+        if not self.chunks:  # e.g. Ghost Documents removed the only document: nothing to retrieve, not an error
+            self.bm25, self.token_sets, self._vocab_ok, self.mat = None, [], True, None
+            return
         corpus_tokens = [tokenize(self._doc_text(c)) for c in self.chunks]
         self.bm25 = bm25s.BM25(k1=1.2, b=0.75)
         self.bm25.index(corpus_tokens, show_progress=False)
         self.token_sets = [set(t) for t in corpus_tokens]
         self._vocab_ok = True
-        self.use_dense = use_dense
         self.mat = embed([self._doc_text(c) for c in self.chunks]) if use_dense else None
 
     @staticmethod
@@ -113,6 +116,8 @@ class HybridIndex:
     def search(self, query: str, k: int = 5, pool: int = 30, rerank: bool = False,
                filter_fn=None) -> list[Hit]:
         n = len(self.chunks)
+        if n == 0:
+            return []
         idx = np.arange(n)
         if filter_fn is not None:
             idx = np.array([i for i in range(n) if filter_fn(self.chunks[i])], dtype=int)

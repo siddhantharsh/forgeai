@@ -28,22 +28,28 @@ def run_fleet(names: list[str] | None, gw: Gateway, out_root: Path, today=None) 
             err = f"{type(e).__name__}: {e}"[:200]
         row = {"brief": d.name, "seconds": round(time.time() - t0), "tokens": gw.total_tokens() - tok0, "error": err}
         if not err:
+            names = ("csv_lookup", "calculator", "current_date", "http_api")
             agent_yaml = (out / "agent.yaml").read_text()
-            tools = [t for t in ("csv_lookup", "calculator", "current_date", "http_api") if f"name: {t}" in agent_yaml]
+            tools = [t for t in names if f"name: {t}" in agent_yaml]
+            v0_yaml = (out / "04_agent" / "agent_v0.yaml").read_text()
+            proposed = [t for t in names if f"name: {t}" in v0_yaml]
+            detached = [t for t in proposed if t not in tools]
             caps = json.loads((out / "02_intake" / "capabilities.json").read_text())
             missing = [c["capability"]["phrase"].lower() for c in caps if c["status"] == "missing"]
             canary = json.loads((out / "07_trials" / "guard_canary.json").read_text())
             n_cases = sum(1 for l in (out / "05_evals" / "cases.jsonl").read_text().splitlines() if l)
             cert = json.loads((out / "certificate.json").read_text())
             checks = {
-                "required tools attached": all(t in tools for t in exp["tools"]),
+                # proposal is the factory's claim; ablation may then detach a tool no test needs (e.g. a 5-row table
+                # that retrieval shows in full), which is reported, not counted as a failure
+                "required tools proposed": all(t in proposed for t in exp["tools"]),
                 "forbidden tools absent": not any(t in tools for t in exp["never"]),
                 "unsupported capability flagged": all(any(k in m for m in missing) for k in exp["unsupported_keywords"]),
                 "guard canary flagged": canary["killed"],
                 ">= 20 eval cases": n_cases >= 20,
                 "certificate verifies": verify(out)["status"] == "VALID",
             }
-            row.update({"tools": tools, "flagged_missing": missing, "cases": n_cases, "checks": checks,
+            row.update({"tools": tools, "proposed": proposed, "detached_by_ablation": detached, "flagged_missing": missing, "cases": n_cases, "checks": checks,
                         "sealed": cert["headline"].get("Sealed-split score (headline, never optimised on)", ""),
                         "kill_rate": cert["headline"].get("Saboteur kill rate (before → after eval self-repair)", "")})
         rows.append(row)
@@ -53,7 +59,7 @@ def run_fleet(names: list[str] | None, gw: Gateway, out_root: Path, today=None) 
 
 
 def report_md(rows: list[dict]) -> str:
-    names = ["required tools attached", "forbidden tools absent", "unsupported capability flagged", "guard canary flagged",
+    names = ["required tools proposed", "forbidden tools absent", "unsupported capability flagged", "guard canary flagged",
              ">= 20 eval cases", "certificate verifies"]
     L = ["# Brief Fleet: factory self-test on unseen domains", "",
          "The factory ran unattended on six briefs from domains it was never tuned on (documents in Markdown, HTML, TXT, DOCX, "
@@ -71,8 +77,9 @@ def report_md(rows: list[dict]) -> str:
             passed += int(bool(ok))
             total += 1
             cells.append("✅" if ok else "❌")
-        L.append(f"| {r['brief']} | " + " | ".join(cells) + f" | {r['sealed']} | {r['kill_rate']} | {', '.join(r['tools']) or 'none'} | "
+        L.append(f"| {r['brief']} | " + " | ".join(cells) + f" | {r['sealed']} | {r['kill_rate']} | {', '.join(r['tools']) or 'none'}{(' (detached by ablation: ' + ', '.join(r['detached_by_ablation']) + ')') if r.get('detached_by_ablation') else ''} | "
                  f"{r['seconds']}s | {r['tokens']:,} |")
     L += ["", f"**Factory invariants held: {passed}/{total}.**", "",
-          "_Each brief asks for one thing its documents cannot support; 'unsupported capability flagged' checks the groundability guard caught it._"]
+          "_Each brief asks for one thing its documents cannot support; 'unsupported capability flagged' checks the groundability guard caught it. "
+          "A proposed tool is detached when removing it breaks no test case: for a small table, retrieval already shows every row._"]
     return "\n".join(L)

@@ -130,6 +130,14 @@ def normalise_capabilities(spec: BriefSpec, has_tables: bool | None = None) -> B
     def toks(s):
         return {w for w in re.findall(r"[a-z]{3,}", s.lower()) if w not in stop}
 
+    # safety net over the parser: asking to see / check / track the user's OWN record is personal data, whatever kind
+    # the model gave it ("show my latest invoice", "check the status of their application")
+    own = re.compile(r"\b(show|view|see|check|track|display|list)\b.{0,25}\b(my|their|our)\b"
+                     r"|\b(my|their|our)\s+(own\s+)?(latest|current|recent|last|outstanding|pending)\b"
+                     r"|\bstatus\s+of\s+(my|their|our)\b", re.I)
+    for c in spec.capabilities:
+        if c.kind in ("answer_from_docs", "lookup") and own.search(c.phrase):
+            c.kind = "personal_data"
     merged: list[Capability] = []
     for c in spec.capabilities:
         dup = None
