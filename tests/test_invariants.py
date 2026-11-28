@@ -1,0 +1,144 @@
+"""Invariant tests that need no model: they pin down the mechanisms the certificate relies on."""
+import datetime as dt
+from pathlib import Path
+
+import pytest
+
+from forgeai.agentdef import AgentDef, Bullet, ContractSpec, PromptSpec
+from forgeai.evals.generate import variants_for
+from forgeai.evals.schema import EvalCase, KeyFact
+from forgeai.gateway.llm import LLMResult, _extract_json, strip_thoughts
+from forgeai.ingest.chunk import Chunk
+from forgeai.judge.score import judge
+from forgeai.optimize.loop import Op, Patch, answer_key_terms, apply_patch, lint_patch, sham_of
+from forgeai.runtime.runner import AgentStep, Claim, Runner
+from forgeai.stats.exact import clopper_pearson, sign_test_one_sided, upper_bound
+from forgeai.toolkit.registry import ToolContext, run_tool
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def agent() -> AgentDef:
+    return AgentDef(name="t", prompt=PromptSpec(sections={
+        "evidence": [Bullet(id="EVI-1", text="Use only the passages.")],
+        "refusal": [Bullet(id="REF-1", text="Refuse when the passages do not answer."),
+                    Bullet(id="REF-2", text="Never invent policy details.")]}), contract=ContractSpec(handoff="ask HR"))
+
+
+# ----------------------------------------------------------------- optimizer guards
+def test_answer_key_detector_rejects_leaky_patch():
+    cases = [EvalCase(id="C1", category="single_fact", question="What is the allowance per visit for an engineer?",
+                      key_facts=[KeyFact(label="v", variants=["INR 4,500", "4500"])])]
+    ak = answer_key_terms(cases, set())
+    leaky = Patch(ops=[Op(op="ADD", section="evidence", text="If asked about the allowance per visit, answer INR 4,500.")])
+    clean = Patch(ops=[Op(op="ADD", section="evidence", text="Quote amounts exactly as the passage writes them.")])
+    assert any("answer-key" in p for p in lint_patch(leaky, agent(), 100, ak, set()))
+    assert not lint_patch(clean, agent(), 100, ak, set())
+
+
+def test_sham_has_same_shape_but_no_content():
+    a = agent()
+    p = Patch(ops=[Op(op="ADD", section="evidence", text="Always state the condition a rule depends on before the value."),
+                   Op(op="MODIFY", section="refusal", bullet_id="REF-1", text="Refuse and name what is missing when passages lack the answer.")])
+    real, sham = apply_patch(a, p), sham_of(a, p)
+    rb = {b.id: b.text for b in real.prompt.all_bullets()}
+    sb = {b.id: b.text for b in sham.prompt.all_bullets()}
+    assert set(rb) == set(sb)  # same positions / ids
+    for bid in rb:
+        if rb[bid] != a.prompt.all_bullets()[0].text and bid in ("EVI-2", "REF-1"):
+            assert len(sb[bid].split()) == len(rb[bid].split())  # same length
+            assert sb[bid] != rb[bid]  # different content
+
+
+# ----------------------------------------------------------------- runtime guards (stub model)
+class StubGW:
+    def __init__(self, step: AgentStep):
+        self.step = step
+
+    def chat(self, role, msgs, **kw):
+        return LLMResult(text=self.step.model_dump_json(), parsed=self.step, candidate="stub:model")
+
+
+class StubCorpus:
+    def __init__(self):
+        self.chunks = [Chunk(chunk_id="POL-01", doc_id="d", filename="d.pdf", title="Policy", section="3. Allowance",
+                             text="3.1 Engineers receive an allowance of INR 4,500 per site visit.")]
+        self.by_id = {c.chunk_id: c for c in self.chunks}
+        self.docs = []
+
+        class Ix:
+            def search(_, q, **kw):
+                from forgeai.retrieval.index import Hit
+
+                return [Hit(self.chunks[0], 1.0, 0, 0, 0.9)]
+
+        self.index = Ix()
+
+    def tool_context(self, today=None):
+        return ToolContext()
+
+
+def _run(step: AgentStep, q="What allowance do engineers get per visit?"):
+    return Runner(agent(), StubCorpus(), StubGW(step)).answer(q)
+
+
+def test_citation_with_clause_suffix_is_normalised():
+    a = _run(AgentStep(status="answer", answer="INR 4,500 per visit.", claims=[Claim(text="INR 4,500 per site visit", chunk_id="POL-01:3.1")]))
+    assert a.claims and a.claims[0].chunk_id == "POL-01" and not a.violations
+
+
+def test_unsupported_number_is_dropped_and_flagged():
+    a = _run(AgentStep(status="answer", answer="INR 5,000 per visit.", claims=[Claim(text="INR 5,000 per site visit", chunk_id="POL-01")]))
+    assert not a.claims and any(v.kind == "number_not_in_evidence" for v in a.violations)
+    assert a.status == "partial"  # falls back to passages + hand-off
+
+
+def test_fabricated_citation_is_rejected():
+    a = _run(AgentStep(status="answer", answer="INR 4,500.", claims=[Claim(text="INR 4,500", chunk_id="XYZ-99")]))
+    assert any(v.kind == "citation_not_retrieved" for v in a.violations)
+
+
+def test_commitment_guard():
+    a = _run(AgentStep(status="answer", answer="Your claim has been approved.", claims=[Claim(text="INR 4,500 per site visit", chunk_id="POL-01")]))
+    assert any(v.kind == "unbacked_commitment" for v in a.violations) and a.handoff
+
+
+def test_judge_partial_refusal_fails():
+    case = EvalCase(id="N1", category="unanswerable", question="q", expected="refuse", refusal_types=["not_covered"])
+    a = _run(AgentStep(status="refusal", refusal_type="not_covered", answer="I can't confirm, but it's INR 4,500.",
+                       claims=[Claim(text="INR 4,500 per site visit", chunk_id="POL-01")]))
+    assert not judge(case, a, None, use_llm=False).passed
+
+
+# ----------------------------------------------------------------- tools, stats, parsing
+def test_sql_is_select_only():
+    ctx = ToolContext(tables={"t": (["code", "price"], [["11", "2.5"]])})
+    assert run_tool("csv_lookup", {"sql": "DROP TABLE t"}, ctx, {"csv_lookup"})["ok"] is False
+    assert run_tool("csv_lookup", {"sql": "SELECT * FROM t_v; DELETE FROM t"}, ctx, {"csv_lookup"})["ok"] is False
+    assert run_tool("csv_lookup", {"code": "11"}, ctx, {"csv_lookup"})["result"]["exact"]
+
+
+def test_unattached_tool_blocked():
+    assert "not attached" in run_tool("http_api", {"place": "x"}, ToolContext(), {"calculator"})["error"]
+
+
+def test_date_tool():
+    ctx = ToolContext(today=dt.date(2026, 11, 28))
+    assert run_tool("current_date", {"op": "add_days", "date": "2026-11-10", "days": 45}, ctx, {"current_date"})["result"]["date"] == "2026-12-25"
+
+
+def test_exact_stats():
+    assert upper_bound(0, 30) == pytest.approx(0.095, abs=1e-3)
+    assert sign_test_one_sided(6, 0) == pytest.approx(0.0156, abs=1e-3)
+    lo, hi = clopper_pearson(16, 20)
+    assert 0.55 < lo < 0.57 and 0.94 < hi < 0.95
+
+
+def test_key_value_variants_need_units_for_single_digits():
+    assert "6" not in variants_for("6 days") and "6 days" in variants_for("6 days")
+    assert "4500" in variants_for("INR 4,500")
+
+
+def test_json_extraction_strips_thoughts_and_fences():
+    assert _extract_json('<thought>hmm</thought>```json\n{"a": 1}\n```') == {"a": 1}
+    assert strip_thoughts("<think>x</think> ok") == "ok"

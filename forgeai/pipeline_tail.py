@@ -114,6 +114,22 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
     run.write("07_trials/kill_matrix_after.json", _ser(rep_after))
     run.write("kill_matrix_after.md", kill_matrix_md(rep_after, "Kill matrix (after eval self-repair)"))
 
+    # S9 guard canary: fake capabilities injected into the brief must be flagged by the groundability guard
+    from .trials.canary import run_canary
+
+    canary = run_canary(corpus, gw)
+    run.write("07_trials/guard_canary.json", canary)
+    for kr in (rep, rep_after):
+        kr.rows = [r for r in kr.rows if r["sid"] != "S9"] + [{"sid": "S9", "name": "Guard canary", "mutation": "fake capability injected into the brief",
+                   "status": "killed" if canary["killed"] else "survived", "killed_by_cases": [],
+                   "caught_by_checks": {"groundability guard": len(canary["canaries"])} if canary["killed"] else {},
+                   "must_be_killed_by": "groundability guard"}]
+        kr.active = sum(1 for r in kr.rows if r["status"] != "inert")
+        kr.killed = sum(1 for r in kr.rows if r["status"] == "killed")
+    run.write("kill_matrix_before.md", kill_matrix_md(rep, "Kill matrix (before eval self-repair)"))
+    run.write("kill_matrix_after.md", kill_matrix_md(rep_after, "Kill matrix (after eval self-repair)"))
+    log(f"guard canary: {'flagged' if canary['killed'] else 'NOT flagged'} {[r['verdicts'] for r in canary['canaries']]}")
+
     # diagnoser calibration on saboteur failures with known causes
     conf = Counter()
     sab_by_id = {s.sid: s for s in sabs}
