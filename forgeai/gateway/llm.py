@@ -42,10 +42,21 @@ class GatewayError(RuntimeError):
 class Candidate:
     provider: str
     model: str
+    extra: dict = field(default_factory=dict)
 
     @property
     def id(self) -> str:
         return f"{self.provider}:{self.model}"
+
+    @classmethod
+    def parse(cls, spec: str) -> "Candidate":
+        main, _, params = spec.partition("|")
+        provider, model = main.split(":", 1)
+        extra = {}
+        for kv in filter(None, params.split(",")):
+            k, _, v = kv.partition("=")
+            extra[k.strip()] = int(v) if v.isdigit() else v.strip()
+        return cls(provider, model, extra)
 
 
 @dataclass
@@ -94,9 +105,15 @@ def _expand(s: str) -> str:
     return re.sub(r"\$\{(\w+)\}", lambda m: os.environ.get(m.group(1), ""), s)
 
 
+def strip_thoughts(t: str) -> str:
+    t = re.sub(r"<(think|thought|thinking|reasoning)>.*?</\1>", "", t, flags=re.S | re.I)
+    t = re.sub(r"^\s*<(think|thought|thinking)>.*", "", t, flags=re.S | re.I) if re.match(r"^\s*<(think|thought|thinking)>", t, re.I) and not re.search(r"</(think|thought|thinking)>", t, re.I) else t
+    return t.strip()
+
+
 def _extract_json(text: str) -> Any:
     t = text.strip()
-    t = re.sub(r"<think>.*?</think>", "", t, flags=re.S).strip()
+    t = strip_thoughts(t)
     fence = re.search(r"```(?:json)?\s*(.*?)```", t, flags=re.S)
     if fence:
         t = fence.group(1).strip()
@@ -147,7 +164,7 @@ class Gateway:
         cfg = yaml.safe_load((config_path or Path(__file__).resolve().parents[1] / "models.yaml").read_text())
         self.providers: dict[str, dict] = cfg["providers"]
         self.roles: dict[str, list[Candidate]] = {
-            role: [Candidate(*c.split(":", 1)) for c in cands] for role, cands in cfg["roles"].items()
+            role: [Candidate.parse(c) for c in cands] for role, cands in cfg["roles"].items()
         }
         self.offline = offline  # True -> only cache hits are allowed (replay mode)
         self.pacers = {p: _Pacer(v.get("rpm", 30)) for p, v in self.providers.items()}
@@ -208,7 +225,7 @@ class Gateway:
         if cand.provider == "openrouter":
             headers["X-Title"] = "ForgeAI"
         self.pacers[cand.provider].wait()
-        r = self.client.post(url, headers=headers, json={**body, "model": cand.model})
+        r = self.client.post(url, headers=headers, json={**body, **cand.extra, "model": cand.model})
         if r.status_code == 429:
             ra = r.headers.get("retry-after")
             raise _RateLimited(float(ra) if ra and ra.replace(".", "").isdigit() else 20.0, r.text[:300])
@@ -294,7 +311,7 @@ class Gateway:
                 try:
                     use_body = dict(body)
                     data = self._post(cand, use_body)
-                    text = (data["choices"][0]["message"].get("content") or "").strip()
+                    text = strip_thoughts(data["choices"][0]["message"].get("content") or "")
                     usage = data.get("usage") or {}
                     lp = (data["choices"][0].get("logprobs") or {}).get("content")
                     res = LLMResult(

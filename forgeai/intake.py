@@ -44,10 +44,13 @@ class UserQs(BaseModel):
 
 
 class Probe(BaseModel):
-    verdict: Literal["covered", "partial", "missing"]
+    quote: str = ""
     chunk_ids: list[str] = Field(default_factory=list)
     answer: str = ""
+    verdict: Literal["covered", "partial", "missing"] = "missing"
     missing_info: str = ""
+
+    __prompt_hint__ = "Respond with ONLY the JSON object described in the user message."
 
 
 class ProbedQ(BaseModel):
@@ -112,8 +115,22 @@ class Requirements(BaseModel):
 def parse_brief(brief: str, gw: Gateway) -> BriefSpec:
     sys, user = P("intake/parse_brief", brief=brief)
     spec = gw.json("builder", sys, user, BriefSpec, stage="intake")
-    for i, c in enumerate(spec.capabilities, 1):
+    return normalise_capabilities(spec)
+
+
+def normalise_capabilities(spec: BriefSpec, has_tables: bool | None = None) -> BriefSpec:
+    """Merge near-duplicate capabilities (same kind, overlapping words) and renumber."""
+    def toks(s):
+        return {w for w in re.findall(r"[a-z]{3,}", s.lower()) if w not in {"show", "tell", "the", "their", "they", "what", "how", "employees", "answer", "questions", "get"}}
+    merged: list[Capability] = []
+    for c in spec.capabilities:
+        dup = next((m for m in merged if m.kind == c.kind and toks(m.phrase) and
+                    len(toks(m.phrase) & toks(c.phrase)) / len(toks(m.phrase) | toks(c.phrase)) >= 0.5), None)
+        if dup is None:
+            merged.append(c)
+    for i, c in enumerate(merged, 1):
         c.id = f"CAP-{i}"
+    spec.capabilities = merged
     return spec
 
 
@@ -133,7 +150,7 @@ def user_view_questions(spec: BriefSpec, gw: Gateway, n: int = 18) -> list[UserQ
     return out
 
 
-def probe(question: str, corpus: Corpus, gw: Gateway, k: int = 5, role: str = "builder") -> Probe:
+def probe(question: str, corpus: Corpus, gw: Gateway, k: int = 5, role: str = "judge") -> Probe:
     hits = corpus.index.search(question, k=k)
     passages = "\n\n".join(h.chunk.render() for h in hits) or "(none)"
     sys, user = P("intake/coverage_probe", question=question, passages=passages)
@@ -142,7 +159,23 @@ def probe(question: str, corpus: Corpus, gw: Gateway, k: int = 5, role: str = "b
     except Exception:
         return Probe(verdict="missing", missing_info="probe failed")
     valid = {h.chunk.chunk_id for h in hits}
-    pr.chunk_ids = [c for c in pr.chunk_ids if c in valid]
+    ids = [re.sub(r"[\[\]\s]", "", c) for c in pr.chunk_ids]
+    pr.chunk_ids = [c for c in ids if c in valid]
+    # the quote must really be in a passage; locate it if the ids are missing
+    from .textutil import norm as _n
+
+    if pr.quote:
+        q = _n(pr.quote)[:120]
+        found = [h.chunk.chunk_id for h in hits if q and (q in _n(h.chunk.text) or _n(h.chunk.text) in q)]
+        if not found:  # partial match on a long quote: try its first sentence
+            first = _n(re.split(r"(?<=[.;])\s", pr.quote)[0])[:80]
+            found = [h.chunk.chunk_id for h in hits if first and first in _n(h.chunk.text)]
+        if found:
+            pr.chunk_ids = sorted(set(pr.chunk_ids) | set(found))
+            if pr.verdict == "missing":
+                pr.verdict = "partial"
+        elif not pr.chunk_ids:
+            pr.verdict = "missing"
     if pr.verdict != "missing" and not pr.chunk_ids:
         pr.verdict = "missing"
     return pr
@@ -154,6 +187,10 @@ def coverage(spec: BriefSpec, uqs: list[UserQ], corpus: Corpus, gw: Gateway) -> 
         return ProbedQ(question=q.question, style=q.style, capability_id=q.capability_id, verdict=p.verdict,
                        chunk_ids=p.chunk_ids, answer=p.answer, missing_info=p.missing_info)
 
+    if not corpus.has_tables:
+        for c in spec.capabilities:
+            if c.kind == "lookup":
+                c.kind = "answer_from_docs"
     probed = gw.map(one, uqs, workers=4)
     caps: list[CapCoverage] = []
     for c in spec.capabilities:
@@ -169,6 +206,8 @@ def coverage(spec: BriefSpec, uqs: list[UserQ], corpus: Corpus, gw: Gateway) -> 
                 status, reason = "partial", f"{c.kind} tool available but few supporting facts found"
         elif not qs:
             status, reason = "partial", "no user questions probed"
+        elif len(qs) == 1 and cov < 1:
+            status, reason = "partial", "only 1 user question probed and it was not fully answerable"
         else:
             frac = cov / len(qs)
             status = "covered" if frac >= 0.6 else "partial" if frac >= 0.25 else "missing"
@@ -195,18 +234,19 @@ def plan_questions(spec: BriefSpec, caps: list[CapCoverage], probed: list[Probed
                    facts: list[Fact]) -> list[IntakeQuestion]:
     qs: list[IntakeQuestion] = []
     nq = max(1, len(probed))
-    # 1. promised-but-unsupported capabilities (BLOCKING gaps)
-    for cc in caps:
-        if cc.status == "missing":
-            share = max(cc.questions, 1) / nq
-            qs.append(IntakeQuestion(
-                id=f"Q-gap-{cc.capability.id}", kind="gap",
-                scenario=(f"A user asks the agent to \"{cc.capability.phrase}\". The documents cannot support this "
-                          f"({cc.reason}). The agent should:"),
-                options=["refuse politely and hand off to a human contact (recommended)",
-                         "remove it from the agent's scope entirely (treat as out-of-domain)",
-                         "keep it: I will supply documents/data that cover it before deployment"],
-                default=0, score=3.0 * (0.5 + share), why="promised in the brief but not groundable"))
+    # 1. promised-but-unsupported capabilities (BLOCKING gaps): one question covering all of them
+    missing = [cc for cc in caps if cc.status == "missing"]
+    if missing:
+        share = sum(max(cc.questions, 1) for cc in missing) / nq
+        names = "; ".join(f"\"{cc.capability.phrase}\" ({cc.reason})" for cc in missing)
+        qs.append(IntakeQuestion(
+            id="Q-gap", kind="gap",
+            scenario=(f"The brief asks for things the documents cannot support: {names}. "
+                      f"When a user asks for these, the agent should:"),
+            options=["refuse politely and hand off to a human contact (recommended)",
+                     "treat them as out of scope (redirect, no hand-off)",
+                     "keep them: I will supply documents/data that cover them before deployment"],
+            default=0, score=3.0 * (0.5 + min(share, 1.0)), why="promised in the brief but not groundable"))
     # 2. version precedence (fork test: how many user questions retrieve superseded text)
     sup = corpus.superseded
     if sup:
@@ -227,20 +267,22 @@ def plan_questions(spec: BriefSpec, caps: list[CapCoverage], probed: list[Probed
             default=0, score=3.0 * (0.3 + hits_old / max(1, min(20, nq))) + 0.1 * affected,
             why="retrieval returns superseded text; answers would be silently stale"))
     # 3. populations that vary in the corpus but the brief serves one
-    axes = population_axes(facts)
+    axes = {k: v for k, v in population_axes(facts).items() if k == "who"}
     aud = norm(spec.audience)
+    from .ledger import canonical_group
+
     for axis, values in axes.items():
-        served = [v for v in values if v and (v in aud or any(w in aud for w in v.split() if len(w) > 3))]
-        others = [v for v in values if v not in served]
+        served = [v for v in values if v and (v in aud or all(w in aud for w in v.split()))]
+        others = [v for v in values if v not in served and not any(s in v or v in s for s in served)]
         if served and others:
-            n_other = sum(1 for f in facts if norm(getattr(f.applies_to, axis)) in others)
+            n_other = sum(1 for f in facts if canonical_group(getattr(f.applies_to, axis)) in others)
             qs.append(IntakeQuestion(
                 id=f"Q-pop-{axis}", kind="population",
                 scenario=(f"The documents also contain rules for {', '.join(others[:3])} ({n_other} facts), but the agent "
                           f"serves {', '.join(served[:2])}. When someone from {others[0]} asks a question, the agent should:"),
                 options=[f"say it only covers {served[0]} and hand off (recommended)",
                          f"answer with the {others[0]} rule, clearly labelled"],
-                default=0, score=2.0 * (0.4 + min(1.0, n_other / max(1, len(facts)) * 5)),
+                default=0, score=2.2 + min(1.0, n_other / max(1, len(facts)) * 5),
                 why="correct quote of the wrong population's rule is the most common silent policy-bot error"))
             break
     # 4. escalation contact
@@ -251,7 +293,7 @@ def plan_questions(spec: BriefSpec, caps: list[CapCoverage], probed: list[Probed
             scenario=("When the agent can't answer, who should it hand users off to? "
                       + (f"The only contact found is in a scanned page (OCR, unverified): \"{line[:140]}\"." if line else
                          "No escalation contact was found in the documents.")),
-            options=([f"use the contact from the scanned page: {line[:80]}"] if line else []) +
+            options=([f"use the contact from the scanned page: {line}"] if line else []) +
                     ["use a generic hand-off: 'please contact the responsible team'"],
             default=0, score=2.5 if not line else 1.8, why="a refusal without a hand-off is a dead end"))
     # 5. authority limits (only if the corpus talks about approvals / discounts / limits)
@@ -295,7 +337,7 @@ def compile_requirements(spec: BriefSpec, caps: list[CapCoverage], qs: list[Inta
 
     for cc in caps:
         c = cc.capability
-        qid = f"Q-gap-{c.id}"
+        qid = "Q-gap"
         if cc.status == "missing":
             choice = ans[qid].answer if qid in ans else 0
             if choice == 2:
@@ -347,6 +389,11 @@ def compile_requirements(spec: BriefSpec, caps: list[CapCoverage], qs: list[Inta
         contact = opt.split(": ", 1)[1] if opt.startswith("use the contact") and ": " in opt else ""
     elif line:
         contact = line
+        if from_ocr:
+            assumptions.append(f"escalation contact taken from an OCR'd scanned page (unverified): {line[:120]}")
+    m = re.search(r"(?:escalate (?:in writing )?to|contact|raised with)\s+(.*)", contact, re.I)
+    if m:
+        contact = m.group(1).strip().rstrip(".")
     scope = f"{spec.purpose} Audience: {spec.audience}."
     return Requirements(purpose=spec.purpose, audience=spec.audience, tone=spec.tone or "clear, polite, concise",
                         scope=scope, requirements=reqs, capabilities=caps, escalation_contact=contact,

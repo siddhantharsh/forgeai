@@ -3,29 +3,27 @@
 # Every candidate is a small open-weight model. Edit freely; `forge ping` shows what is reachable.
 
 providers:
-  groq:       {base_url: "https://api.groq.com/openai/v1",                          key_env: GROQ_API_KEY,       rpm: 28}
+  groq:       {base_url: "https://api.groq.com/openai/v1",                          key_env: GROQ_API_KEY,       rpm: 12}
   cerebras:   {base_url: "https://api.cerebras.ai/v1",                              key_env: CEREBRAS_API_KEY,   rpm: 28}
-  openrouter: {base_url: "https://openrouter.ai/api/v1",                            key_env: OPENROUTER_API_KEY, rpm: 18}
+  openrouter: {base_url: "https://openrouter.ai/api/v1",                            key_env: OPENROUTER_API_KEY, rpm: 60}
   google:     {base_url: "https://generativelanguage.googleapis.com/v1beta/openai", key_env: GOOGLE_API_KEY,     rpm: 28}
   mistral:    {base_url: "https://api.mistral.ai/v1",                               key_env: MISTRAL_API_KEY,    rpm: 50}
   ollama:     {base_url: "${OLLAMA_HOST}/v1",                                       key_env: null,               rpm: 600}
 
 roles:
-  # the generated agent itself (what `forge chat` runs)
+  # the generated agent itself (what `forge chat` runs). Candidate syntax: provider:model[|param=value,...]
   agent:
-    - groq:llama-3.1-8b-instant
-    - cerebras:llama3.1-8b
     - openrouter:meta-llama/llama-3.1-8b-instruct
+    - groq:openai/gpt-oss-20b|reasoning_effort=low
     - ollama:qwen3:4b
   # factory stages: intake, generation, eval writing, critic
   builder:
-    - groq:llama-3.1-8b-instant
-    - cerebras:llama3.1-8b
     - openrouter:meta-llama/llama-3.1-8b-instruct
+    - groq:openai/gpt-oss-20b|reasoning_effort=low
     - ollama:qwen3:4b
   # judge + eval round-trip: deliberately a different model family from the agent
   judge:
-    - google:gemma-3-12b-it
-    - openrouter:google/gemma-3-12b-it
-    - mistral:ministral-8b-latest
+    - google:gemma-4-26b-a4b-it
+    - groq:qwen/qwen3.8-27b
+    - openrouter:google/gemma-4-26b-a4b-it:free
     - ollama:gemma3:4b

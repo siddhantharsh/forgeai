@@ -91,12 +91,27 @@ def load_ledger(path: Path) -> list[Fact]:
     return [Fact.model_validate_json(l) for l in path.read_text().splitlines() if l.strip()]
 
 
+GENERIC = {"employee", "employees", "staff", "all", "everyone", "worker", "workers", "personnel", "person", "people",
+           "an", "a", "the", "of", "company", "members", "member", "user", "users", "customer", "customers", "on", "in"}
+QUALIFIERS = {"female", "male", "new", "probation", "probationary", "trainee", "trainees", "permanent", "confirmed", "eligible", "full-time", "part-time", "senior", "junior"}
+
+
+def canonical_group(v: str) -> str:
+    """'female shore staff' -> 'shore staff'; 'employees of X Ltd.' -> '' (generic)."""
+    v = norm(re.sub(r"\b(of|at|in)\b .*$", "", v))
+    toks = [t for t in re.findall(r"[a-z][a-z-]+", v) if t not in QUALIFIERS]
+    if not [t for t in toks if t not in GENERIC]:
+        return ""
+    return " ".join(toks)
+
+
 def population_axes(facts: list[Fact]) -> dict[str, list[str]]:
-    """Applicability axes that actually vary in this corpus (>= 2 distinct values)."""
-    axes: dict[str, set[str]] = {"who": set(), "where": set(), "when": set()}
+    """Applicability axes that actually vary in this corpus (>= 2 distinct canonical groups)."""
+    axes: dict[str, dict[str, int]] = {"who": {}, "where": {}, "when": {}}
     for f in facts:
         for k in axes:
-            v = norm(getattr(f.applies_to, k))
+            raw = getattr(f.applies_to, k)
+            v = canonical_group(raw) if k == "who" else norm(raw)
             if v and len(v) < 60:
-                axes[k].add(v)
-    return {k: sorted(v) for k, v in axes.items() if len(v) >= 2}
+                axes[k][v] = axes[k].get(v, 0) + 1
+    return {k: sorted(v, key=lambda x: -v[x]) for k, v in axes.items() if len(v) >= 2}
