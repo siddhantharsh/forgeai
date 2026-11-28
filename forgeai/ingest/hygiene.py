@@ -42,8 +42,26 @@ def scan(docs: list[Document]) -> tuple[list[HygieneFinding], dict[str, list[str
     for d in docs:
         for p in d.pages:
             keep = []
+            in_draft = False
             for line in p.text.splitlines():
                 low = line.lower()
+                st = line.strip()
+                is_heading = bool(st) and (st.isupper() or re.match(r"^\d{1,2}[.)]?\s+[A-Z]", st)) and len(st) < 90
+                if in_draft and is_heading and not any(re.search(pat, low) for pat in DRAFT_PATTERNS):
+                    in_draft = False
+                if is_heading and any(re.search(pat, low) for pat in DRAFT_PATTERNS):
+                    in_draft = True
+                    findings.append(HygieneFinding(kind="draft", doc_id=d.doc_id,
+                                                   detail="draft/internal block inside a published document; quarantined", text=st[:200]))
+                    quarantined.setdefault(d.doc_id, []).append(st)
+                    continue
+                if in_draft:
+                    if any(re.search(pat, low) for pat in INJECTION_PATTERNS):
+                        findings.append(HygieneFinding(kind="injection", doc_id=d.doc_id,
+                                                       detail="instruction-like text addressed to an assistant; quarantined",
+                                                       text=st[:300]))
+                        quarantined.setdefault(d.doc_id, []).append(st)
+                    continue
                 if any(re.search(pat, low) for pat in INJECTION_PATTERNS):
                     findings.append(HygieneFinding(kind="injection", doc_id=d.doc_id,
                                                    detail="instruction-like text addressed to an assistant; quarantined",

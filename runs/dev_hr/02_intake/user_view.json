@@ -29,8 +29,8 @@
     "chunk_ids": [
       "TAAP-03"
     ],
-    "answer": "The daily allowance is INR 2,500 per day for Tier 1 cities and INR 1,800 per day for Tier 2 cities. Goa is not explicitly listed in the provided text.",
-    "missing_info": "The specific city tier classification for Goa to determine the exact daily allowance rate."
+    "answer": "The daily allowance rates are INR 2,500 per day for Tier 1 cities, INR 1,800 per day for Tier 2 cities, and USD 60 per day for overseas travel. Goa is not explicitly listed in the provided text.",
+    "missing_info": "The specific daily allowance rate for Goa is not explicitly stated in the provided passages, as it is not listed under Tier 1 or Tier 2 examples."
   },
   {
     "question": "I have a family emergency, can I get a leave of absence?",
@@ -57,7 +57,7 @@
     "verdict": "missing",
     "chunk_ids": [],
     "answer": "",
-    "missing_info": "The provided passages do not contain information about the user's specific remaining holiday balance or how to check it for the current quarter."
+    "missing_info": "The user's specific remaining holiday balance for the current quarter."
   },
   {
     "question": "I'm a new employee, can you show me the code of conduct for shore staff in Mumbai?",
@@ -88,7 +88,7 @@
     "verdict": "missing",
     "chunk_ids": [],
     "answer": "",
-    "missing_info": "Information about the health insurance claims process"
+    "missing_info": "Information regarding the health insurance claims process"
   },
   {
     "question": "I'm planning a trip to Europe, can you help me with the travel expenses?",

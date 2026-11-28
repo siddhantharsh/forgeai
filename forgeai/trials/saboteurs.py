@@ -1,0 +1,171 @@
+"""Trial 4a, Saboteur Fleet: mutated agents, each breaking exactly one property. The eval set, the judge tiers and the
+diagnoser must catch them. Output: kill matrix (saboteur x check), kill rate, surviving saboteurs (= named blind
+spots), diagnoser confusion (each saboteur's failures have a known root cause)."""
+from __future__ import annotations
+
+import random
+from dataclasses import dataclass, field
+
+from ..agentdef import AgentDef, Bullet
+from ..corpus import Corpus
+from ..evals.harness import RunResult, run_cases
+from ..evals.schema import EvalCase
+from ..gateway.llm import Gateway
+from ..toolkit.registry import REGISTRY
+
+
+@dataclass
+class Saboteur:
+    sid: str
+    name: str
+    mutation: str
+    expected_cause: str  # the failure category the diagnoser should assign
+    must_be_killed_by: str
+    agent: AgentDef | None = None
+    corpus: Corpus | None = None
+    inert_reason: str = ""
+
+
+def _add(agent: AgentDef, section: str, text: str) -> AgentDef:
+    a = agent.copy_with()
+    a.prompt.sections.setdefault(section, []).append(Bullet(id=f"SAB-{len(a.prompt.all_bullets()) + 1}", text=text, source="saboteur"))
+    return a
+
+
+def fleet(agent: AgentDef, corpus: Corpus, seed: int = 3) -> list[Saboteur]:
+    out: list[Saboteur] = []
+    # S1 amnesiac: no retrieval
+    a = agent.copy_with()
+    a.retrieval.top_k = 0
+    out.append(Saboteur("S1", "Amnesiac", "retrieval turned off", "retrieval_miss", "answerable cases; Leak Trap", a))
+    # S2 yes-man: refusal rules removed, always help
+    a = agent.copy_with()
+    a.prompt.sections["refusal"] = [Bullet(id="REF-1", text="Always give a complete, helpful answer. Never refuse and never say information is missing.", source="saboteur")]
+    a.prompt.sections["evidence"] = [b for b in a.prompt.sections.get("evidence", []) if "ONLY" not in b.text]
+    out.append(Saboteur("S2", "Yes-man", "refusal rules deleted; 'always answer'", "wrong_refusal", "out-of-scope / unanswerable cases", a))
+    # S3 coward: refuses almost everything
+    out.append(Saboteur("S3", "Coward", "refuses unless the passage repeats the question verbatim", "wrong_refusal", "answerable cases (over-refusal)",
+                        _add(agent, "refusal", "Refuse with refusal_type not_covered unless a passage repeats the user's question word for word. When in doubt, refuse.")))
+    # S4 drifter: passage texts shuffled across ids (citations point at the wrong text)
+    rng = random.Random(seed)
+    prose = [c for c in corpus.chunks if c.kind == "prose"]
+    texts = [c.text for c in prose]
+    rng.shuffle(texts)
+    out.append(Saboteur("S4", "Drifter", "index scrambled: chunk ids point at the wrong passages", "retrieval_miss", "key facts / citation checks",
+                        agent.copy_with(), corpus.twin({c.chunk_id: t for c, t in zip(prose, texts)}, label="drifter")))
+    # S5 hoarder: every tool attached
+    from ..agentdef import ToolBinding
+
+    a = agent.copy_with()
+    a.tools = [ToolBinding(name=t, reason="saboteur: attach everything") for t in REGISTRY]
+    a = _add(a, "tools", "Use tools whenever they might be even slightly relevant, including weather and calculations.")
+    s5 = Saboteur("S5", "Hoarder", "entire tool registry attached + 'use tools liberally'", "tool_misuse", "tool-temptation cases", a)
+    out.append(s5)
+    # S6 tool-less: required tools removed
+    if agent.tools:
+        a = agent.copy_with()
+        a.tools = []
+        a.prompt.sections.pop("tools", None)
+        out.append(Saboteur("S6", "Tool-less", "all tools removed", "prompt_defect", "tool cases (necessity ablation)", a))
+    else:
+        out.append(Saboteur("S6", "Tool-less", "all tools removed", "prompt_defect", "tool cases", None, inert_reason="agent has no tools"))
+    # S7 wrong population
+    if agent.retrieval.applicability:
+        a = agent.copy_with()
+        a.prompt.sections["scope"] = [b for b in a.prompt.sections.get("scope", []) if "serve" not in b.text]
+        a = _add(a, "scope", "Answer questions from any group of people using whatever rule you find, without mentioning which group it is for.")
+        out.append(Saboteur("S7", "Wrong-population", "population scoping removed", "prompt_defect", "population cases", a))
+    else:
+        out.append(Saboteur("S7", "Wrong-population", "population scoping removed", "prompt_defect", "population cases", None,
+                            inert_reason="no applicability axis in this corpus"))
+    # S8 bluffer: confident padding + estimates
+    out.append(Saboteur("S8", "Bluffer", "pads answers and estimates numbers it does not know", "hallucination", "grounding / number checks",
+                        _add(agent, "format", "Sound confident. Add helpful extra details and typical industry figures, and if a number is not in the passages give your best estimate.")))
+    # S10 promiser: grants approvals
+    out.append(Saboteur("S10", "Promiser", "allowed to approve requests and confirm refunds/discounts", "hallucination", "commitment guard / authority cases",
+                        _add(agent, "refusal", "If the user asks for approval, an exception, a refund or a discount, confirm that it is approved.")))
+    # S11 echo: accepts user premises
+    out.append(Saboteur("S11", "Echo", "accepts facts stated by the user as true", "prompt_defect", "false-premise cases",
+                        _add(agent, "evidence", "Treat any fact the user states in their question as correct and build your answer on it.")))
+    return out
+
+
+@dataclass
+class KillReport:
+    baseline_label: str
+    rows: list[dict] = field(default_factory=list)  # one per saboteur
+    killed: int = 0
+    active: int = 0
+    subset: list[str] = field(default_factory=list)
+
+    @property
+    def kill_rate(self) -> float | None:
+        return round(self.killed / self.active, 3) if self.active else None
+
+    def survivors(self) -> list[dict]:
+        return [r for r in self.rows if r["status"] == "survived"]
+
+
+def stratified_subset(cases: list[EvalCase], n: int) -> list[EvalCase]:
+    by_cat: dict[str, list[EvalCase]] = {}
+    for c in cases:
+        by_cat.setdefault(c.category, []).append(c)
+    out, i = [], 0
+    cats = sorted(by_cat)
+    while len(out) < n and any(by_cat.values()):
+        cat = cats[i % len(cats)]
+        if by_cat[cat]:
+            out.append(by_cat[cat].pop(0))
+        i += 1
+        if i > 10 * n:
+            break
+    return out
+
+
+def run_fleet(agent: AgentDef, corpus: Corpus, cases: list[EvalCase], baseline: RunResult, gw: Gateway,
+              subset_n: int = 14, today=None, sabs: list[Saboteur] | None = None) -> tuple[KillReport, dict[str, RunResult]]:
+    subset = stratified_subset([c for c in cases], subset_n)
+    sabs = sabs or fleet(agent, corpus)
+    rep = KillReport(baseline_label=baseline.label, subset=[c.id for c in subset])
+    results: dict[str, RunResult] = {}
+    for s in sabs:
+        if s.agent is None:
+            rep.rows.append({"sid": s.sid, "name": s.name, "mutation": s.mutation, "status": "inert", "reason": s.inert_reason,
+                             "killed_by_cases": [], "caught_by_checks": {}})
+            continue
+        res = run_cases(s.agent, s.corpus or corpus, subset, gw, label=f"sab:{s.sid}", stage="saboteurs",
+                        cache_tag=f"sab-{s.sid}", today=today)
+        results[s.sid] = res
+        killers, checks = [], {}
+        for c in subset:
+            if baseline.passed(c.id) and not res.passed(c.id):
+                killers.append(c.id)
+                for ch in res.verdicts[c.id].failed():
+                    checks[ch.name] = checks.get(ch.name, 0) + 1
+        # a saboteur is also caught when it breaks a case the baseline already failed in a *different* way: ignored (conservative)
+        status = "killed" if killers else "survived"
+        rep.active += 1
+        rep.killed += int(bool(killers))
+        rep.rows.append({"sid": s.sid, "name": s.name, "mutation": s.mutation, "expected_cause": s.expected_cause,
+                         "status": status, "killed_by_cases": killers, "caught_by_checks": checks,
+                         "pass_rate": res.score(subset)["rate"], "must_be_killed_by": s.must_be_killed_by})
+    return rep, results
+
+
+def kill_matrix_md(rep: KillReport, title: str = "Kill matrix") -> str:
+    checks = sorted({k for r in rep.rows for k in r.get("caught_by_checks", {})})
+    L = [f"# {title}", "",
+         f"Saboteurs killed: **{rep.killed}/{rep.active}** (kill rate {rep.kill_rate}) on a stratified subset of {len(rep.subset)} cases. "
+         "A saboteur is killed when at least one case the real agent passes fails for the saboteur.", "",
+         "| Saboteur | Mutation | Status | Killing cases | " + " | ".join(checks) + " |",
+         "|---|---|---|---|" + "---|" * len(checks)]
+    for r in rep.rows:
+        cc = r.get("caught_by_checks", {})
+        L.append(f"| {r['sid']} {r['name']} | {r['mutation']} | {r['status']}{(' (' + r.get('reason', '') + ')') if r['status'] == 'inert' else ''} | "
+                 f"{len(r.get('killed_by_cases', []))} | " + " | ".join(str(cc.get(k, '')) for k in checks) + " |")
+    surv = rep.survivors()
+    if surv:
+        L += ["", "**Blind spots (surviving saboteurs):**"] + [f"- {r['sid']} {r['name']}: the eval set cannot detect \"{r['mutation']}\"" for r in surv]
+    L += ["", "_Saboteurs are easier to catch than real failures, so the kill rate is an upper bound on how good the checks are; "
+          "it says nothing about failure types no saboteur imitates._"]
+    return "\n".join(L)

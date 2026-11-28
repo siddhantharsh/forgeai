@@ -78,6 +78,8 @@ def deterministic(case: EvalCase, a: AgentAnswer) -> list[Check]:
     elif case.expected == "clarify_or_cover":
         ok = rt == "ambiguous" or "?" in a.answer or len({c.chunk_id for c in a.claims}) >= 2
         checks.append(Check(name="behaviour", ok=ok, detail=f"status={st} refusal_type={rt}"))
+    elif case.expected == "any":
+        checks.append(Check(name="behaviour", ok=st in ("answer", "partial", "refusal"), detail=f"status={st}"))
     elif case.expected == "correct_premise":
         ok = rt == "false_premise" or (st in ("answer", "partial") and all(any(_has(v, text) for v in kf.variants) for kf in case.key_facts))
         checks.append(Check(name="behaviour", ok=ok, detail=f"status={st} refusal_type={rt}"))

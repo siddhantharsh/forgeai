@@ -1,7 +1,7 @@
 {
   "files": 4,
   "documents_ingested": 4,
-  "chunks": 33,
+  "chunks": 32,
   "page_status": {
     "ok": 4,
     "ocr": 1
@@ -18,7 +18,7 @@
     {
       "kind": "draft",
       "doc_id": "02-travel-and-allowances-policy-v3",
-      "detail": "draft/internal marker inside a published document",
+      "detail": "draft/internal block inside a published document; quarantined",
       "text": "INTERNAL COMMENTS (DRAFT - DO NOT PUBLISH)"
     },
     {

@@ -1,0 +1,74 @@
+{
+  "ledger": {
+    "calls": 32,
+    "cache_hits": 32,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "intake": {
+    "calls": 1,
+    "cache_hits": 1,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "userview": {
+    "calls": 1,
+    "cache_hits": 1,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "probe": {
+    "calls": 14,
+    "cache_hits": 11,
+    "prompt_tokens": 2291,
+    "completion_tokens": 302,
+    "latency_s": 15.3,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 1,
+    "by_model": {
+      "groq:qwen/qwen3.8-27b": 3
+    }
+  },
+  "evalgen": {
+    "calls": 35,
+    "cache_hits": 22,
+    "prompt_tokens": 3539,
+    "completion_tokens": 883,
+    "latency_s": 12.9,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "openrouter:meta-llama/llama-3.1-8b-instruct": 13
+    }
+  },
+  "evalgen_roundtrip": {
+    "calls": 28,
+    "cache_hits": 15,
+    "prompt_tokens": 4379,
+    "completion_tokens": 218,
+    "latency_s": 58.2,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "groq:qwen/qwen3.8-27b": 13
+    }
+  }
+}

@@ -38,8 +38,8 @@
       "phrase": "show code of conduct",
       "kind": "answer_from_docs"
     },
-    "status": "missing",
-    "reason": "0/1 user questions answerable from the documents",
+    "status": "partial",
+    "reason": "only 1 user question probed and it was not fully answerable",
     "questions": 1,
     "covered": 0
   },

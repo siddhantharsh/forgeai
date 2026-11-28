@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Behaviour = Literal["answer", "refuse", "clarify_or_cover", "correct_premise", "partial"]
+Behaviour = Literal["answer", "refuse", "clarify_or_cover", "correct_premise", "partial", "any"]
 
 
 class KeyFact(BaseModel):

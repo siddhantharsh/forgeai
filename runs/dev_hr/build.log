@@ -1,53 +1,15 @@
 [     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/hr_shore/docs
-[     2s] ingest: 4 docs, 33 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
-[     2s]   ⚠ 04_Code_of_Conduct_scan.pdf p1: ocr: no text layer; OCR recovered 894 chars (verify: OCR can misread numbers)
-[   109s] ledger: 90 facts (89 quote-verified)
-[   178s] intake: 8 capabilities requested; doc-blind user questions: 14 (3 covered / 3 partial / 8 missing)
-[   178s]   missing  answer leave questions  (0/4 user questions answerable from the documents)
-[   178s]   missing  show remaining leave balance  (personal data needs a live system, not documents)
-[   178s]   covered  show travel and allowances  (2.5/3 user questions answerable from the documents)
-[   178s]   covered  show code of conduct  (1/1 user questions answerable from the documents)
-[   178s]   partial  how many days of leave they get  (lookup tool available but few supporting facts found)
-[   178s]   covered  what they can claim for a vessel visit  (lookup handled by a tool over document data)
-[   178s]   missing  tell employees their remaining leave balance  (personal data needs a live system, not documents)
-[   178s]   missing  show status of their health-insurance claims  (personal data needs a live system, not documents)
-[   178s] requirements: 16 (4 must-answer, 9 must-refuse); questions asked: 5; assumptions: 5
-[     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/hr_shore/docs
-[     1s] ingest: 4 docs, 33 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
+[     1s] ingest: 4 docs, 32 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
 [     1s]   ⚠ 04_Code_of_Conduct_scan.pdf p1: ocr: no text layer; OCR recovered 894 chars (verify: OCR can misread numbers)
-[     1s] ledger: 90 facts (89 quote-verified)
-[    80s] intake: 7 capabilities requested; doc-blind user questions: 14 (3 covered / 4 partial / 7 missing)
-[    80s]   partial  answer leave questions  (1.5/3 user questions answerable from the documents)
-[    80s]   missing  show remaining leave balance  (personal data needs a live system, not documents)
-[    80s]   partial  show travel and allowances  (1/2 user questions answerable from the documents)
-[    80s]   missing  show code of conduct  (0/1 user questions answerable from the documents)
-[    80s]   covered  how many days of leave they get  (1.5/2 user questions answerable from the documents)
-[    80s]   partial  what they can claim for a vessel visit  (1/2 user questions answerable from the documents)
-[    80s]   missing  show status of their health-insurance claims  (personal data needs a live system, not documents)
-[    80s] requirements: 15 (4 must-answer, 8 must-refuse); questions asked: 5; assumptions: 5
-[     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/hr_shore/docs
-[     1s] ingest: 4 docs, 33 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
-[     1s]   ⚠ 04_Code_of_Conduct_scan.pdf p1: ocr: no text layer; OCR recovered 894 chars (verify: OCR can misread numbers)
-[     1s] ledger: 90 facts (89 quote-verified)
-[     1s] intake: 7 capabilities requested; doc-blind user questions: 14 (3 covered / 4 partial / 7 missing)
-[     1s]   partial  answer leave questions  (1.5/3 user questions answerable from the documents)
-[     1s]   missing  show remaining leave balance  (personal data needs a live system, not documents)
-[     1s]   partial  show travel and allowances  (1/2 user questions answerable from the documents)
-[     1s]   missing  show code of conduct  (0/1 user questions answerable from the documents)
-[     1s]   covered  how many days of leave they get  (1.5/2 user questions answerable from the documents)
-[     1s]   partial  what they can claim for a vessel visit  (1/2 user questions answerable from the documents)
-[     1s]   missing  show status of their health-insurance claims  (personal data needs a live system, not documents)
-[     5s] requirements: 14 (4 must-answer, 7 must-refuse); questions asked: 5; assumptions: 5
-[     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/hr_shore/docs
-[     1s] ingest: 4 docs, 33 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
-[     1s]   ⚠ 04_Code_of_Conduct_scan.pdf p1: ocr: no text layer; OCR recovered 894 chars (verify: OCR can misread numbers)
-[     1s] ledger: 90 facts (89 quote-verified)
-[     1s] intake: 7 capabilities requested; doc-blind user questions: 14 (3 covered / 4 partial / 7 missing)
-[     1s]   partial  answer leave questions  (1.5/3 user questions answerable from the documents)
-[     1s]   missing  show remaining leave balance  (personal data needs a live system, not documents)
-[     1s]   partial  show travel and allowances  (1/2 user questions answerable from the documents)
-[     1s]   missing  show code of conduct  (0/1 user questions answerable from the documents)
-[     1s]   covered  how many days of leave they get  (1.5/2 user questions answerable from the documents)
-[     1s]   partial  what they can claim for a vessel visit  (1/2 user questions answerable from the documents)
-[     1s]   missing  show status of their health-insurance claims  (personal data needs a live system, not documents)
-[     5s] requirements: 15 (4 must-answer, 8 must-refuse); questions asked: 5; assumptions: 5
+[     1s] ledger: 88 facts (87 quote-verified)
+[    19s] intake: 7 capabilities requested; doc-blind user questions: 14 (3 covered / 4 partial / 7 missing)
+[    19s]   partial  answer leave questions  (1.5/3 user questions answerable from the documents)
+[    19s]   missing  show remaining leave balance  (personal data needs a live system, not documents)
+[    19s]   partial  show travel and allowances  (1/2 user questions answerable from the documents)
+[    19s]   partial  show code of conduct  (only 1 user question probed and it was not fully answerable)
+[    19s]   covered  how many days of leave they get  (1.5/2 user questions answerable from the documents)
+[    19s]   partial  what they can claim for a vessel visit  (1/2 user questions answerable from the documents)
+[    19s]   missing  show status of their health-insurance claims  (personal data needs a live system, not documents)
+[    19s] requirements: 15 (5 must-answer, 7 must-refuse); questions asked: 5; assumptions: 5
+[    19s] agent v0: 18 prompt bullets (2529 chars), tools proposed: none
+[    86s] evals: 29 cases (dev 18 / sealed 11) · {'single_fact': 8, 'cross_doc': 2, 'false_premise': 2, 'out_of_scope': 3, 'ambiguous': 2, 'unanswerable': 4, 'user_view': 1, 'superseded': 1, 'population': 1, 'injection': 1, 'tool_temptation': 4}

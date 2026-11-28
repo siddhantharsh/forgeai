@@ -133,8 +133,13 @@ class Runner:
     # ------------------------------------------------------------------
     def answer(self, question: str, *, stage: str = "chat", history: list[dict] | None = None,
                context_edits: dict[str, str] | None = None, cache_tag: str = "", seed: int = 7,
-               temperature: float = 0.0) -> AgentAnswer:
-        hits = self.retrieve(question)
+               temperature: float = 0.0, forced_chunk_ids: list[str] | None = None) -> AgentAnswer:
+        if forced_chunk_ids is not None:  # counterfactual: gold-only (or no) context, used by diagnosis / Thymus
+            from ..retrieval.index import Hit
+
+            hits = [Hit(self.corpus.by_id[c], 1.0, 0, 0, 1.0) for c in forced_chunk_ids if c in self.corpus.by_id]
+        else:
+            hits = self.retrieve(question)
         chunks = [h.chunk for h in hits]
         if context_edits:  # post-retrieval injection (Leak Trap level b)
             chunks = [c.model_copy(update={"text": context_edits[c.chunk_id]}) if c.chunk_id in context_edits else c
