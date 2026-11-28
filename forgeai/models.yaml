@@ -14,11 +14,13 @@ roles:
   # the generated agent itself (what `forge chat` runs). Candidate syntax: provider:model[|param=value,...]
   agent:
     - openrouter:meta-llama/llama-3.1-8b-instruct
+    - cerebras:llama3.1-8b
     - groq:openai/gpt-oss-20b|reasoning_effort=low
     - ollama:qwen3:4b
   # factory stages: intake, generation, eval writing, critic
   builder:
     - openrouter:meta-llama/llama-3.1-8b-instruct
+    - cerebras:llama3.1-8b
     - groq:openai/gpt-oss-20b|reasoning_effort=low
     - ollama:qwen3:4b
   # critic / optimizer: a third family (neither the agent's nor the judge's), so patches can't learn the judge's tastes
