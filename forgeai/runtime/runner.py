@@ -188,8 +188,20 @@ class Runner:
         violations: list[Violation] = []
         kept, dropped = [], []
         q_nums = numbers(question)
+        def norm_cid(raw: str) -> str:
+            c = raw.strip().strip("[]()").strip()
+            if c in by_id or c in executed:
+                return c
+            if c.lower().startswith("tool") and executed:
+                return next(iter(executed)) if len(executed) == 1 else c
+            # tolerate "TAAP-07:6.1", "TAAP-07 §6.1", "[TAAP-07]" etc.: map to the retrieved id it starts with
+            for rid in sorted(by_id, key=len, reverse=True):
+                if c.startswith(rid) and (len(c) == len(rid) or not c[len(rid)].isalnum()):
+                    return rid
+            return c
+
         for cl in step.claims:
-            cid = cl.chunk_id.strip().strip("[]")
+            cid = norm_cid(cl.chunk_id)
             if cid not in by_id and cid not in executed:
                 violations.append(Violation(kind="citation_not_retrieved", detail=f"{cid}: {cl.text[:80]}"))
                 dropped.append(cl)

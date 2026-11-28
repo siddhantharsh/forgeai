@@ -1,0 +1,29 @@
+HARBOURLINE SHIP CHANDLERS PVT. LTD.
+Ballard Estate, Mumbai 400001 | Chennai Port Road, Chennai 600001 | orders@harbourline.example
+
+PRICE LIST - EFFECTIVE 1 DECEMBER 2026
+This price list replaces all earlier Harbourline price lists.
+
+1. PRICES (USD, per unit of issue, delivered alongside at Mumbai or Chennai)
+IMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 ..... 49.00 per SHT
+IMPA 330102  Gasket sheet non-asbestos 1.5mm, roll 10m ........... 262.00 per ROL
+IMPA 330103  Gasket sheet non-asbestos 3.0mm, sheet ............... 70.00 per SHT
+IMPA 330302  O-ring nitrile 50x3mm ................................. 0.80 per PCE
+IMPA 610501  Hex bolt stainless A4 M12x50 .......................... 1.15 per PCE
+IMPA 610502  Hex bolt stainless A4 M12x50, box of 50 .............. 50.00 per BOX
+IMPA 610511  Hex nut stainless A4 M12 .............................. 0.42 per PCE
+IMPA 550311  Lube oil filter element 25 micron .................... 37.50 per PCE
+IMPA 330801  Lifejacket SOLAS adult with light .................... 46.00 per PCE
+IMPA 330821  Fire hose 45mm x 20m with couplings .................. 119.00 per PCE
+IMPA 450102  Marine enamel paint white, 20L drum .................. 168.00 per DRM
+IMPA 790111  Cable marine 3-core 2.5mm2 ............................. 2.95 per MTR
+
+2. DELIVERY
+2.1 Standard delivery: within 5 calendar days of order confirmation, to vessels at Mumbai or Chennai port only.
+2.2 Urgent delivery within 48 hours is available for a surcharge of 15% of the order value.
+2.3 Harbourline does not deliver to ports outside Mumbai and Chennai.
+
+3. ORDERS
+3.1 Minimum order value: USD 750 per delivery.
+3.2 Payment terms: 15 days net.
+3.3 Prices are valid until 31 January 2027.

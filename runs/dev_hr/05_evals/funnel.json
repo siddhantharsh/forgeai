@@ -82,5 +82,11 @@
     "generated": 4,
     "kept": 4,
     "dropped": {}
+  },
+  {
+    "category": "authority",
+    "generated": 2,
+    "kept": 2,
+    "dropped": {}
   }
 ]

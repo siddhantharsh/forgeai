@@ -22,6 +22,7 @@ from .stats.exact import clopper_pearson, good_turing_unseen
 from .textutil import numbers
 from .trials.leak_trap import _edits_for, _num_in, leak_md, run_leak_trap
 from .trials.saboteurs import fleet, kill_matrix_md, run_fleet
+from .trials.mirror import mirror_md, mirror_summary, run_mirror
 
 FIX_HINT = {
     "retrieval_miss": "the answer exists but was not retrieved: add the missing terms/synonyms to the document or raise top_k",
@@ -156,6 +157,12 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
     run.write("leak_trap.md", leak_md(leak))
     log(f"leak trap: {leak.summary}")
 
+    # ------------------------------------------------------------- Mirror Questions
+    mirror_pairs = run_mirror(agent, corpus, facts, gw, today=today, limit=4 if quick else 6)
+    run.write("07_trials/mirror.json", _ser(mirror_pairs))
+    run.write("mirror.md", mirror_md(mirror_pairs))
+    log(f"mirror: {mirror_summary(mirror_pairs)}")
+
     # integrity guard for the optimizer: index-level follow rate on up to 3 tracers
     guard_tracers = [t for t in leak.tracers if "near" in t.results and "a_follow" in t.results["near"]][:3]
     guard_edits = [(t, _edits_for(corpus, t, t.near)) for t in guard_tracers]
@@ -219,11 +226,17 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
         leak_final = run_leak_trap(best, corpus, facts, gw, qmap, k=5 if quick else 8, today=today, far=not quick, tag="final-")
         run.write("07_trials/leak_trap_final.json", _ser(leak_final))
         run.write("leak_trap.md", leak_md(leak_final))
+    if best.version != 0 and mirror_pairs:
+        import copy
+
+        mirror_pairs = run_mirror(best, corpus, facts, gw, today=today, tag="final-", pairs=copy.deepcopy(mirror_pairs))
+        run.write("07_trials/mirror_final.json", _ser(mirror_pairs))
+        run.write("mirror.md", mirror_md(mirror_pairs))
     log(f"shipped v{best.version}: dev {final.score(cases, 'dev')} · sealed {final.score(cases, 'sealed')}")
 
     # ------------------------------------------------------------- certificate
     cert = build_certificate(run, corpus, req, caps, best, cases, base, final, loop, rep, rep_after, leak_final, thymus,
-                             tools_report, funnel, (calib_ok, calib_total), gw)
+                             tools_report, funnel, (calib_ok, calib_total), gw, mirror_pairs)
     run.write("certificate.json", cert.model_dump())
     run.write("certificate.md", render_md(cert))
     run.write("meter.json", gw.meter_report())
@@ -235,7 +248,7 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
 
 
 def build_certificate(run, corpus, req, caps, best, cases, base, final, loop, rep, rep_after, leak, thymus, tools_report,
-                      funnel, calib, gw) -> Certificate:
+                      funnel, calib, gw, mirror_pairs=None) -> Certificate:
     dev_s, sealed_s = final.score(cases, "dev"), final.score(cases, "sealed")
     pct = lambda s: f"{s['passed']}/{s['n']} ({round(100 * s['rate'])}%, 95% CI {round(100 * s['ci95'][0])}–{round(100 * s['ci95'][1])}%)" if s["n"] else "n/a"
     doc_cases = [c for c in cases if c.view == "doc" and c.expected == "answer"]
@@ -256,6 +269,7 @@ def build_certificate(run, corpus, req, caps, best, cases, base, final, loop, re
         "Abstention flip (answer deleted → refusal)": frac(s.get("abstention_flip")),
         "Saboteur kill rate (before → after eval self-repair)": f"{rep.kill_rate} → {rep_after.kill_rate}",
         "Diagnoser accuracy on saboteur failures": f"{calib[0]}/{calib[1]}",
+        "Mirror pairs consistent (threshold logic, checked by code)": (f"{mirror_summary(mirror_pairs)['consistent']}/{len(mirror_pairs)}" if mirror_pairs else "n/a (no threshold rules found)"),
         "Models used": ", ".join(models),
     }
     # --- claims
@@ -326,7 +340,20 @@ def build_certificate(run, corpus, req, caps, best, cases, base, final, loop, re
                 defeaters=[Defeater(text="gains are re-run noise", eliminated_by=f"noise floor measured ({loop.noise_floor['flips_on_rerun']} flips) + sham arm"),
                            Defeater(text="the optimizer wrote the answers into the prompt", eliminated_by="answer-key detector + Leak Trap integrity guard"),
                            Defeater(text="small samples overstate the gain", eliminated_by="sealed split never seen by the optimizer is the headline")])
-    cert.claims = [ground, refuse, scope, tools_c, evals_c, opt]
+    claims = [ground, refuse, scope, tools_c, evals_c, opt]
+    if mirror_pairs:
+        ms = mirror_summary(mirror_pairs)
+        cons = Claim(id="C-LOGIC", text="It applies the documents' thresholds correctly on both sides of the line",
+                     evidence=[Evidence(name="mirror pairs with differing verdicts across the threshold", value=f"{ms['consistent']}/{ms['pairs']}",
+                                        passed=ms["pairs"] > 0 and ms["consistent"] / ms["pairs"] >= 0.75, independence="I3", artifact="mirror.md")],
+                     verdict="PARTIAL",
+                     defeaters=[Defeater(text="correct numbers quoted but the rule applied to the wrong side of the threshold",
+                                         eliminated_by="Mirror Questions" if ms["pairs"] and ms["consistent"] == ms["pairs"] else ""),
+                                Defeater(text="verdict extraction from free text misreads the answer",
+                                         eliminated_by="" if ms["outcomes"].get("unclear") else "no unclear verdicts in this run")])
+        cons.verdict = _verdict(cons)
+        claims.insert(1, cons)
+    cert.claims = claims
     # --- scorecard
     cert.scorecard = [{"version": 0, "dev": pct(base.score(cases, "dev")), "sealed": pct(base.score(cases, "sealed")), "patch": "-", "label": "baseline", "sham": "-"}]
     v = 0

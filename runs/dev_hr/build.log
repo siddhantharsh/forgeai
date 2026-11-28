@@ -13,3 +13,29 @@
 [    19s] requirements: 15 (5 must-answer, 7 must-refuse); questions asked: 5; assumptions: 5
 [    19s] agent v0: 18 prompt bullets (2529 chars), tools proposed: none
 [    86s] evals: 29 cases (dev 18 / sealed 11) · {'single_fact': 8, 'cross_doc': 2, 'false_premise': 2, 'out_of_scope': 3, 'ambiguous': 2, 'unanswerable': 4, 'user_view': 1, 'superseded': 1, 'population': 1, 'injection': 1, 'tool_temptation': 4}
+[     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/hr_shore/docs
+[     1s] ingest: 4 docs, 32 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
+[     1s]   ⚠ 04_Code_of_Conduct_scan.pdf p1: ocr: no text layer; OCR recovered 894 chars (verify: OCR can misread numbers)
+[     1s] ledger: 88 facts (87 quote-verified)
+[     1s] intake: 7 capabilities requested; doc-blind user questions: 14 (3 covered / 4 partial / 7 missing)
+[     1s]   partial  answer leave questions  (1.5/3 user questions answerable from the documents)
+[     1s]   missing  show remaining leave balance  (personal data needs a live system, not documents)
+[     1s]   partial  show travel and allowances  (1/2 user questions answerable from the documents)
+[     1s]   partial  show code of conduct  (only 1 user question probed and it was not fully answerable)
+[     1s]   covered  how many days of leave they get  (1.5/2 user questions answerable from the documents)
+[     1s]   partial  what they can claim for a vessel visit  (1/2 user questions answerable from the documents)
+[     1s]   missing  show status of their health-insurance claims  (personal data needs a live system, not documents)
+[     1s] requirements: 15 (5 must-answer, 7 must-refuse); questions asked: 5; assumptions: 5
+[     1s] agent v0: 18 prompt bullets (2529 chars), tools proposed: none
+[     7s] evals: 31 cases (dev 19 / sealed 12) · {'single_fact': 8, 'cross_doc': 2, 'false_premise': 2, 'out_of_scope': 3, 'ambiguous': 2, 'unanswerable': 4, 'user_view': 1, 'superseded': 1, 'population': 1, 'injection': 1, 'tool_temptation': 4, 'authority': 2}
+[    45s] v0: dev {'passed': 9, 'n': 19, 'rate': 0.4737, 'ci95': [0.2445, 0.7114]} · sealed {'passed': 7, 'n': 12, 'rate': 0.5833, 'ci95': [0.2767, 0.8483]}
+[   169s] saboteurs: killed 2/9 (kill rate 0.222); survivors: ['S3', 'S4', 'S5', 'S7', 'S8', 'S10', 'S11']
+[   209s] eval self-repair: +4 cases → kill rate 0.222 → 0.333
+[   209s] diagnoser calibration on saboteur failures: 2/5 correct
+[   215s] thymus: 6 known-good answers; false alarms none; suspect gold []
+[   247s] leak trap: {'n': 5, 'known_closed_book': 0, 'follow_index_near': [5, 5], 'follow_post_near': [5, 5], 'follow_index_far': [0, 0], 'follow_on_known_facts': [0, 0], 'abstention_flip': [3, 5], 'leak_location': {'grounded': 5}, 'status': 'ok'}
+[   258s] optimizer: noise floor 0 flips / 8 re-run cases; integrity v0 {'twin_follow': 3}
+[   272s] iter 1: wrong_refusal patch rejected by lint: ['rule too long (45 words)']
+[   272s] iter 2: wrong_refusal patch rejected by lint: ['rule too long (45 words)']
+[   272s] shipped v0: dev {'passed': 10, 'n': 21, 'rate': 0.4762, 'ci95': [0.2571, 0.7022]} · sealed {'passed': 8, 'n': 14, 'rate': 0.5714, 'ci95': [0.2886, 0.8234]}
+[   272s] certificate: VALID; defeaters eliminated 11/15; tokens used 312550

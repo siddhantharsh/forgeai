@@ -241,15 +241,21 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
         if not clusters:
             log(f"iter {it}: only flaky failures; nothing to fix")
             break
-        cat, members = max(clusters.items(), key=lambda kv: len(kv[1]))
+        # target the largest cluster not already rejected twice
+        tried = Counter(r.category for r in records if r.decision == "rejected")
+        ranked = sorted(clusters.items(), key=lambda kv: (tried[kv[0]] >= 2, -len(kv[1])))
+        cat, members = ranked[0]
         rules = cur.prompt.render()
         reqs = "\n".join(f"{r.id}: {r.text}" for r in req.requirements)
+        prior = [r for r in records if r.category == cat and r.decision == "rejected"]
+        history = ("\n\nPREVIOUS ATTEMPTS FOR THIS CLUSTER WERE REJECTED, do something different:\n" +
+                   "\n".join(f"- {r.rationale[:100]} -> rejected: {r.reason[:160]}" for r in prior)) if prior else ""
         sys, user = P("critic/patch", rules=rules, category=cat, n=len(members),
-                      evidence="\n".join(d.evidence for d in members[:5]), requirements=reqs)
+                      evidence="\n".join(d.evidence for d in members[:5]) + history, requirements=reqs)
         rec = PatchRecord(iteration=it, category=cat, targeted=[d.case_id for d in members], rationale="", ops=[],
                           score_before={"dev": cur_res.score(cases, "dev")})
         try:
-            patch = gw.json("builder", sys, user, Patch, stage="critic", temperature=0.2, max_tokens=700)
+            patch = gw.json("builder", sys, user, Patch, stage="critic", temperature=0.2, max_tokens=700, tag=f"it{it}")
         except Exception as e:
             rec.decision, rec.reason = "rejected", f"critic failed: {type(e).__name__}"
             records.append(rec)
@@ -260,7 +266,19 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
         rec.rationale = patch.rationale
         rec.ops = [o.model_dump() for o in patch.ops]
         rec.lint = lint_patch(patch, cur, init_len, ak, req_ids)
-        cand = apply_patch(cur, patch) if not rec.lint else None
+        if rec.lint:  # one repair round with the lint errors
+            try:
+                fix_user = user + "\n\nYOUR PREVIOUS PROPOSAL WAS REJECTED BY THE PATCH LINT:\n- " + "\n- ".join(rec.lint) + \
+                           "\nPrevious proposal: " + patch.model_dump_json()[:800] + "\nReturn a corrected proposal."
+                patch2 = gw.json("builder", sys, fix_user, Patch, stage="critic", temperature=0.2, max_tokens=700, tag=f"it{it}-repair")
+                lint2 = lint_patch(patch2, cur, init_len, ak, req_ids)
+                rec.lint = (["first proposal: " + "; ".join(rec.lint)] + lint2) if lint2 else []
+                if not lint2:
+                    patch = patch2
+                    rec.rationale, rec.ops = patch.rationale, [o.model_dump() for o in patch.ops]
+            except Exception:
+                pass
+        cand = apply_patch(cur, patch) if not [l for l in rec.lint if not l.startswith("first proposal")] else None
         if cand is not None and cand.prompt.length() > 1.2 * init_len + 200:
             rec.lint.append(f"prompt would grow to {cand.prompt.length()} chars (> 1.2x initial)")
             cand = None

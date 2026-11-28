@@ -1,0 +1,22 @@
+[
+  {
+    "name": "csv_lookup",
+    "decision": "not attached",
+    "evidence": "no requirement needs it; tool-temptation cases passed 0/1"
+  },
+  {
+    "name": "calculator",
+    "decision": "not attached",
+    "evidence": "no requirement needs it; tool-temptation cases passed 0/1"
+  },
+  {
+    "name": "current_date",
+    "decision": "not attached",
+    "evidence": "no requirement needs it; tool-temptation cases passed 0/1"
+  },
+  {
+    "name": "http_api",
+    "decision": "not attached",
+    "evidence": "no requirement needs it; tool-temptation cases passed 0/1"
+  }
+]

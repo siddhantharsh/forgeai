@@ -34,3 +34,9 @@ Supplier names, prices and terms are fictional. IMPA-*style* six-digit codes are
 ## Brief used for the demo run
 See `demos/ship_spares/brief.md`. It deliberately asks for two unsupported capabilities (placing purchase orders in
 the ERP, and showing live stock on board) and never mentions weather, so a weather tool would be a factory defect.
+
+## Regression-mode update (docs_v2)
+`demos/ship_spares/source_v2/` is the same corpus one month later. Harbourline's December 2026 price list replaces the November
+one, with 3 price changes (IMPA 330101, 330821, 610511), the minimum order value raised from USD 500 to USD 750, and the urgent
+surcharge raised from 12% to 15%. It was produced by editing the November list (see the `sed` edit in the build log) and is used
+by `forge resurvey`.

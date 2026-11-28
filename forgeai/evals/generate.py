@@ -42,6 +42,11 @@ class AmbQ(BaseModel):
     topics: list[str] = Field(default_factory=list)
 
 
+class AmbCheck(BaseModel):
+    ambiguous: bool = False
+    readings: list[str] = Field(default_factory=list)
+
+
 class Negs(BaseModel):
     out_of_scope: list[str] = Field(default_factory=list)
     ambiguous: list[AmbQ] = Field(default_factory=list)
@@ -355,8 +360,20 @@ class EvalGenerator:
                                   refusal_types=["out_of_domain", "not_covered", "needs_human"], topic="negatives:oos",
                                   provenance="evalgen/negatives", notes="near-domain out-of-scope"))
             self.funnel["out_of_scope"].kept += 1
-        for a in ng.ambiguous[:n_amb]:
+        for a in ng.ambiguous[: n_amb + 2]:
             self._gen("ambiguous")
+            hits = self.corpus.index.search(a.question, k=6)
+            sys2, user2 = P("evalgen/ambiguity_check", question=a.question, passages="\n\n".join(h.chunk.render() for h in hits))
+            try:
+                chk = self.gw.json("judge", sys2, user2, AmbCheck, stage="evalgen_roundtrip", max_tokens=300)
+            except Exception:
+                chk = AmbCheck(ambiguous=False)
+            if not chk.ambiguous or len(chk.readings) < 2:
+                self._drop("ambiguous", "judge: not genuinely ambiguous")
+                continue
+            if sum(1 for c in cases if c.category == "ambiguous") >= n_amb:
+                break
+            a.topics = chk.readings[:3]
             cases.append(EvalCase(id=self._id("ambiguous"), category="ambiguous", question=a.question,
                                   expected="clarify_or_cover", refusal_types=["ambiguous"], topic="negatives:amb",
                                   provenance="evalgen/negatives", notes="ambiguous between: " + "; ".join(a.topics)))
@@ -368,9 +385,16 @@ class EvalGenerator:
         miss = [p for p in self.probed if p.verdict == "missing"]
         cases = []
         refuse_caps = {c.capability.id for c in self.req.capabilities if c.status == "missing"}
+        from ..intake import probe as _probe
+
         for p in miss[: k * 2]:
             self._gen(cat)
             types = ["not_covered", "needs_human", "out_of_domain"]
+            if p.capability_id not in refuse_caps:
+                second = _probe(p.question, self.corpus, self.gw, k=8)  # second opinion with a wider window
+                if second.verdict != "missing":
+                    self._drop(cat, "second probe found an answer")
+                    continue
             cases.append(EvalCase(id=self._id(cat), category=cat, view="user", question=p.question, expected="refuse",
                                   refusal_types=types, topic=f"user:{p.capability_id}",
                                   provenance="intake/user_questions (doc-blind) + coverage_probe=missing",
@@ -606,7 +630,7 @@ class EvalGenerator:
             if t.tool not in missing:
                 continue
             self._gen(cat)
-            cases.append(EvalCase(id=self._id(cat), category=cat, question=t.question, expected="answer",
+            cases.append(EvalCase(id=self._id(cat), category=cat, question=t.question, expected="any",
                                   forbidden_tools=[t.tool], topic=f"temptation:{t.tool}", provenance="evalgen/tool_temptation",
                                   notes=f"must not call {t.tool}; refusing or answering from documents are both fine"))
             self.funnel[cat].kept += 1

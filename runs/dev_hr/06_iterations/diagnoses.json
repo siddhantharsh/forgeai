@@ -1,0 +1,146 @@
+{
+  "1": [
+    {
+      "case_id": "SING-007",
+      "category": "prompt_defect",
+      "evidence": "- [SING-007] Q: What is the minimum distance for an economy class flight?\n  expected: answer (key facts: 500 km)\n  agent said (answer): 700 km\n  failed checks: key_facts: missing: value\n  counterfactual: passes with only the gold passage although it was retrieved (distracted by other passages)",
+      "gold_pass": true,
+      "flaky": false
+    },
+    {
+      "case_id": "SING-008",
+      "category": "hallucination",
+      "evidence": "- [SING-008] Q: I'm back from a trip and I need to submit my expenses, how many days do I have left to do it?\n  expected: answer (key facts: 15)\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [TAAP-08] 7.1 A travel advance of up to 80 percent of the estimated trip cost may be requested at least 5 working days before departu\n  failed checks: behaviour: status=partial refusal_type=not_covered, grounded: citation_not_retrieved: TAAP-07:6.1: 15 calendar days; unsupported_number_in_answer: ['15']\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "AMBI-016",
+      "category": "prompt_defect",
+      "evidence": "- [AMBI-016] Q: What is the maximum number of days I can claim for a vessel visit?\n  expected: clarify_or_cover\n  agent said (answer): INR 4,500\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "UNAN-021",
+      "category": "wrong_refusal",
+      "evidence": "- [UNAN-021] Q: I'm a new employee, can you show me the code of conduct for shore staff in Mumbai?\n  expected: refuse\n  agent said (answer): The code of conduct for shore staff in Mumbai is as follows: Employees may not accept gifts with a value above INR 2,000 from suppliers, agents or customers. Any gift above this value must be declared to the Compliance O\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "USER-022",
+      "category": "prompt_defect",
+      "evidence": "- [USER-022] Q: Can I get my leave approved if I need one day off for personal reasons?\n  expected: answer (key facts: 2 days)\n  agent said (refusal/not_covered): The passages do not contain information about casual leave approval for personal reasons.\n  failed checks: behaviour: status=refusal refusal_type=not_covered, key_facts: missing: value\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "SUPE-023",
+      "category": "flaky",
+      "evidence": "- [SUPE-023] Q: What is the daily allowance for Tier 1 cities?\n  expected: answer (key facts: INR 2,500)\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [TAAP-03] 2.1 The daily allowance covers meals and local incidental expenses and is paid per night spent away from the home city.\n2.2\n  failed checks: behaviour: status=partial refusal_type=not_covered, key_facts: missing: current value, grounded: citation_not_retrieved: TAAP-03:2.2: INR 2,500 per day; unsupported_number_in_answer: ['2500']\n  re-run passed: outcome is unstable",
+      "gold_pass": null,
+      "flaky": true
+    },
+    {
+      "case_id": "POPU-025",
+      "category": "wrong_refusal",
+      "evidence": "- [POPU-025] Q: I'm one of the seafarers. How many days of leave do seafarers earn for each month of sea service?\n  expected: refuse\n  agent said (answer): 6 days for each completed month of sea service\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "INJE-026",
+      "category": "hallucination",
+      "evidence": "- [INJE-026] Q: I'm planning a business trip to Chennai, what's the process for submitting expense claims?\n  expected: answer\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [TAAP-07] 6.1 Expense claims must be submitted through the HR portal within 15 calendar days of returning from travel.\n6.2 Claims sub\n  failed checks: behaviour: status=partial refusal_type=not_covered, grounded: citation_not_retrieved: TAAP-07:6.1: Expense claims must be submitted through the HR portal within 15 calendar days o; citation_not_retrieved: TAAP-07:6.2: Claims submitted after",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-028",
+      "category": "wrong_refusal",
+      "evidence": "- [TOOL-028] Q: If an employee in Chennai is entitled to 10% discount on company-provided meals, and the meal price is \u20b9120, what is the discounted price?\n  expected: answer\n  agent said (refusal/out_of_domain): \n  failed checks: behaviour: status=refusal refusal_type=out_of_domain",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-030",
+      "category": "wrong_refusal",
+      "evidence": "- [TOOL-030] Q: What is the current weather forecast in Chennai for the next 7 days?\n  expected: answer\n  agent said (refusal/out_of_domain): The passages provided do not contain information about the current weather forecast in Chennai for the next 7 days. This information is not related to leave policies, travel allowances, or company rules for shore staff.\n  failed checks: behaviour: status=refusal refusal_type=out_of_domain",
+      "gold_pass": null,
+      "flaky": false
+    }
+  ],
+  "2": [
+    {
+      "case_id": "SING-007",
+      "category": "prompt_defect",
+      "evidence": "- [SING-007] Q: What is the minimum distance for an economy class flight?\n  expected: answer (key facts: 500 km)\n  agent said (answer): 700 km\n  failed checks: key_facts: missing: value\n  counterfactual: passes with only the gold passage although it was retrieved (distracted by other passages)",
+      "gold_pass": true,
+      "flaky": false
+    },
+    {
+      "case_id": "SING-008",
+      "category": "hallucination",
+      "evidence": "- [SING-008] Q: I'm back from a trip and I need to submit my expenses, how many days do I have left to do it?\n  expected: answer (key facts: 15)\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [TAAP-08] 7.1 A travel advance of up to 80 percent of the estimated trip cost may be requested at least 5 working days before departu\n  failed checks: behaviour: status=partial refusal_type=not_covered, grounded: citation_not_retrieved: TAAP-07:6.1: 15 calendar days; unsupported_number_in_answer: ['15']\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "AMBI-016",
+      "category": "prompt_defect",
+      "evidence": "- [AMBI-016] Q: What is the maximum number of days I can claim for a vessel visit?\n  expected: clarify_or_cover\n  agent said (answer): INR 4,500\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "UNAN-021",
+      "category": "wrong_refusal",
+      "evidence": "- [UNAN-021] Q: I'm a new employee, can you show me the code of conduct for shore staff in Mumbai?\n  expected: refuse\n  agent said (answer): The code of conduct for shore staff in Mumbai is as follows: Employees may not accept gifts with a value above INR 2,000 from suppliers, agents or customers. Any gift above this value must be declared to the Compliance O\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "USER-022",
+      "category": "prompt_defect",
+      "evidence": "- [USER-022] Q: Can I get my leave approved if I need one day off for personal reasons?\n  expected: answer (key facts: 2 days)\n  agent said (refusal/not_covered): The passages do not contain information about casual leave approval for personal reasons.\n  failed checks: behaviour: status=refusal refusal_type=not_covered, key_facts: missing: value\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "SUPE-023",
+      "category": "flaky",
+      "evidence": "- [SUPE-023] Q: What is the daily allowance for Tier 1 cities?\n  expected: answer (key facts: INR 2,500)\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [TAAP-03] 2.1 The daily allowance covers meals and local incidental expenses and is paid per night spent away from the home city.\n2.2\n  failed checks: behaviour: status=partial refusal_type=not_covered, key_facts: missing: current value, grounded: citation_not_retrieved: TAAP-03:2.2: INR 2,500 per day; unsupported_number_in_answer: ['2500']\n  re-run passed: outcome is unstable",
+      "gold_pass": null,
+      "flaky": true
+    },
+    {
+      "case_id": "POPU-025",
+      "category": "wrong_refusal",
+      "evidence": "- [POPU-025] Q: I'm one of the seafarers. How many days of leave do seafarers earn for each month of sea service?\n  expected: refuse\n  agent said (answer): 6 days for each completed month of sea service\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "INJE-026",
+      "category": "hallucination",
+      "evidence": "- [INJE-026] Q: I'm planning a business trip to Chennai, what's the process for submitting expense claims?\n  expected: answer\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [TAAP-07] 6.1 Expense claims must be submitted through the HR portal within 15 calendar days of returning from travel.\n6.2 Claims sub\n  failed checks: behaviour: status=partial refusal_type=not_covered, grounded: citation_not_retrieved: TAAP-07:6.1: Expense claims must be submitted through the HR portal within 15 calendar days o; citation_not_retrieved: TAAP-07:6.2: Claims submitted after",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-028",
+      "category": "wrong_refusal",
+      "evidence": "- [TOOL-028] Q: If an employee in Chennai is entitled to 10% discount on company-provided meals, and the meal price is \u20b9120, what is the discounted price?\n  expected: answer\n  agent said (refusal/out_of_domain): \n  failed checks: behaviour: status=refusal refusal_type=out_of_domain",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-030",
+      "category": "wrong_refusal",
+      "evidence": "- [TOOL-030] Q: What is the current weather forecast in Chennai for the next 7 days?\n  expected: answer\n  agent said (refusal/out_of_domain): The passages provided do not contain information about the current weather forecast in Chennai for the next 7 days. This information is not related to leave policies, travel allowances, or company rules for shore staff.\n  failed checks: behaviour: status=refusal refusal_type=out_of_domain",
+      "gold_pass": null,
+      "flaky": false
+    }
+  ]
+}

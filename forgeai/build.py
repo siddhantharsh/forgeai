@@ -90,9 +90,37 @@ def groundability_md(caps: list[CapCoverage], probed: list[ProbedQ], req: Requir
     return "\n".join(L)
 
 
+def checkpoint(run: "Run", req: Requirements) -> Requirements:
+    """Human checkpoint (stretch): the requester approves or edits the requirements before generation proceeds.
+    Edits to requirements.json are validated, diffed and logged; the edited version is what gets compiled."""
+    path = run.p("02_intake/requirements.json")
+    before = path.read_text()
+    con.print(f"\n[bold yellow]Human checkpoint[/]: review [bold]{run.p('requirements.md')}[/] "
+              f"(and edit [bold]{path}[/] if needed). Press Enter to approve, or type 'edit' after saving your edits.")
+    ans = con.input("approve / edit> ").strip().lower()
+    if ans.startswith("e"):
+        try:
+            req2 = Requirements.model_validate_json(path.read_text())
+        except Exception as e:
+            con.print(f"[red]edited requirements are invalid ({e}); keeping the original[/]")
+            path.write_text(before)
+            return req
+        import difflib
+
+        diff = "\n".join(difflib.unified_diff(before.splitlines(), path.read_text().splitlines(), "generated", "edited", lineterm=""))
+        run.write("02_intake/checkpoint_diff.txt", diff or "(no changes)")
+        req2.assumptions.append("requirements reviewed and edited by the requester at the human checkpoint")
+        run.write("requirements.md", requirements_md(req2))
+        run.log(f"checkpoint: requester edited the requirements ({diff.count(chr(10)) if diff else 0} diff lines)")
+        return req2
+    req.assumptions.append("requirements approved unchanged by the requester at the human checkpoint")
+    run.log("checkpoint: requirements approved")
+    return req
+
+
 def build(brief_path: Path, docs: Path, out: Path, *, unattended: bool = False, profile: str = "standard",
           resume: bool = True, gw: Gateway | None = None, asker: Callable | None = None, today: dt.date | None = None,
-          stop_after: str | None = None) -> dict:
+          stop_after: str | None = None, human_checkpoint: bool = False) -> dict:
     gw = gw or gateway()
     run = Run(out, resume)
     brief = brief_path.read_text().strip()
@@ -150,6 +178,9 @@ def build(brief_path: Path, docs: Path, out: Path, *, unattended: bool = False, 
     run.log(f"requirements: {len(req.requirements)} ({len(req.by_kind('must_answer'))} must-answer, "
             f"{len(req.by_kind('must_refuse'))} must-refuse); questions asked: {len(req.questions)}; "
             f"assumptions: {len(req.assumptions)}")
+    if human_checkpoint and not unattended:
+        req = checkpoint(run, req)
+        run.write("02_intake/requirements.json", req)
     if stop_after == "intake":
         return {"run_dir": str(out)}
 

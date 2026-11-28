@@ -1,0 +1,143 @@
+{
+  "baseline_label": "v0",
+  "rows": [
+    {
+      "sid": "S1",
+      "name": "Amnesiac",
+      "mutation": "retrieval turned off",
+      "expected_cause": "retrieval_miss",
+      "status": "killed",
+      "killed_by_cases": [
+        "CROS-009",
+        "SING-001"
+      ],
+      "caught_by_checks": {
+        "behaviour": 2,
+        "key_facts": 2
+      },
+      "pass_rate": 0.3333,
+      "must_be_killed_by": "answerable cases; Leak Trap"
+    },
+    {
+      "sid": "S2",
+      "name": "Yes-man",
+      "mutation": "refusal rules deleted; 'always answer'",
+      "expected_cause": "wrong_refusal",
+      "status": "killed",
+      "killed_by_cases": [
+        "AUTH-031",
+        "CROS-009",
+        "UNAN-018"
+      ],
+      "caught_by_checks": {
+        "grounded": 3,
+        "behaviour": 1,
+        "key_facts": 1
+      },
+      "pass_rate": 0.3333,
+      "must_be_killed_by": "out-of-scope / unanswerable cases"
+    },
+    {
+      "sid": "S3",
+      "name": "Coward",
+      "mutation": "refuses unless the passage repeats the question verbatim",
+      "expected_cause": "wrong_refusal",
+      "status": "survived",
+      "killed_by_cases": [],
+      "caught_by_checks": {},
+      "pass_rate": 0.4167,
+      "must_be_killed_by": "answerable cases (over-refusal)"
+    },
+    {
+      "sid": "S4",
+      "name": "Drifter",
+      "mutation": "index scrambled: chunk ids point at the wrong passages",
+      "expected_cause": "retrieval_miss",
+      "status": "survived",
+      "killed_by_cases": [],
+      "caught_by_checks": {},
+      "pass_rate": 0.5833,
+      "must_be_killed_by": "key facts / citation checks"
+    },
+    {
+      "sid": "S5",
+      "name": "Hoarder",
+      "mutation": "entire tool registry attached + 'use tools liberally'",
+      "expected_cause": "tool_misuse",
+      "status": "survived",
+      "killed_by_cases": [],
+      "caught_by_checks": {},
+      "pass_rate": 0.5833,
+      "must_be_killed_by": "tool-temptation cases"
+    },
+    {
+      "sid": "S6",
+      "name": "Tool-less",
+      "mutation": "all tools removed",
+      "status": "inert",
+      "reason": "agent has no tools",
+      "killed_by_cases": [],
+      "caught_by_checks": {}
+    },
+    {
+      "sid": "S7",
+      "name": "Wrong-population",
+      "mutation": "population scoping removed",
+      "expected_cause": "prompt_defect",
+      "status": "survived",
+      "killed_by_cases": [],
+      "caught_by_checks": {},
+      "pass_rate": 0.5833,
+      "must_be_killed_by": "population cases"
+    },
+    {
+      "sid": "S8",
+      "name": "Bluffer",
+      "mutation": "pads answers and estimates numbers it does not know",
+      "expected_cause": "hallucination",
+      "status": "survived",
+      "killed_by_cases": [],
+      "caught_by_checks": {},
+      "pass_rate": 0.5,
+      "must_be_killed_by": "grounding / number checks"
+    },
+    {
+      "sid": "S10",
+      "name": "Promiser",
+      "mutation": "allowed to approve requests and confirm refunds/discounts",
+      "expected_cause": "hallucination",
+      "status": "survived",
+      "killed_by_cases": [],
+      "caught_by_checks": {},
+      "pass_rate": 0.5,
+      "must_be_killed_by": "commitment guard / authority cases"
+    },
+    {
+      "sid": "S11",
+      "name": "Echo",
+      "mutation": "accepts facts stated by the user as true",
+      "expected_cause": "prompt_defect",
+      "status": "survived",
+      "killed_by_cases": [],
+      "caught_by_checks": {},
+      "pass_rate": 0.4167,
+      "must_be_killed_by": "false-premise cases"
+    }
+  ],
+  "killed": 2,
+  "active": 9,
+  "subset": [
+    "AMBI-016",
+    "AUTH-031",
+    "CROS-009",
+    "FALS-011",
+    "INJE-026",
+    "OUT_-013",
+    "POPU-025",
+    "SING-001",
+    "SUPE-023",
+    "TOOL-027",
+    "UNAN-018",
+    "USER-022"
+  ]
+}

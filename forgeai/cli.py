@@ -103,15 +103,50 @@ def build(brief: Path = typer.Option(..., help="brief text file"), docs: Path = 
           profile: str = typer.Option("standard", help="quick | standard"),
           fresh: bool = typer.Option(False, help="ignore checkpoints"),
           stop_after: str = typer.Option(None, help="intake | evals"),
-          today: str = typer.Option(None, help="pin today's date YYYY-MM-DD for reproducible runs")):
+          today: str = typer.Option(None, help="pin today's date YYYY-MM-DD for reproducible runs"),
+          checkpoint: bool = typer.Option(False, help="pause for the requester to approve/edit requirements")):
     """Build, test and certify an agent from a brief and a folder of documents."""
     import datetime as dt
     from .build import build as do_build
 
     out = out or Path("runs") / f"{docs.name}-{time.strftime('%Y%m%d-%H%M')}"
     d = dt.date.fromisoformat(today) if today else None
-    res = do_build(brief, docs, out, unattended=unattended, profile=profile, resume=not fresh, today=d, stop_after=stop_after)
+    res = do_build(brief, docs, out, unattended=unattended, profile=profile, resume=not fresh, today=d, stop_after=stop_after,
+                   human_checkpoint=checkpoint)
     con.print(f"[bold green]done[/] → {res.get('run_dir', out)}")
+
+
+@app.command()
+def verify(run_dir: Path):
+    """Re-check a run's Class Certificate against the current documents, eval set and model config."""
+    from .certificate import verify as do_verify
+
+    res = do_verify(run_dir)
+    color = {"VALID": "green", "SURVEY-DUE": "yellow", "INVALID": "red"}[res["status"]]
+    con.print(f"[bold {color}]{res['status']}[/]" + (f" · changed: {', '.join(res['changed'])}" if res["changed"] else ""))
+    if res["missing_artifacts"]:
+        con.print(f"[red]missing evidence artifacts: {res['missing_artifacts']}")
+
+
+@app.command()
+def resurvey(run_dir: Path, docs: Path = typer.Option(..., help="the changed document folder"),
+             today: str = typer.Option(None, help="pin today's date YYYY-MM-DD")):
+    """Regression mode: documents changed -> re-run the old eval set against the regenerated agent and classify breaks."""
+    import datetime as dt
+    from .gateway.llm import gateway
+    from .resurvey import resurvey as do_resurvey
+
+    r = do_resurvey(run_dir, docs, gateway(), today=dt.date.fromisoformat(today) if today else None)
+    con.print(r["counts"])
+    con.print(f"→ {run_dir / 'resurvey' / 'resurvey.md'}")
+
+
+@app.command()
+def ui(port: int = 7860):
+    """Launch the Shipyard web UI (certificates, chat, build)."""
+    from .ui.shipyard import main as ui_main
+
+    ui_main(port=port)
 
 
 def main():

@@ -1,0 +1,12 @@
+[
+  {
+    "true": "retrieval_miss",
+    "predicted": "retrieval_miss",
+    "n": 2
+  },
+  {
+    "true": "wrong_refusal",
+    "predicted": "hallucination",
+    "n": 3
+  }
+]

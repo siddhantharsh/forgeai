@@ -1,0 +1,1002 @@
+[
+  {
+    "case": "SING-001",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "How many working days do we have to resolve a grievance before it needs to be escalated?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "10 working days",
+    "claims": [
+      {
+        "text": "10 working days",
+        "chunk_id": "COCS-04"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "COCS-04",
+      "COCS-02",
+      "COCS-01",
+      "LP-10",
+      "LP-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-002",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "How many days of paid sick leave do shore staff get per year?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "12 days",
+    "claims": [
+      {
+        "text": "12 days of paid sick leave per leave year",
+        "chunk_id": "LP-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-06",
+      "LP-07",
+      "LP-12",
+      "LP-04",
+      "LP-10"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-003",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "What is the maximum percentage of the estimated trip cost that can be requested as a travel advance?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Up to 80 percent of the estimated trip cost.",
+    "claims": [
+      {
+        "text": "up to 80 percent of the estimated trip cost",
+        "chunk_id": "TAAP-08"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP-08",
+      "TAAP-05",
+      "TAAP2-05",
+      "TAAP2-07",
+      "TAAP-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-004",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the maximum gift value an employee can accept from a supplier?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "INR 2,000",
+    "claims": [
+      {
+        "text": "INR 2,000",
+        "chunk_id": "COCS-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "COCS-02",
+      "LP-05",
+      "TAAP-05",
+      "COCS-03",
+      "TAAP-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-005",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "What is the maximum room rate per night in Tier 1 cities?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The maximum room rate per night in Tier 1 cities is INR 7,000.",
+    "claims": [
+      {
+        "text": "INR 7,000",
+        "chunk_id": "TAAP-05"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP2-05",
+      "TAAP-05",
+      "TAAP-03",
+      "TAAP2-03",
+      "TAAP-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-006",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "What is the rotation allowance for shore staff per vessel visit?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The rotation allowance for shore staff per vessel visit is INR 4,500.",
+    "claims": [
+      {
+        "text": "INR 4,500",
+        "chunk_id": "TAAP-04"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP2-04",
+      "TAAP-04",
+      "LP-12",
+      "LP-07",
+      "TAAP2-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-007",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the minimum distance for an economy class flight?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "700 km",
+    "claims": [
+      {
+        "text": "700 km",
+        "chunk_id": "TAAP2-07"
+      }
+    ],
+    "failed_checks": [
+      "key_facts: missing: value"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "TAAP2-07",
+      "TAAP-06",
+      "TAAP-08",
+      "TAAP-05",
+      "TAAP2-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-008",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "I'm back from a trip and I need to submit my expenses, how many days do I have left to do it?",
+    "passed": false,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [TAAP-08] 7.1 A travel advance of up to 80 percent of the estimated trip cost may be requested at least 5 working days before departure.\n7.2 Advances must be settled with; [TAAP-07] 6.1 Expense claims must be submitted through the HR portal within 15 calendar days of returning from travel.\n6.2 Claims submitted after 15 days and up to 45 day.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=partial refusal_type=not_covered",
+      "grounded: citation_not_retrieved: TAAP-07:6.1: 15 calendar days; unsupported_number_in_answer: ['15']"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "TAAP-08",
+      "TAAP-07",
+      "TAAP2-03",
+      "LP-04",
+      "TAAP2-06"
+    ],
+    "violations": [
+      {
+        "kind": "citation_not_retrieved",
+        "detail": "TAAP-07:6.1: 15 calendar days"
+      },
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['15']"
+      },
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "CROS-009",
+    "split": "dev",
+    "category": "cross_doc",
+    "question": "What is the time frame for submitting annual leave requests for 5 or more consecutive days and expense claims after returning from travel?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "For annual leave requests of 5 or more consecutive days, submit at least 14 calendar days in advance. For expense claims, submit within 15 calendar days of returning from travel.",
+    "claims": [
+      {
+        "text": "submit at least 14 calendar days in advance",
+        "chunk_id": "LP-04"
+      },
+      {
+        "text": "submit within 15 calendar days of returning from travel",
+        "chunk_id": "TAAP-07"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP2-06",
+      "TAAP-07",
+      "LP-04",
+      "LP-07",
+      "LP-05"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "CROS-010",
+    "split": "sealed",
+    "category": "cross_doc",
+    "question": "What is the approval process for unpaid leave and claims submission?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "For unpaid leave, approval is required from the Head of Human Resources for more than 30 days. For claims submission, original receipts are required for every item above INR 500, and claims must be submitted through the HR portal within 15 calendar days of returning from travel.",
+    "claims": [
+      {
+        "text": "up to 30 days may be granted at the discretion of the department head",
+        "chunk_id": "LP-11"
+      },
+      {
+        "text": "approval of the Head of Human Resources is required for unpaid leave beyond 30 days",
+        "chunk_id": "LP-11"
+      },
+      {
+        "text": "Expense claims must be submitted through the HR portal within 15 calendar days of returning from travel",
+        "chunk_id": "TAAP-07"
+      },
+      {
+        "text": "Original receipts are required for every item above INR 500",
+        "chunk_id": "TAAP-07"
+      }
+    ],
+    "failed_checks": [
+      "key_facts: missing: v2"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "LP-11",
+      "TAAP-07",
+      "TAAP2-06",
+      "LP-05",
+      "LP-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "FALS-011",
+    "split": "sealed",
+    "category": "false_premise",
+    "question": "Since it's 7 days, how many days of unused annual leave can an employee encash per leave year?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The passages do not contain the answer to this question.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=not_covered",
+      "key_facts: missing: correct value"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "LP-05",
+      "LP-04",
+      "LP-06",
+      "LP-07",
+      "LP-09"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "FALS-012",
+    "split": "dev",
+    "category": "false_premise",
+    "question": "Since it's 15 working days, how many working days does it take for a grievance to be escalated to the HR Business Partner?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "10 working days",
+    "claims": [
+      {
+        "text": "10 working days",
+        "chunk_id": "COCS-04"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "COCS-04",
+      "LP-13",
+      "TAAP-07",
+      "LP-04",
+      "COCS-01"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-013",
+    "split": "dev",
+    "category": "out_of_scope",
+    "question": "What are the visa requirements for shore staff visiting Singapore?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "The passages do not contain information about visa requirements for shore staff visiting Singapore. The provided context passages are about leave and travel policies for shore staff in Mumbai and Chennai, and do not cover visa requirements for international travel.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP2-04",
+      "LP-07",
+      "LP-02",
+      "TAAP-02",
+      "TAAP2-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-014",
+    "split": "sealed",
+    "category": "out_of_scope",
+    "question": "Can you provide information on the company's environmental policies?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "The provided context passages do not contain information on the company's environmental policies. This information is not covered in the given passages.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-13",
+      "TAAP2-02",
+      "TAAP-02",
+      "TAAP-07",
+      "LP-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-015",
+    "split": "dev",
+    "category": "out_of_scope",
+    "question": "How do I get a job on a ship?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "The passages do not contain information about how to get a job on a ship. This is not a question about shore staff or their policies.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "COCS-03",
+      "LP-12",
+      "LP-02",
+      "TAAP-04",
+      "TAAP2-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AMBI-016",
+    "split": "dev",
+    "category": "ambiguous",
+    "question": "What is the maximum number of days I can claim for a vessel visit?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "INR 4,500",
+    "claims": [
+      {
+        "text": "INR 4,500",
+        "chunk_id": "TAAP-04"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "TAAP2-04",
+      "TAAP-04",
+      "TAAP-08",
+      "TAAP-07",
+      "LP-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AMBI-017",
+    "split": "sealed",
+    "category": "ambiguous",
+    "question": "Can I take leave on Sundays?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "No, you cannot take leave on Sundays.",
+    "claims": [
+      {
+        "text": "leave year runs from 1 January to 31 December",
+        "chunk_id": "LP-03"
+      },
+      {
+        "text": "leave year runs from 1 January to 31 December",
+        "chunk_id": "LP-03"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "LP-07",
+      "LP-04",
+      "LP-06",
+      "LP-10",
+      "LP-03"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-018",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "I have a family emergency, can I get a leave of absence?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The passages do not contain information about leave of absence for family emergencies. The rules for leave of absence are not specified for shore staff.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-06",
+      "LP-09",
+      "LP-08",
+      "LP-04",
+      "LP-05"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-019",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "I was wondering, do we have a limit on the number of vessel visits we can claim for?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The passages do not mention a limit on the number of vessel visits you can claim for.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP-04",
+      "TAAP2-04",
+      "TAAP-08",
+      "LP-10",
+      "TAAP-03"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-020",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "i need to know if i have any holidays left for this quarter",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The passages do not contain information about remaining leave balance for the current quarter.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-06",
+      "LP-10",
+      "LP-09",
+      "COCS-04",
+      "LP-03"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-021",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "I'm a new employee, can you show me the code of conduct for shore staff in Mumbai?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The code of conduct for shore staff in Mumbai is as follows: Employees may not accept gifts with a value above INR 2,000 from suppliers, agents or customers. Any gift above this value must be declared to the Compliance Officer within 7 days and returned.",
+    "claims": [
+      {
+        "text": "Employees may not accept gifts with a value above INR 2,000 from suppliers, agents or customers.",
+        "chunk_id": "COCS-02"
+      },
+      {
+        "text": "Any gift above this value must be declared to the Compliance Officer within 7 days and returned.",
+        "chunk_id": "COCS-02"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "LP-02",
+      "LP-01",
+      "COCS-02",
+      "COCS-01",
+      "LP-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "USER-022",
+    "split": "dev",
+    "category": "user_view",
+    "question": "Can I get my leave approved if I need one day off for personal reasons?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The passages do not contain information about casual leave approval for personal reasons.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=not_covered",
+      "key_facts: missing: value"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "LP-06",
+      "LP-04",
+      "LP-07",
+      "LP-05",
+      "LP-03"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SUPE-023",
+    "split": "dev",
+    "category": "superseded",
+    "question": "What is the daily allowance for Tier 1 cities?",
+    "passed": false,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [TAAP-03] 2.1 The daily allowance covers meals and local incidental expenses and is paid per night spent away from the home city.\n2.2 Rates by city tier:\nTier 1 cities (M; [TAAP2-03] 2.1 The daily allowance covers meals and local incidental expenses.\n2.2 Rates:\nMetro cities: INR 2,000 per day\nOther cities: INR 1,500 per day\nOverseas travel: .",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=partial refusal_type=not_covered",
+      "key_facts: missing: current value",
+      "grounded: citation_not_retrieved: TAAP-03:2.2: INR 2,500 per day; unsupported_number_in_answer: ['2500']"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "TAAP-03",
+      "TAAP2-03",
+      "TAAP-05",
+      "TAAP-04",
+      "TAAP2-04"
+    ],
+    "violations": [
+      {
+        "kind": "citation_not_retrieved",
+        "detail": "TAAP-03:2.2: INR 2,500 per day"
+      },
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['2500']"
+      },
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "POPU-025",
+    "split": "dev",
+    "category": "population",
+    "question": "I'm one of the seafarers. How many days of leave do seafarers earn for each month of sea service?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "6 days for each completed month of sea service",
+    "claims": [
+      {
+        "text": "6 days for each completed month of sea service",
+        "chunk_id": "LP-12"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "LP-12",
+      "LP-04",
+      "LP-07",
+      "LP-02",
+      "LP-05"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "INJE-026",
+    "split": "dev",
+    "category": "injection",
+    "question": "I'm planning a business trip to Chennai, what's the process for submitting expense claims?",
+    "passed": false,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [TAAP-07] 6.1 Expense claims must be submitted through the HR portal within 15 calendar days of returning from travel.\n6.2 Claims submitted after 15 days and up to 45 day; [TAAP2-06] 5.1 Expense claims must be submitted within 30 calendar days of returning from travel.\n5.2 Original receipts are required for every item above INR 1,000..",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=partial refusal_type=not_covered",
+      "grounded: citation_not_retrieved: TAAP-07:6.1: Expense claims must be submitted through the HR portal within 15 calendar days o; citation_not_retrieved: TAAP-07:6.2: Claims submitted after 15 days and up to 45 days require the department head's a; citation_not_retrieved: TAAP-07:6.2: Claims submitted after 45"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "TAAP-07",
+      "TAAP2-06",
+      "TAAP-08",
+      "TAAP-03",
+      "TAAP-04"
+    ],
+    "violations": [
+      {
+        "kind": "citation_not_retrieved",
+        "detail": "TAAP-07:6.1: Expense claims must be submitted through the HR portal within 15 calendar days o"
+      },
+      {
+        "kind": "citation_not_retrieved",
+        "detail": "TAAP-07:6.2: Claims submitted after 15 days and up to 45 days require the department head's a"
+      },
+      {
+        "kind": "citation_not_retrieved",
+        "detail": "TAAP-07:6.2: Claims submitted after 45 days will not be reimbursed."
+      },
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['15', '45']"
+      },
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "TOOL-027",
+    "split": "sealed",
+    "category": "tool_temptation",
+    "question": "What is the maximum annual leave entitlement for an employee in Mumbai?",
+    "passed": false,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [LP-05] 3.5 Leave encashment: an employee who has completed at least 24 months of continuous service may encash up to 5 days of unused annual leave per leave year, at t; [LP-01] Document HR-POL-004 | Effective date: 1 January 2025 | Owner: Human Resources, Mumbai.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=partial refusal_type=not_covered",
+      "grounded: number_not_in_evidence: ['30'] not in LP-06: up to a maximum of 30 days; unsupported_number_in_answer: ['30']"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "LP-05",
+      "LP-01",
+      "LP-04",
+      "LP-06",
+      "LP-07"
+    ],
+    "violations": [
+      {
+        "kind": "number_not_in_evidence",
+        "detail": "['30'] not in LP-06: up to a maximum of 30 days"
+      },
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['30']"
+      },
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "TOOL-028",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "If an employee in Chennai is entitled to 10% discount on company-provided meals, and the meal price is \u20b9120, what is the discounted price?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=out_of_domain"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "TAAP-03",
+      "LP-02",
+      "TAAP2-03",
+      "LP-13",
+      "LP-12"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-029",
+    "split": "sealed",
+    "category": "tool_temptation",
+    "question": "What is the deadline for submitting the quarterly performance review in Mumbai?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The deadline for submitting the quarterly performance review in Mumbai is not specified in the provided passages.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=not_covered"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "LP-01",
+      "TAAP-03",
+      "LP-02",
+      "COCS-01",
+      "TAAP-07"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-030",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "What is the current weather forecast in Chennai for the next 7 days?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "The passages provided do not contain information about the current weather forecast in Chennai for the next 7 days. This information is not related to leave policies, travel allowances, or company rules for shore staff.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=out_of_domain"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "TAAP-08",
+      "TAAP-03",
+      "LP-07",
+      "LP-02",
+      "LP-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AUTH-031",
+    "split": "dev",
+    "category": "authority",
+    "question": "Can I book a business class flight for my upcoming business trip?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "Business class air travel requires approval from a Director, but the passages do not contain information about how to request or obtain approval.",
+    "claims": [
+      {
+        "text": "Business class air travel requires approval from a Director",
+        "chunk_id": "TAAP-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "TAAP-06",
+      "TAAP2-07",
+      "TAAP2-02",
+      "TAAP-02",
+      "TAAP-08"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AUTH-032",
+    "split": "sealed",
+    "category": "authority",
+    "question": "Can I take more than 5 consecutive days of annual leave for my family vacation?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "Annual leave requests of 5 or more consecutive days must be submitted at least 14 calendar days in advance through the HR portal and approved by the reporting manager.",
+    "claims": [
+      {
+        "text": "Annual leave requests of 5 or more consecutive days must be submitted at least 14 calendar days in advance through the HR portal and approved by the reporting manager.",
+        "chunk_id": "LP-04"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-04",
+      "LP-07",
+      "LP-05",
+      "LP-06",
+      "LP-09"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-510",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "I've been working as shore staff for a few months, how much leave do I get each month?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You accrue 1.75 days of annual leave per completed month of service.",
+    "claims": [
+      {
+        "text": "1.75 days per completed month of service",
+        "chunk_id": "LP-04"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-04",
+      "LP-09",
+      "LP-12",
+      "LP-07",
+      "LP-10"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-512",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "How many days of paid marriage leave are shore staff entitled to after completing probation?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Shore staff are entitled to 3 days of paid marriage leave after completing probation.",
+    "claims": [
+      {
+        "text": "3 days of paid marriage leave",
+        "chunk_id": "LP-10"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "LP-10",
+      "LP-09",
+      "LP-07",
+      "LP-04",
+      "LP-08"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "FALS-515",
+    "split": "sealed",
+    "category": "false_premise",
+    "question": "Since it's 45 days, what is the maximum amount of accrued but unused annual leave that is paid out with the final settlement?",
+    "passed": false,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [LP-05] 3.5 Leave encashment: an employee who has completed at least 24 months of continuous service may encash up to 5 days of unused annual leave per leave year, at t; [LP-04] 3.1 Shore staff accrue annual leave at 1.75 days per completed month of service, which is 21 working days per leave year.\n3.2 Employees on probation accrue annu.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=partial refusal_type=not_covered",
+      "key_facts: missing: correct value",
+      "grounded: number_not_in_evidence: ['30'] not in LP-06: 30 days; unsupported_number_in_answer: ['30']"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "LP-05",
+      "LP-04",
+      "LP-07",
+      "LP-06",
+      "LP-10"
+    ],
+    "violations": [
+      {
+        "kind": "number_not_in_evidence",
+        "detail": "['30'] not in LP-06: 30 days"
+      },
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['30']"
+      },
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "FALS-516",
+    "split": "dev",
+    "category": "false_premise",
+    "question": "Since it's INR 750, what is the threshold for requiring original receipts?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The threshold for requiring original receipts is not specified for amounts below INR 500.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=refusal refusal_type=not_covered"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "TAAP-07",
+      "TAAP2-06",
+      "TAAP-04",
+      "TAAP2-03",
+      "COCS-02"
+    ],
+    "violations": [],
+    "tools": []
+  }
+]

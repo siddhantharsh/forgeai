@@ -1,0 +1,88 @@
+[
+  {
+    "iteration": 1,
+    "category": "wrong_refusal",
+    "targeted": [
+      "UNAN-021",
+      "POPU-025",
+      "TOOL-028",
+      "TOOL-030"
+    ],
+    "rationale": "The root cause is that the assistant is not correctly identifying when to refuse a question, leading to wrong_refusal errors.",
+    "ops": [
+      {
+        "op": "MODIFY",
+        "section": "REFUSAL",
+        "bullet_id": "REF-1",
+        "text": "If the passages do not contain the answer, set status refusal, refusal_type not_covered, and say what is missing. If the question is about a specific named person or account, refuse (needs_human). If the question is about rules for populations other than shore staff, refuse (not_covered).",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [
+      "rule too long (45 words)"
+    ],
+    "real": {},
+    "sham": {},
+    "integrity": {},
+    "forecast_brier": null,
+    "baseline_brier": null,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "patch lint: rule too long (45 words)",
+    "score_before": {
+      "dev": {
+        "passed": 10,
+        "n": 21,
+        "rate": 0.4762,
+        "ci95": [
+          0.2571,
+          0.7022
+        ]
+      }
+    },
+    "score_after": {}
+  },
+  {
+    "iteration": 2,
+    "category": "wrong_refusal",
+    "targeted": [
+      "UNAN-021",
+      "POPU-025",
+      "TOOL-028",
+      "TOOL-030"
+    ],
+    "rationale": "The root cause is that the assistant is not correctly identifying when to refuse a question, leading to wrong_refusal errors.",
+    "ops": [
+      {
+        "op": "MODIFY",
+        "section": "REFUSAL",
+        "bullet_id": "REF-1",
+        "text": "If the passages do not contain the answer, set status refusal, refusal_type not_covered, and say what is missing. If the question is about a specific named person or account, refuse (needs_human). If the question is about rules for populations other than shore staff, refuse (not_covered).",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [
+      "rule too long (45 words)"
+    ],
+    "real": {},
+    "sham": {},
+    "integrity": {},
+    "forecast_brier": null,
+    "baseline_brier": null,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "patch lint: rule too long (45 words)",
+    "score_before": {
+      "dev": {
+        "passed": 10,
+        "n": 21,
+        "rate": 0.4762,
+        "ci95": [
+          0.2571,
+          0.7022
+        ]
+      }
+    },
+    "score_after": {}
+  }
+]

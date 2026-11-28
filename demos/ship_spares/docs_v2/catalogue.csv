@@ -1,0 +1,37 @@
+impa_code,description,unit,category,maker_ref,list_price_usd,preferred_supplier,std_lead_time_days
+330101,Gasket sheet non-asbestos 1.5mm 1500x1500mm,SHT,Gaskets & Jointing,KLG-NA15,42.00,Harbourline,5
+330102,Gasket sheet non-asbestos 1.5mm 1500mm x 10m,ROL,Gaskets & Jointing,KLG-NA15R,268.00,Harbourline,9
+330103,Gasket sheet non-asbestos 3.0mm 1500x1500mm,SHT,Gaskets & Jointing,KLG-NA30,71.50,Harbourline,5
+330211,Gland packing PTFE 10mm,KG,Gaskets & Jointing,GP-PTFE10,58.00,Nordvik,12
+330212,Gland packing PTFE 12mm,KG,Gaskets & Jointing,GP-PTFE12,61.00,Nordvik,12
+330301,O-ring kit nitrile assorted 386 pcs,SET,Gaskets & Jointing,OR-NBR386,94.00,Nordvik,10
+330302,O-ring nitrile 50x3mm,PCE,Gaskets & Jointing,OR-NBR503,0.85,Harbourline,4
+610501,Hex bolt stainless A4 M12x50,PCE,Fasteners,HB-A4-1250,1.20,Harbourline,4
+610502,Hex bolt stainless A4 M12x50 box of 50,BOX,Fasteners,HB-A4-1250B,52.00,Harbourline,6
+610511,Hex nut stainless A4 M12,PCE,Fasteners,HN-A4-12,0.40,Harbourline,4
+610601,Stud bolt high tensile M16x120,PCE,Fasteners,SB-HT-16120,3.90,Nordvik,14
+750101,Centrifugal pump mechanical seal 35mm,SET,Pumps & Spares,MS-35-CP,186.00,Nordvik,21
+750102,Centrifugal pump mechanical seal 38mm,SET,Pumps & Spares,MS-38-CP,198.00,Nordvik,21
+750111,Pump impeller bronze 200mm,PCE,Pumps & Spares,IMP-BR200,640.00,Nordvik,35
+750121,Pump shaft sleeve stainless 35mm,PCE,Pumps & Spares,SS-35,88.00,Nordvik,18
+750131,Pump wear ring bronze 200mm,PCE,Pumps & Spares,WR-BR200,74.00,Nordvik,18
+550301,Fuel oil filter element 10 micron,PCE,Filters,FE-FO10,46.00,Nordvik,10
+550302,Fuel oil filter element 10 micron pack of 6,SET,Filters,FE-FO10-6,255.00,Nordvik,12
+550311,Lube oil filter element 25 micron,PCE,Filters,FE-LO25,39.00,Harbourline,7
+550321,Air filter element for main air compressor,PCE,Filters,FE-AC-MAC,64.00,Nordvik,14
+330801,Lifejacket SOLAS adult with light,PCE,Safety,LJ-SOLAS-A,48.00,Harbourline,6
+330811,Immersion suit SOLAS universal size,PCE,Safety,IS-SOLAS-U,265.00,Nordvik,20
+330821,Fire hose 45mm x 20m with couplings,PCE,Safety,FH-4520,118.00,Harbourline,6
+330831,SCBA cylinder 6.8L carbon composite,PCE,Safety,SCBA-68C,520.00,Nordvik,28
+330841,Portable gas detector 4-gas,PCE,Safety,GD-4G,690.00,Nordvik,24
+450101,Marine enamel paint white 5L,LTR,Paints & Chemicals,PE-WH-5,9.80,Harbourline,5
+450102,Marine enamel paint white 20L drum,DRM,Paints & Chemicals,PE-WH-20,172.00,Harbourline,8
+450201,Boiler water treatment chemical 25L,CAN,Paints & Chemicals,BWT-25,138.00,Nordvik,15
+450211,Degreaser concentrate 25L,CAN,Paints & Chemicals,DG-25,74.00,Harbourline,6
+790101,LED floodlight 100W 220V marine,PCE,Electrical,LF-100M,212.00,Nordvik,16
+790102,LED floodlight 150W 220V marine,PCE,Electrical,LF-150M,268.00,Nordvik,16
+790111,Cable marine 3-core 2.5mm2,MTR,Electrical,CB-3C25,3.10,Harbourline,5
+790121,Insulation tester digital 1000V,PCE,Electrical,IT-1000D,345.00,Nordvik,20
+210101,Mooring rope polypropylene 64mm x 220m,COIL,Ropes,MR-PP64,1480.00,Nordvik,30
+210102,Mooring rope polyester 64mm x 220m,COIL,Ropes,MR-PE64,2190.00,Nordvik,30
+210111,Heaving line 12mm x 30m,PCE,Ropes,HL-12-30,26.00,Harbourline,5
