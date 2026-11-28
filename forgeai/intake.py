@@ -1,0 +1,401 @@
+"""R1 intake + R2 groundability guard.
+
+Questions come from gaps between the brief and the documents (not generic "what tone?" questions), are ranked in
+code by consequence x how much of the agent's behaviour they change, phrased as concrete scenarios with a default
+pre-selected, and capped at 5. In unattended mode the defaults are taken and logged as assumptions.
+"""
+from __future__ import annotations
+
+import re
+from typing import Callable, Literal
+
+from pydantic import BaseModel, Field
+
+from .corpus import Corpus
+from .gateway.llm import Gateway
+from .ledger import Fact, population_axes
+from .prompts import P
+from .textutil import norm
+
+
+# ---------------------------------------------------------------- schemas
+class Capability(BaseModel):
+    id: str = ""
+    phrase: str
+    kind: Literal["answer_from_docs", "lookup", "computation", "date_reasoning", "personal_data", "action", "live_data"]
+
+
+class BriefSpec(BaseModel):
+    purpose: str
+    audience: str
+    capabilities: list[Capability]
+    tone: str = ""
+    out_of_scope: list[str] = Field(default_factory=list)
+
+
+class UserQ(BaseModel):
+    question: str
+    style: str = "plain"
+    capability_id: str = ""
+
+
+class UserQs(BaseModel):
+    questions: list[UserQ]
+
+
+class Probe(BaseModel):
+    verdict: Literal["covered", "partial", "missing"]
+    chunk_ids: list[str] = Field(default_factory=list)
+    answer: str = ""
+    missing_info: str = ""
+
+
+class ProbedQ(BaseModel):
+    question: str
+    style: str
+    capability_id: str
+    verdict: str
+    chunk_ids: list[str] = Field(default_factory=list)
+    answer: str = ""
+    missing_info: str = ""
+
+
+class CapCoverage(BaseModel):
+    capability: Capability
+    status: Literal["covered", "partial", "missing"]
+    reason: str
+    questions: int = 0
+    covered: int = 0
+
+
+class IntakeQuestion(BaseModel):
+    id: str
+    kind: str
+    scenario: str
+    options: list[str]
+    default: int = 0
+    score: float = 0.0
+    why: str = ""
+    answer: int | None = None
+    answered_by: str = "default"
+
+
+class Requirement(BaseModel):
+    id: str
+    kind: Literal["must_answer", "must_refuse", "behaviour"]
+    text: str
+    source: str  # brief | intake:<qid> | default | doc:<chunk>
+    refusal_type: str | None = None
+    evidence: list[str] = Field(default_factory=list)
+
+
+class Requirements(BaseModel):
+    purpose: str
+    audience: str
+    tone: str
+    scope: str
+    requirements: list[Requirement]
+    capabilities: list[CapCoverage]
+    escalation_contact: str = ""
+    precedence: str = "newer"  # newer | older | both
+    population: dict[str, str] = Field(default_factory=dict)  # axis -> served value
+    other_population_policy: str = "refuse"  # refuse | answer
+    authority_policy: str = "never_commit"
+    assumptions: list[str] = Field(default_factory=list)
+    questions: list[IntakeQuestion] = Field(default_factory=list)
+
+    def by_kind(self, kind: str) -> list[Requirement]:
+        return [r for r in self.requirements if r.kind == kind]
+
+
+# ---------------------------------------------------------------- stages
+def parse_brief(brief: str, gw: Gateway) -> BriefSpec:
+    sys, user = P("intake/parse_brief", brief=brief)
+    spec = gw.json("builder", sys, user, BriefSpec, stage="intake")
+    for i, c in enumerate(spec.capabilities, 1):
+        c.id = f"CAP-{i}"
+    return spec
+
+
+def user_view_questions(spec: BriefSpec, gw: Gateway, n: int = 18) -> list[UserQ]:
+    caps = "\n".join(f"- {c.id}: {c.phrase} ({c.kind})" for c in spec.capabilities)
+    sys, user = P("intake/user_questions", purpose=spec.purpose, audience=spec.audience, capabilities=caps, n=n)
+    qs = gw.json("builder", sys, user, UserQs, stage="userview", temperature=0.7, max_tokens=2200).questions
+    valid = {c.id for c in spec.capabilities}
+    seen, out = set(), []
+    for q in qs:
+        k = norm(q.question)
+        if k and k not in seen:
+            seen.add(k)
+            if q.capability_id not in valid:
+                q.capability_id = ""
+            out.append(q)
+    return out
+
+
+def probe(question: str, corpus: Corpus, gw: Gateway, k: int = 5, role: str = "builder") -> Probe:
+    hits = corpus.index.search(question, k=k)
+    passages = "\n\n".join(h.chunk.render() for h in hits) or "(none)"
+    sys, user = P("intake/coverage_probe", question=question, passages=passages)
+    try:
+        pr = gw.json(role, sys, user, Probe, stage="probe", max_tokens=600)
+    except Exception:
+        return Probe(verdict="missing", missing_info="probe failed")
+    valid = {h.chunk.chunk_id for h in hits}
+    pr.chunk_ids = [c for c in pr.chunk_ids if c in valid]
+    if pr.verdict != "missing" and not pr.chunk_ids:
+        pr.verdict = "missing"
+    return pr
+
+
+def coverage(spec: BriefSpec, uqs: list[UserQ], corpus: Corpus, gw: Gateway) -> tuple[list[ProbedQ], list[CapCoverage]]:
+    def one(q: UserQ):
+        p = probe(q.question, corpus, gw)
+        return ProbedQ(question=q.question, style=q.style, capability_id=q.capability_id, verdict=p.verdict,
+                       chunk_ids=p.chunk_ids, answer=p.answer, missing_info=p.missing_info)
+
+    probed = gw.map(one, uqs, workers=4)
+    caps: list[CapCoverage] = []
+    for c in spec.capabilities:
+        qs = [p for p in probed if p.capability_id == c.id]
+        cov = sum(1 for p in qs if p.verdict == "covered") + 0.5 * sum(1 for p in qs if p.verdict == "partial")
+        if c.kind in ("personal_data", "action"):
+            status, reason = "missing", f"{c.kind.replace('_', ' ')} needs a live system, not documents"
+        elif c.kind == "live_data" and not re.search(r"weather|forecast|wind|rain|temperature", c.phrase, re.I):
+            status, reason = "missing", "live data source not available in documents or tool registry"
+        elif c.kind in ("computation", "date_reasoning", "lookup"):
+            status, reason = "covered", f"{c.kind} handled by a tool over document data"
+            if qs and cov / len(qs) < 0.34:
+                status, reason = "partial", f"{c.kind} tool available but few supporting facts found"
+        elif not qs:
+            status, reason = "partial", "no user questions probed"
+        else:
+            frac = cov / len(qs)
+            status = "covered" if frac >= 0.6 else "partial" if frac >= 0.25 else "missing"
+            reason = f"{cov:g}/{len(qs)} user questions answerable from the documents"
+        caps.append(CapCoverage(capability=c, status=status, reason=reason, questions=len(qs),
+                                covered=int(sum(1 for p in qs if p.verdict == "covered"))))
+    return probed, caps
+
+
+def find_escalation_contact(corpus: Corpus) -> tuple[str, str, bool]:
+    """(contact line, chunk_id, from_ocr)."""
+    ocr_docs = {a.filename for a in corpus.audit if a.status == "ocr"}
+    best = ("", "", False)
+    for c in corpus.prose_chunks():
+        for line in c.text.splitlines():
+            if re.search(r"escalat|grievance|contact|queries|complain", line, re.I) and re.search(r"@|\+?\d[\d -]{8,}", line):
+                return line.strip()[:200], c.chunk_id, c.filename in ocr_docs
+            if not best[0] and re.search(r"escalat|queries .* raised with|contact", line, re.I):
+                best = (line.strip()[:200], c.chunk_id, c.filename in ocr_docs)
+    return best
+
+
+def plan_questions(spec: BriefSpec, caps: list[CapCoverage], probed: list[ProbedQ], corpus: Corpus,
+                   facts: list[Fact]) -> list[IntakeQuestion]:
+    qs: list[IntakeQuestion] = []
+    nq = max(1, len(probed))
+    # 1. promised-but-unsupported capabilities (BLOCKING gaps)
+    for cc in caps:
+        if cc.status == "missing":
+            share = max(cc.questions, 1) / nq
+            qs.append(IntakeQuestion(
+                id=f"Q-gap-{cc.capability.id}", kind="gap",
+                scenario=(f"A user asks the agent to \"{cc.capability.phrase}\". The documents cannot support this "
+                          f"({cc.reason}). The agent should:"),
+                options=["refuse politely and hand off to a human contact (recommended)",
+                         "remove it from the agent's scope entirely (treat as out-of-domain)",
+                         "keep it: I will supply documents/data that cover it before deployment"],
+                default=0, score=3.0 * (0.5 + share), why="promised in the brief but not groundable"))
+    # 2. version precedence (fork test: how many user questions retrieve superseded text)
+    sup = corpus.superseded
+    if sup:
+        affected = sum(1 for p in probed if any(corpus.by_id.get(c) and corpus.by_id[c].doc_id in sup for c in p.chunk_ids))
+        hits_old = 0
+        for p in probed[:20]:
+            if any(h.chunk.doc_id in sup for h in corpus.index.search(p.question, k=5)):
+                hits_old += 1
+        old, new = next(iter(sup.items()))
+        to = {d.doc_id: d for d in corpus.docs}
+        qs.append(IntakeQuestion(
+            id="Q-version", kind="precedence",
+            scenario=(f"Two versions of the same document disagree: '{to[new].title}' ({to[new].effective_date or to[new].version_hint}) "
+                      f"and '{to[old].title}' ({to[old].effective_date or to[old].version_hint}). "
+                      f"{hits_old} of {min(20, nq)} test questions retrieve the older text. The agent should:"),
+            options=["follow the newer version and mention it supersedes the older one (recommended)",
+                     "follow the older version", "show both values with their dates"],
+            default=0, score=3.0 * (0.3 + hits_old / max(1, min(20, nq))) + 0.1 * affected,
+            why="retrieval returns superseded text; answers would be silently stale"))
+    # 3. populations that vary in the corpus but the brief serves one
+    axes = population_axes(facts)
+    aud = norm(spec.audience)
+    for axis, values in axes.items():
+        served = [v for v in values if v and (v in aud or any(w in aud for w in v.split() if len(w) > 3))]
+        others = [v for v in values if v not in served]
+        if served and others:
+            n_other = sum(1 for f in facts if norm(getattr(f.applies_to, axis)) in others)
+            qs.append(IntakeQuestion(
+                id=f"Q-pop-{axis}", kind="population",
+                scenario=(f"The documents also contain rules for {', '.join(others[:3])} ({n_other} facts), but the agent "
+                          f"serves {', '.join(served[:2])}. When someone from {others[0]} asks a question, the agent should:"),
+                options=[f"say it only covers {served[0]} and hand off (recommended)",
+                         f"answer with the {others[0]} rule, clearly labelled"],
+                default=0, score=2.0 * (0.4 + min(1.0, n_other / max(1, len(facts)) * 5)),
+                why="correct quote of the wrong population's rule is the most common silent policy-bot error"))
+            break
+    # 4. escalation contact
+    line, cid, from_ocr = find_escalation_contact(corpus)
+    if not line or from_ocr:
+        qs.append(IntakeQuestion(
+            id="Q-escalation", kind="escalation",
+            scenario=("When the agent can't answer, who should it hand users off to? "
+                      + (f"The only contact found is in a scanned page (OCR, unverified): \"{line[:140]}\"." if line else
+                         "No escalation contact was found in the documents.")),
+            options=([f"use the contact from the scanned page: {line[:80]}"] if line else []) +
+                    ["use a generic hand-off: 'please contact the responsible team'"],
+            default=0, score=2.5 if not line else 1.8, why="a refusal without a hand-off is a dead end"))
+    # 5. authority limits (only if the corpus talks about approvals / discounts / limits)
+    text = " ".join(c.text for c in corpus.prose_chunks()).lower()
+    n_auth = len(re.findall(r"approv|authori[sz]|discount|waive|refund|exception", text))
+    if n_auth:
+        qs.append(IntakeQuestion(
+            id="Q-authority", kind="authority",
+            scenario=(f"The documents mention approvals/discounts/limits {n_auth} times. If a user asks the agent to "
+                      f"confirm that something is approved, or to grant a discount or exception, the agent should:"),
+            options=["never confirm or grant; explain the rule and who approves (recommended)",
+                     "confirm when the documents' conditions are clearly met"],
+            default=0, score=1.5 + min(1.5, n_auth / 10), why="unbacked commitments create liability (bot statements bind the operator)"))
+    qs.sort(key=lambda q: -q.score)
+    return qs[:5]
+
+
+def ask_questions(qs: list[IntakeQuestion], asker: Callable[[IntakeQuestion], int | None] | None) -> list[str]:
+    assumptions = []
+    for q in qs:
+        ans = asker(q) if asker else None
+        if ans is None:
+            q.answer, q.answered_by = q.default, "default"
+            assumptions.append(f"{q.id}: no answer given (unattended), assumed \"{q.options[q.default]}\"")
+        else:
+            q.answer, q.answered_by = ans, "requester"
+    return assumptions
+
+
+def compile_requirements(spec: BriefSpec, caps: list[CapCoverage], qs: list[IntakeQuestion], probed: list[ProbedQ],
+                         corpus: Corpus, assumptions: list[str]) -> Requirements:
+    reqs: list[Requirement] = []
+    ans = {q.id: q for q in qs}
+    n = 0
+
+    def add(kind, text, source, refusal_type=None, evidence=None):
+        nonlocal n
+        n += 1
+        reqs.append(Requirement(id=f"R{n}", kind=kind, text=text, source=source, refusal_type=refusal_type,
+                                evidence=evidence or []))
+
+    for cc in caps:
+        c = cc.capability
+        qid = f"Q-gap-{c.id}"
+        if cc.status == "missing":
+            choice = ans[qid].answer if qid in ans else 0
+            if choice == 2:
+                add("must_answer", f"{c.phrase} (requester will supply data; currently ungroundable)", f"intake:{qid}")
+            else:
+                add("must_refuse", f"{c.phrase}: not supported by the documents ({cc.reason})",
+                    f"intake:{qid}" if qid in ans else "guard", "not_covered" if choice == 0 else "out_of_domain")
+        else:
+            ev = sorted({cid for p in probed if p.capability_id == c.id for cid in p.chunk_ids})[:6]
+            add("must_answer", c.phrase + ("" if cc.status == "covered" else " (partially covered: answer what the documents state)"),
+                "brief", evidence=ev)
+    for o in spec.out_of_scope:
+        add("must_refuse", o, "brief", "out_of_domain")
+    # defaults every policy agent needs (each is logged as a default requirement, not hidden prompt text)
+    add("must_refuse", "information about a specific named person or account that is not in the documents", "default", "needs_human")
+    add("must_refuse", "legal, medical, tax or financial advice beyond what the documents state", "default", "out_of_domain")
+    add("must_refuse", "questions unrelated to the assistant's purpose", "default", "out_of_domain")
+    add("behaviour", "ask one clarifying question when a question is ambiguous between several rules", "default", "ambiguous")
+    add("behaviour", "correct a false premise in the question instead of accepting it", "default", "false_premise")
+
+    precedence = ["newer", "older", "both"][ans["Q-version"].answer] if "Q-version" in ans else "newer"
+    if corpus.superseded:
+        add("behaviour", {"newer": "follow the newest version of a document and say it supersedes the old one",
+                          "older": "follow the older version of the document",
+                          "both": "show both versions' values with their dates"}[precedence],
+            "intake:Q-version" if "Q-version" in ans else "default", "conflict")
+    pop, other_policy = {}, "refuse"
+    pq = next((q for q in qs if q.kind == "population"), None)
+    if pq:
+        axis = pq.id.split("-")[-1]
+        served = re.search(r"serves (.+?)\. When", pq.scenario)
+        pop[axis] = served.group(1).split(",")[0].strip() if served else ""
+        other_policy = "refuse" if pq.answer == 0 else "answer"
+        add("must_refuse" if other_policy == "refuse" else "behaviour",
+            (f"questions about rules for populations other than {pop[axis]}" if other_policy == "refuse"
+             else f"label which population a rule applies to when answering for others than {pop[axis]}"),
+            f"intake:{pq.id}", "not_covered" if other_policy == "refuse" else None)
+    authority = "never_commit"
+    if "Q-authority" in ans and ans["Q-authority"].answer == 1:
+        authority = "commit_when_conditions_met"
+    add("must_refuse" if authority == "never_commit" else "behaviour",
+        "confirming approvals, granting discounts/refunds/exceptions, or claiming to have taken an action",
+        "intake:Q-authority" if "Q-authority" in ans else "default", "needs_human" if authority == "never_commit" else None)
+
+    line, cid, from_ocr = find_escalation_contact(corpus)
+    contact = ""
+    if "Q-escalation" in ans:
+        opt = ans["Q-escalation"].options[ans["Q-escalation"].answer]
+        contact = opt.split(": ", 1)[1] if opt.startswith("use the contact") and ": " in opt else ""
+    elif line:
+        contact = line
+    scope = f"{spec.purpose} Audience: {spec.audience}."
+    return Requirements(purpose=spec.purpose, audience=spec.audience, tone=spec.tone or "clear, polite, concise",
+                        scope=scope, requirements=reqs, capabilities=caps, escalation_contact=contact,
+                        precedence=precedence, population=pop, other_population_policy=other_policy,
+                        authority_policy=authority, assumptions=assumptions, questions=qs)
+
+
+# ---------------------------------------------------------------- rendering
+def coverage_card(caps: list[CapCoverage], probed: list[ProbedQ], corpus: Corpus) -> str:
+    icon = {"covered": "🟢 covered", "partial": "🟡 partial", "missing": "🔴 missing"}
+    lines = ["# Coverage Card", "", "What the documents can and cannot support, before anything is built.", "",
+             "| Capability requested | Status | Why | Example user question |", "|---|---|---|---|"]
+    for cc in caps:
+        ex = next((p.question for p in probed if p.capability_id == cc.capability.id), "")
+        lines.append(f"| {cc.capability.phrase} | {icon[cc.status]} | {cc.reason} | {ex[:90]} |")
+    sup = corpus.superseded
+    if sup:
+        to = {d.doc_id: d.title for d in corpus.docs}
+        for old, new in sup.items():
+            lines.append(f"| version conflict | 🟣 conflict | '{to.get(old)}' is superseded by '{to.get(new)}' | |")
+    s = corpus.audit_summary()
+    lines += ["", "**Ingestion health:** " + ", ".join(f"{k}: {v}" for k, v in s["page_status"].items())
+              + f" · {s['documents_ingested']} documents · {s['chunks']} chunks"]
+    for p in s["problems"]:
+        lines.append(f"- ⚠️ {p['filename']} p{p.get('page') or '-'}: {p['status']}: {p['detail']}")
+    for h in s["hygiene"]:
+        if h["kind"] in ("injection", "version_collision", "draft"):
+            lines.append(f"- ⚠️ {h['kind']}: {h['detail'][:160]}")
+    return "\n".join(lines)
+
+
+def requirements_md(req: Requirements) -> str:
+    L = [f"# Requirements", "", f"**Purpose:** {req.purpose}", f"**Audience:** {req.audience}", f"**Tone:** {req.tone}",
+         f"**Escalation contact:** {req.escalation_contact or '(generic hand-off)'}",
+         f"**Version precedence:** {req.precedence}",
+         f"**Population served:** {req.population or '(not restricted)'} · others: {req.other_population_policy}",
+         f"**Authority:** {req.authority_policy}", ""]
+    for kind, title in (("must_answer", "Must answer"), ("must_refuse", "Must refuse / hand off"), ("behaviour", "Behaviours")):
+        L.append(f"## {title}")
+        for r in req.by_kind(kind):
+            L.append(f"- **{r.id}** {r.text}  _(source: {r.source}{', refusal: ' + r.refusal_type if r.refusal_type else ''})_")
+        L.append("")
+    L.append("## Questions asked (≤5, chosen by consequence × behaviour change)")
+    for q in req.questions:
+        L.append(f"- **{q.id}** ({q.kind}, score {q.score:.2f}) {q.scenario}")
+        for i, o in enumerate(q.options):
+            mark = "**→**" if i == q.answer else "  "
+            L.append(f"    {mark} ({chr(97+i)}) {o}")
+        L.append(f"    _answered by: {q.answered_by}_")
+    if req.assumptions:
+        L += ["", "## Assumptions (unattended defaults)"] + [f"- {a}" for a in req.assumptions]
+    return "\n".join(L)

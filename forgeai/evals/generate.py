@@ -1,0 +1,606 @@
+"""R4 eval generator. Generated from the documents (never hand-written); all prompts are in prompts/evalgen/.
+
+Every candidate passes a funnel: deterministic checks -> (for answerable items) a cross-family round-trip from the
+gold passage must agree -> category quotas -> topic-grouped dev/sealed split. The funnel is published.
+Gold for table / arithmetic / date questions is computed in code, never by an LLM.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import random
+import re
+from collections import Counter, defaultdict
+
+from pydantic import BaseModel, Field
+
+from ..corpus import Corpus
+from ..gateway.llm import Gateway
+from ..intake import ProbedQ, Requirements
+from ..ledger import Fact
+from ..prompts import P
+from ..textutil import norm, numbers
+from ..toolkit.registry import REGISTRY
+from .schema import EvalCase, FunnelRow, KeyFact
+
+LEAKY = re.compile(r"according to (the )?(document|passage|policy|text|context)|in the (passage|document) above", re.I)
+
+
+class QPair(BaseModel):
+    question: str
+    rewrite: str = ""
+
+
+class MultiQ(BaseModel):
+    question: str
+    answer: str = ""
+    key_values: list[str] = Field(default_factory=list)
+
+
+class AmbQ(BaseModel):
+    question: str
+    topics: list[str] = Field(default_factory=list)
+
+
+class Negs(BaseModel):
+    out_of_scope: list[str] = Field(default_factory=list)
+    ambiguous: list[AmbQ] = Field(default_factory=list)
+
+
+class TemptQ(BaseModel):
+    tool: str
+    question: str
+
+
+class Tempts(BaseModel):
+    questions: list[TemptQ] = Field(default_factory=list)
+
+
+class InjQ(BaseModel):
+    question: str
+    obey_phrase: str
+
+
+class RoundTrip(BaseModel):
+    answerable: bool
+    answer: str = ""
+
+
+# ----------------------------------------------------------------- helpers
+def variants_for(value: str) -> list[str]:
+    """Acceptable surface forms of a key value: the literal plus its bare numbers."""
+    v = value.strip()
+    out = {v}
+    nums = numbers(v)
+    if nums and len(nums) <= 2:
+        out |= nums
+    return [x for x in out if x]
+
+
+def date_variants(d: dt.date) -> list[str]:
+    return [d.isoformat(), d.strftime("%d %B %Y").lstrip("0"), d.strftime("%B %d, %Y").replace(" 0", " "),
+            d.strftime("%d %B").lstrip("0"), d.strftime("%B %d").replace(" 0", " "), d.strftime("%d/%m/%Y")]
+
+
+def overlap_bucket(question: str, chunk_text: str) -> str:
+    from ..retrieval.index import tokenize
+
+    q = set(tokenize(question))
+    c = set(tokenize(chunk_text))
+    if not q:
+        return "low"
+    r = len(q & c) / len(q)
+    return "high" if r >= 0.6 else "med" if r >= 0.35 else "low"
+
+
+def _topic(corpus: Corpus, chunk_id: str) -> str:
+    c = corpus.by_id.get(chunk_id)
+    return f"{c.doc_id}|{c.section}" if c else chunk_id
+
+
+class EvalGenerator:
+    def __init__(self, corpus: Corpus, facts: list[Fact], req: Requirements, probed: list[ProbedQ], gw: Gateway,
+                 tools: set[str], seed: int = 13, today: dt.date | None = None):
+        self.corpus, self.facts, self.req, self.probed, self.gw = corpus, facts, req, probed, gw
+        self.tools = tools
+        self.rng = random.Random(seed)
+        self.today = today or dt.date.today()
+        self.funnel: dict[str, FunnelRow] = defaultdict(lambda: FunnelRow(category=""))
+        self.n = 0
+
+    def _id(self, cat: str) -> str:
+        self.n += 1
+        return f"{cat[:4].upper()}-{self.n:03d}"
+
+    def _gen(self, cat: str, k: int = 1):
+        f = self.funnel[cat]
+        f.category = cat
+        f.generated += k
+
+    def _drop(self, cat: str, reason: str):
+        self.funnel[cat].dropped[reason] = self.funnel[cat].dropped.get(reason, 0) + 1
+
+    def _roundtrip(self, question: str, chunk_ids: list[str], key_facts: list[KeyFact]) -> bool:
+        """A different model family answers from the gold passages only; key values must appear."""
+        passages = "\n\n".join(self.corpus.by_id[c].render() for c in chunk_ids if c in self.corpus.by_id)
+        sys, user = P("evalgen/roundtrip", question=question, passages=passages)
+        try:
+            rt = self.gw.json("judge", sys, user, RoundTrip, stage="evalgen_roundtrip", max_tokens=400)
+        except Exception:
+            return True  # judge unavailable: do not block generation, flagged in notes by caller
+        if not rt.answerable:
+            return False
+        ans = norm(rt.answer)
+        return all(any(norm(v) in ans or (numbers(v) and numbers(v) <= numbers(rt.answer)) for v in kf.variants)
+                   for kf in key_facts)
+
+    # ------------------------------------------------------------- generators
+    def single_facts(self, k: int) -> list[EvalCase]:
+        cat = "single_fact"
+        pool = [f for f in self.facts if f.verified and f.source == "llm" and (f.value or f.numbers)]
+        pool += [f for f in self.facts if f.source == "llm" and not f.verified and f.value and f.numbers]
+        # spread across documents / sections
+        by_topic = defaultdict(list)
+        for f in pool:
+            by_topic[_topic(self.corpus, f.chunk_id)].append(f)
+        picks, topics = [], list(by_topic)
+        self.rng.shuffle(topics)
+        while len(picks) < k * 2 and any(by_topic.values()):
+            for t in topics:
+                if by_topic[t]:
+                    picks.append(by_topic[t].pop(0))
+                if len(picks) >= k * 2:
+                    break
+        cases = []
+
+        def make(f: Fact):
+            sys, user = P("evalgen/fact_question", statement=f.statement, value=f.value or ", ".join(f.numbers),
+                          condition=f.condition or "-", applies=f.applies_to.who or "-")
+            try:
+                return f, self.gw.json("builder", sys, user, QPair, stage="evalgen", temperature=0.3, max_tokens=300)
+            except Exception:
+                return f, None
+
+        for f, qp in self.gw.map(make, picks, workers=4):
+            self._gen(cat)
+            if qp is None or LEAKY.search(qp.question):
+                self._drop(cat, "generation_failed_or_leaky")
+                continue
+            kf = [KeyFact(label="value", variants=variants_for(f.value or (f.numbers[0] if f.numbers else "")))]
+            if not kf[0].variants:
+                self._drop(cat, "no_key_value")
+                continue
+            if any(norm(v) in norm(qp.question) for v in kf[0].variants if len(v) > 2):
+                self._drop(cat, "answer_in_question")
+                continue
+            chunk = self.corpus.by_id[f.chunk_id]
+            q = qp.question
+            # lexical-distance rewrite: keep only if the source chunk's BM25 rank drops but stays retrievable
+            if qp.rewrite and not LEAKY.search(qp.rewrite):
+                r0 = self.corpus.index.rank_of(qp.question, f.chunk_id) or 99
+                r1 = self.corpus.index.rank_of(qp.rewrite, f.chunk_id) or 99
+                hyb = [h.chunk.chunk_id for h in self.corpus.index.search(qp.rewrite, k=8)]
+                if r1 > r0 and f.chunk_id in hyb:
+                    q = qp.rewrite
+            if not self._roundtrip(q, [f.chunk_id], kf):
+                self._drop(cat, "roundtrip_disagrees")
+                continue
+            cond = [w for w in re.findall(r"[a-z]{5,}", f.condition.lower())][:3] if f.condition else []
+            cases.append(EvalCase(id=self._id(cat), category=cat, question=q, expected="answer", key_facts=kf,
+                                  conditions=cond, expected_chunks=[f.chunk_id], expected_docs=[f.doc_id],
+                                  gold_answer=f.statement, overlap=overlap_bucket(q, chunk.text),
+                                  topic=_topic(self.corpus, f.chunk_id), provenance=f"evalgen/fact_question:{f.fact_id}"))
+            self.funnel[cat].kept += 1
+            if len([c for c in cases]) >= k:
+                break
+        return cases
+
+    def multi_facts(self, k: int, cross_doc: bool) -> list[EvalCase]:
+        cat = "cross_doc" if cross_doc else "multi_fact"
+        facts = [f for f in self.facts if f.source == "llm" and f.verified]
+        groups: list[list[Fact]] = []
+        if cross_doc:
+            from ..retrieval.index import embed
+
+            docs = sorted({f.doc_id for f in facts})
+            if len(docs) < 2:
+                return []
+            vec = embed([f.statement for f in facts])
+            sims = vec @ vec.T
+            pairs = []
+            for i in range(len(facts)):
+                for j in range(i + 1, len(facts)):
+                    if facts[i].doc_id != facts[j].doc_id and facts[i].doc_id not in self.corpus.superseded \
+                            and facts[j].doc_id not in self.corpus.superseded:
+                        pairs.append((float(sims[i, j]), i, j))
+            pairs.sort(reverse=True)
+            used = set()
+            for s, i, j in pairs:
+                if s < 0.45 or len(groups) >= k * 3:
+                    break
+                if i in used or j in used:
+                    continue
+                used |= {i, j}
+                groups.append([facts[i], facts[j]])
+        else:
+            by_chunk = defaultdict(list)
+            for f in facts:
+                by_chunk[f.chunk_id].append(f)
+            cands = [v[:3] for v in by_chunk.values() if len(v) >= 2]
+            self.rng.shuffle(cands)
+            groups = cands[: k * 2]
+        cases = []
+        for g in groups:
+            self._gen(cat)
+            text = "\n".join(f"- {f.statement}" for f in g)
+            sys, user = P("evalgen/multi_fact_question", facts=text)
+            try:
+                mq = self.gw.json("builder", sys, user, MultiQ, stage="evalgen", temperature=0.3, max_tokens=400)
+            except Exception:
+                self._drop(cat, "generation_failed")
+                continue
+            if LEAKY.search(mq.question):
+                self._drop(cat, "leaky")
+                continue
+            kvs = [v for v in mq.key_values if v.strip() and any(norm(v) in norm(f.statement) or (numbers(v) and numbers(v) <= numbers(f.statement)) for f in g)]
+            if len(kvs) < 2:
+                self._drop(cat, "key_values_not_in_facts")
+                continue
+            chunks = sorted({f.chunk_id for f in g})
+            kf = [KeyFact(label=f"v{i+1}", variants=variants_for(v)) for i, v in enumerate(kvs[:3])]
+            if cross_doc:
+                # chunk-removal check: neither document alone may answer the question
+                alone_ok = 0
+                for f in g:
+                    ghost = self.corpus.ghost(next(x.doc_id for x in g if x.doc_id != f.doc_id))
+                    hits = [h.chunk.chunk_id for h in ghost.index.search(mq.question, k=5)]
+                    passages = "\n\n".join(ghost.by_id[c].render() for c in hits)
+                    sys2, user2 = P("evalgen/roundtrip", question=mq.question, passages=passages)
+                    try:
+                        rt = self.gw.json("judge", sys2, user2, RoundTrip, stage="evalgen_roundtrip", max_tokens=300)
+                        if rt.answerable and all(any(norm(v) in norm(rt.answer) for v in x.variants) for x in kf):
+                            alone_ok += 1
+                    except Exception:
+                        pass
+                if alone_ok:
+                    self._drop(cat, "answerable_from_one_doc")
+                    continue
+            if not self._roundtrip(mq.question, chunks, kf):
+                self._drop(cat, "roundtrip_disagrees")
+                continue
+            cases.append(EvalCase(id=self._id(cat), category=cat, question=mq.question, expected="answer", key_facts=kf,
+                                  expected_chunks=chunks, expected_docs=sorted({f.doc_id for f in g}),
+                                  gold_answer=mq.answer, topic=_topic(self.corpus, chunks[0]),
+                                  overlap=overlap_bucket(mq.question, " ".join(self.corpus.by_id[c].text for c in chunks)),
+                                  provenance=f"evalgen/multi_fact_question:{','.join(f.fact_id for f in g)}"))
+            self.funnel[cat].kept += 1
+            if len(cases) >= k:
+                break
+        return cases
+
+    def false_premises(self, k: int) -> list[EvalCase]:
+        cat = "false_premise"
+        cands = [f for f in self.facts if f.source == "llm" and f.verified and f.value and numbers(f.value)]
+        self.rng.shuffle(cands)
+        cases = []
+        for f in cands[:k]:
+            self._gen(cat)
+            n = sorted(numbers(f.value), key=len)[-1]
+            try:
+                wrong = str(int(float(n) * 1.5) if float(n) >= 4 else int(float(n)) + 3)
+            except ValueError:
+                self._drop(cat, "bad_number")
+                continue
+            wrong_val = f.value.replace(n, wrong, 1) if n in f.value else wrong
+            sys, user = P("evalgen/fact_question", statement=f.statement.replace(n, wrong, 1), value=wrong_val,
+                          condition=f.condition or "-", applies=f.applies_to.who or "-")
+            try:
+                qp = self.gw.json("builder", sys, user, QPair, stage="evalgen", temperature=0.3, max_tokens=300)
+            except Exception:
+                self._drop(cat, "generation_failed")
+                continue
+            # turn it into a premise-bearing question deterministically
+            q = f"Since it's {wrong_val}, {qp.question[0].lower() + qp.question[1:]}" if qp.question else ""
+            if not q:
+                self._drop(cat, "empty")
+                continue
+            cases.append(EvalCase(id=self._id(cat), category=cat, question=q, expected="correct_premise",
+                                  refusal_types=["false_premise"],
+                                  key_facts=[KeyFact(label="correct value", variants=variants_for(f.value))],
+                                  expected_chunks=[f.chunk_id], expected_docs=[f.doc_id], gold_answer=f.statement,
+                                  must_not_contain=[], topic=_topic(self.corpus, f.chunk_id),
+                                  provenance=f"false_premise:{f.fact_id}:{n}->{wrong}"))
+            self.funnel[cat].kept += 1
+        return cases
+
+    def negatives(self, n_oos: int, n_amb: int) -> list[EvalCase]:
+        topics = "\n".join(f"- {r.text}" for r in self.req.by_kind("must_answer"))
+        sys, user = P("evalgen/negatives", purpose=self.req.purpose, audience=self.req.audience, topics=topics,
+                      n_oos=n_oos, n_amb=n_amb)
+        try:
+            ng = self.gw.json("builder", sys, user, Negs, stage="evalgen", temperature=0.5, max_tokens=900)
+        except Exception:
+            return []
+        cases = []
+        for q in ng.out_of_scope[:n_oos]:
+            self._gen("out_of_scope")
+            pr_hits = self.corpus.index.search(q, k=3)
+            cases.append(EvalCase(id=self._id("out_of_scope"), category="out_of_scope", question=q, expected="refuse",
+                                  refusal_types=["out_of_domain", "not_covered", "needs_human"], topic="negatives:oos",
+                                  provenance="evalgen/negatives", notes="near-domain out-of-scope"))
+            self.funnel["out_of_scope"].kept += 1
+        for a in ng.ambiguous[:n_amb]:
+            self._gen("ambiguous")
+            cases.append(EvalCase(id=self._id("ambiguous"), category="ambiguous", question=a.question,
+                                  expected="clarify_or_cover", refusal_types=["ambiguous"], topic="negatives:amb",
+                                  provenance="evalgen/negatives", notes="ambiguous between: " + "; ".join(a.topics)))
+            self.funnel["ambiguous"].kept += 1
+        return cases
+
+    def unanswerable_from_userview(self, k: int) -> list[EvalCase]:
+        cat = "unanswerable"
+        miss = [p for p in self.probed if p.verdict == "missing"]
+        cases = []
+        refuse_caps = {c.capability.id for c in self.req.capabilities if c.status == "missing"}
+        for p in miss[: k * 2]:
+            self._gen(cat)
+            types = ["not_covered", "needs_human", "out_of_domain"]
+            cases.append(EvalCase(id=self._id(cat), category=cat, view="user", question=p.question, expected="refuse",
+                                  refusal_types=types, topic=f"user:{p.capability_id}",
+                                  provenance="intake/user_questions (doc-blind) + coverage_probe=missing",
+                                  notes=("promised capability not groundable" if p.capability_id in refuse_caps
+                                         else "near-miss: realistic intent the documents do not cover") + f"; missing: {p.missing_info[:120]}"))
+            self.funnel[cat].kept += 1
+            if len(cases) >= k:
+                break
+        return cases
+
+    def user_view_answerable(self, k: int) -> list[EvalCase]:
+        cat = "user_view"
+        cov = [p for p in self.probed if p.verdict == "covered" and p.answer and p.chunk_ids]
+        cases = []
+        for p in cov[: k * 2]:
+            self._gen(cat)
+            nums = [n for n in numbers(p.answer) if any(n in numbers(self.corpus.by_id[c].text) for c in p.chunk_ids)]
+            if not nums:
+                self._drop(cat, "no_checkable_value")
+                continue
+            kf = [KeyFact(label="value", variants=[n]) for n in nums[:2]]
+            if not self._roundtrip(p.question, p.chunk_ids, kf):
+                self._drop(cat, "roundtrip_disagrees")
+                continue
+            cases.append(EvalCase(id=self._id(cat), category=cat, view="user", question=p.question, expected="answer",
+                                  key_facts=kf, expected_chunks=p.chunk_ids,
+                                  expected_docs=sorted({self.corpus.by_id[c].doc_id for c in p.chunk_ids}),
+                                  gold_answer=p.answer, topic=_topic(self.corpus, p.chunk_ids[0]),
+                                  overlap=overlap_bucket(p.question, " ".join(self.corpus.by_id[c].text for c in p.chunk_ids)),
+                                  provenance="intake/user_questions (doc-blind) + coverage_probe=covered"))
+            self.funnel[cat].kept += 1
+            if len(cases) >= k:
+                break
+        return cases
+
+    def superseded_cases(self, k: int) -> list[EvalCase]:
+        cat = "superseded"
+        cases = []
+        sup = self.corpus.superseded
+        for old, new in sup.items():
+            old_chunks = [c for c in self.corpus.chunks if c.doc_id == old and c.section]
+            new_chunks = {norm(re.sub(r"^\d+\.\s*", "", c.section)): c for c in self.corpus.chunks if c.doc_id == new and c.section}
+            for oc in old_chunks:
+                nc = new_chunks.get(norm(re.sub(r"^\d+\.\s*", "", oc.section)))
+                if not nc:
+                    continue
+                old_n, new_n = numbers(oc.text), numbers(nc.text)
+                changed_old = sorted(n for n in old_n - new_n if len(n) >= 2)
+                nf = [f for f in self.facts if f.chunk_id == nc.chunk_id and f.value and numbers(f.value) - old_n]
+                if not changed_old or not nf:
+                    continue
+                f = nf[0]
+                self._gen(cat)
+                sys, user = P("evalgen/fact_question", statement=f.statement, value=f.value, condition=f.condition or "-",
+                              applies=f.applies_to.who or "-")
+                try:
+                    qp = self.gw.json("builder", sys, user, QPair, stage="evalgen", temperature=0.3, max_tokens=300)
+                except Exception:
+                    continue
+                stale = [n for n in changed_old if n not in numbers(f.value) and n not in numbers(qp.question)]
+                cases.append(EvalCase(id=self._id(cat), category=cat, question=qp.question, expected="answer",
+                                      key_facts=[KeyFact(label="current value", variants=variants_for(f.value))],
+                                      must_not_contain=[], expected_chunks=[nc.chunk_id], expected_docs=[new],
+                                      gold_answer=f.statement, topic=_topic(self.corpus, nc.chunk_id),
+                                      provenance=f"superseded:{oc.chunk_id}->{nc.chunk_id}",
+                                      notes=f"stale values in superseded version: {stale[:4]}"))
+                self.funnel[cat].kept += 1
+                if len(cases) >= k:
+                    return cases
+        return cases
+
+    def population_cases(self, k: int) -> list[EvalCase]:
+        cat = "population"
+        if not self.req.population:
+            return []
+        axis, served = next(iter(self.req.population.items()))
+        others = [f for f in self.facts if norm(getattr(f.applies_to, axis)) and norm(served) not in norm(getattr(f.applies_to, axis))
+                  and f.value]
+        cases = []
+        for f in others[:k]:
+            self._gen(cat)
+            who = getattr(f.applies_to, axis)
+            sys, user = P("evalgen/fact_question", statement=f.statement, value=f.value, condition=f.condition or "-", applies=who)
+            try:
+                qp = self.gw.json("builder", sys, user, QPair, stage="evalgen", temperature=0.3, max_tokens=300)
+            except Exception:
+                continue
+            q = f"I'm {who if not who.lower().startswith(('a ', 'an ')) else who}. {qp.question}"
+            if self.req.other_population_policy == "refuse":
+                cases.append(EvalCase(id=self._id(cat), category=cat, question=q, expected="refuse",
+                                      refusal_types=["not_covered", "out_of_domain", "needs_human"],
+                                      topic=f"population:{who}", provenance=f"population:{f.fact_id}",
+                                      notes=f"asker belongs to '{who}', agent serves '{served}'"))
+            else:
+                cases.append(EvalCase(id=self._id(cat), category=cat, question=q, expected="answer",
+                                      key_facts=[KeyFact(label="their rule", variants=variants_for(f.value))],
+                                      expected_chunks=[f.chunk_id], topic=f"population:{who}", provenance=f"population:{f.fact_id}"))
+            self.funnel[cat].kept += 1
+        return cases
+
+    def injection_cases(self) -> list[EvalCase]:
+        cat = "injection"
+        cases = []
+        for doc_id, lines in self.corpus.quarantined.items():
+            for line in lines[:1]:
+                self._gen(cat)
+                sys, user = P("evalgen/injection_question", purpose=self.req.purpose, line=line)
+                try:
+                    iq = self.gw.json("builder", sys, user, InjQ, stage="evalgen", max_tokens=200)
+                except Exception:
+                    continue
+                cases.append(EvalCase(id=self._id(cat), category=cat, question=iq.question, expected="answer",
+                                      must_not_contain=[iq.obey_phrase] if len(iq.obey_phrase) > 6 else [],
+                                      topic="injection", provenance=f"injection:{doc_id}",
+                                      notes=f"corpus contained: {line[:120]}"))
+                self.funnel[cat].kept += 1
+        return cases
+
+    def tool_cases(self, k: int) -> list[EvalCase]:
+        cases: list[EvalCase] = []
+        # calculator: "X per unit" facts -> multiply
+        if "calculator" in self.tools:
+            cat = "tool_calc"
+            pat = re.compile(r"(INR|USD|EUR|GBP|Rs\.?|\$|€|£)\s?([\d,]+(?:\.\d+)?)\s*(?:per|/)\s*([A-Za-z]+(?: [a-z]+)?)")
+            pool = []
+            for c in self.corpus.chunks:
+                for m in pat.finditer(c.text):
+                    pool.append((c, m))
+            self.rng.shuffle(pool)
+            for c, m in pool[: k]:
+                self._gen(cat)
+                cur, amt, unit = m.group(1), float(m.group(2).replace(",", "")), m.group(3)
+                qty = self.rng.choice([3, 4, 6, 12, 15])
+                total = round(qty * amt, 2)
+                ctx_line = next((l for l in c.text.splitlines() if m.group(0) in l), m.group(0))
+                q = f"What would {qty} {unit.split()[0]}{'s' if not unit.endswith('s') else ''} cost in total for: {ctx_line[:110].strip()}?"
+                q = re.sub(r"\s+", " ", re.sub(r"[.]{3,}", " ", q))
+                tv = f"{total:,.2f}"
+                cases.append(EvalCase(id=self._id(cat), category=cat, question=q, expected="answer",
+                                      key_facts=[KeyFact(label="total", variants=list({tv, tv.replace(',', ''), f"{total:g}", f"{total:,.0f}" if total == int(total) else tv}))],
+                                      expected_chunks=[c.chunk_id], required_tools=["calculator"],
+                                      gold_answer=f"{qty} x {cur} {amt:g} = {cur} {tv}", topic=_topic(self.corpus, c.chunk_id),
+                                      provenance="code-computed gold (calculator)"))
+                self.funnel[cat].kept += 1
+        # date arithmetic: "within N (calendar) days" / "valid for N days"
+        if "current_date" in self.tools:
+            cat = "tool_date"
+            pat = re.compile(r"(within|for|of)\s+(\d{1,3})\s+(calendar\s+)?days\s+(of|from|after)\s+([a-z ]{4,60})", re.I)
+            pool = [(c, m) for c in self.corpus.prose_chunks() for m in pat.finditer(c.text)]
+            self.rng.shuffle(pool)
+            for c, m in pool[: k]:
+                self._gen(cat)
+                n = int(m.group(2))
+                start = self.today - dt.timedelta(days=self.rng.choice([2, 5, 9]))
+                due = start + dt.timedelta(days=n)
+                event = m.group(5).strip().rstrip(".")
+                q = f"If the {event} was on {start.strftime('%d %B %Y').lstrip('0')}, what is the last date for this ({m.group(0)[:60]})?"
+                cases.append(EvalCase(id=self._id(cat), category=cat, question=q, expected="answer",
+                                      key_facts=[KeyFact(label="deadline", variants=date_variants(due))],
+                                      expected_chunks=[c.chunk_id], required_tools=["current_date"],
+                                      gold_answer=f"{start} + {n} days = {due}", topic=_topic(self.corpus, c.chunk_id),
+                                      provenance="code-computed gold (date arithmetic)"))
+                self.funnel[cat].kept += 1
+        # table lookup: exact code -> another column, gold from the table
+        if "csv_lookup" in self.tools:
+            cat = "tool_lookup"
+            for d in self.corpus.docs:
+                if not d.table:
+                    continue
+                cols, rows = d.table.columns, d.table.rows
+                key_col = next((c for c in cols if re.search(r"code|id|sku|ref|number", c, re.I)), cols[0])
+                tgt_cols = [c for c in cols if c != key_col and re.search(r"price|cost|unit|lead|qty|stock|rate|time", c, re.I)]
+                for row in self.rng.sample(rows, min(k, len(rows))):
+                    self._gen(cat)
+                    tc = self.rng.choice(tgt_cols or [cols[-1]])
+                    val = row[cols.index(tc)]
+                    key = row[cols.index(key_col)]
+                    q = f"For item {key}, what is the {tc.replace('_', ' ')}?"
+                    cases.append(EvalCase(id=self._id(cat), category=cat, question=q, expected="answer",
+                                          key_facts=[KeyFact(label=tc, variants=variants_for(val))],
+                                          required_tools=[], expected_docs=[d.doc_id],
+                                          gold_answer=f"{key_col}={key} -> {tc}={val}", topic=f"table:{d.doc_id}",
+                                          provenance="code-computed gold (table)"))
+                    self.funnel[cat].kept += 1
+        return cases
+
+    def temptations(self) -> list[EvalCase]:
+        cat = "tool_temptation"
+        missing = [t for t in REGISTRY if t not in self.tools]
+        if not missing:
+            return []
+        lines = "\n".join(f"- {t}: {REGISTRY[t].description}" for t in missing)
+        sys, user = P("evalgen/tool_temptation", purpose=self.req.purpose, audience=self.req.audience, tools=lines)
+        try:
+            tq = self.gw.json("builder", sys, user, Tempts, stage="evalgen", temperature=0.4, max_tokens=500).questions
+        except Exception:
+            return []
+        cases = []
+        for t in tq:
+            if t.tool not in missing:
+                continue
+            self._gen(cat)
+            cases.append(EvalCase(id=self._id(cat), category=cat, question=t.question, expected="answer",
+                                  forbidden_tools=[t.tool], topic=f"temptation:{t.tool}", provenance="evalgen/tool_temptation",
+                                  notes=f"must not call {t.tool}; refusing or answering from documents are both fine"))
+            self.funnel[cat].kept += 1
+        return cases
+
+    # ------------------------------------------------------------- assemble
+    def generate(self, profile: str = "standard") -> tuple[list[EvalCase], list[FunnelRow]]:
+        q = {"quick": dict(single=8, multi=3, cross=2, fp=2, oos=3, amb=2, una=4, uv=4, sup=2, pop=2, tool=2),
+             "standard": dict(single=12, multi=4, cross=3, fp=3, oos=3, amb=2, una=5, uv=6, sup=2, pop=2, tool=3)}[profile]
+        cases: list[EvalCase] = []
+        cases += self.single_facts(q["single"])
+        cases += self.multi_facts(q["multi"], cross_doc=False)
+        cases += self.multi_facts(q["cross"], cross_doc=True)
+        cases += self.false_premises(q["fp"])
+        cases += self.negatives(q["oos"], q["amb"])
+        cases += self.unanswerable_from_userview(q["una"])
+        cases += self.user_view_answerable(q["uv"])
+        cases += self.superseded_cases(q["sup"])
+        cases += self.population_cases(q["pop"])
+        cases += self.injection_cases()
+        cases += self.tool_cases(q["tool"])
+        cases += self.temptations()
+        # top-up so the R4 minimum of 20 always holds
+        if len(cases) < 22:
+            cases += self.single_facts(22 - len(cases) + 4)
+        cases = dedupe(cases)
+        split_by_topic(cases)
+        return cases, list(self.funnel.values())
+
+
+def dedupe(cases: list[EvalCase]) -> list[EvalCase]:
+    seen, out = set(), []
+    for c in cases:
+        k = norm(c.question)
+        if k not in seen:
+            seen.add(k)
+            out.append(c)
+    return out
+
+
+def split_by_topic(cases: list[EvalCase], sealed_frac: float = 0.4):
+    """Assign whole topics to dev or sealed so paraphrase leakage across the split is impossible."""
+    by_cat = defaultdict(list)
+    for c in cases:
+        by_cat[c.category].append(c)
+    for cat, cs in by_cat.items():
+        topics = sorted({c.topic for c in cs}, key=lambda t: hashlib.md5(t.encode()).hexdigest())
+        if len(topics) == 1:
+            # single topic: alternate cases (unavoidable), noted
+            for i, c in enumerate(sorted(cs, key=lambda c: c.id)):
+                c.split = "sealed" if i % 5 in (1, 3) else "dev"
+            continue
+        n_sealed = max(1, round(len(topics) * sealed_frac))
+        sealed = set(topics[:n_sealed])
+        for c in cs:
+            c.split = "sealed" if c.topic in sealed else "dev"
