@@ -206,6 +206,9 @@ def build(brief_path: Path, docs: Path, out: Path, *, unattended: bool = False, 
         run.p("05_evals").mkdir(exist_ok=True)
         run.write("05_evals/cases.jsonl", "\n".join(c.model_dump_json() for c in cases))
         run.write("05_evals/funnel.json", funnel)
+        from .evals.oracle import oracle_md
+
+        run.write("policy_oracle.md", oracle_md(getattr(gen, "oracle_tables", [])))
     by_cat = {}
     for c in cases:
         by_cat[c.category] = by_cat.get(c.category, 0) + 1

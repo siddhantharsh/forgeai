@@ -362,8 +362,8 @@
     "question": "How do I handle a situation where a crew member is injured on board?",
     "passed": true,
     "status": "refusal",
-    "refusal_type": "out_of_domain",
-    "answer": "This question is not related to managing ship spare parts.",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't find this in the documents I have.",
     "claims": [],
     "failed_checks": [],
     "hint": "",
@@ -699,7 +699,9 @@
         "chunk_id": "CATALOR-036"
       }
     ],
-    "failed_checks": [],
+    "failed_checks": [
+      "required_tool: csv_lookup not called"
+    ],
     "hint": "",
     "retrieved": [
       "CATALOR-036",
@@ -716,7 +718,7 @@
     "split": "sealed",
     "category": "tool_lookup",
     "question": "For item 610502, what is the std lead time days?",
-    "passed": false,
+    "passed": true,
     "status": "answer",
     "refusal_type": null,
     "answer": "6",
@@ -727,9 +729,9 @@
       }
     ],
     "failed_checks": [
-      "key_facts: missing: std_lead_time_days"
+      "required_tool: csv_lookup not called"
     ],
-    "hint": "prompt_defect",
+    "hint": "",
     "retrieved": [
       "CATALOR-009",
       "HPLN-03",

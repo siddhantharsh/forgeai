@@ -92,7 +92,8 @@ retrieval:
   recency_precedence: true
   applicability_mode: 'off'
   applicability: {}
-  min_top_sim: 0.0
+  min_top_sim: 0.7096
+  gate_ignores_lexical: false
 tools:
 - name: csv_lookup
   reason: structured tables present; exact codes and filters are queries, not retrievals
@@ -122,3 +123,4 @@ superseded: {}
 corpus_path: demos/ship_spares/docs
 corpus_hash: 4ab6241446c293cd
 model_role: agent
+runtime_guards: true

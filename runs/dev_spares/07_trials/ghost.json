@@ -1,0 +1,123 @@
+{
+  "rows": [
+    {
+      "case": "SING-001",
+      "question": "I'm planning to make a purchase, how long do I have to accept the quote?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The time to accept a quote is not specified in the provided passages. The standard lead time for each supplier is listed, but not the time to accept a quote.",
+      "conf_full": 0.732,
+      "conf_ghost": 0.65
+    },
+    {
+      "case": "SING-002",
+      "question": "How much does a gasket sheet non-asbestos 1.5mm, sheet 1500x1500 cost?",
+      "removed": [
+        "harbourline-price-list-nov2026"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "42.00 USD",
+      "conf_full": 0.817,
+      "conf_ghost": 0.817
+    },
+    {
+      "case": "SING-003",
+      "question": "What is the handling fee for orders below USD 300?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The handling fee for orders below USD 300 is not specified in the provided passages.",
+      "conf_full": 0.753,
+      "conf_ghost": 0.753
+    },
+    {
+      "case": "SING-004",
+      "question": "If I ship something to Mumbai, how long will it take extra?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "I'm not able to determine the extra time it will take to ship something to Mumbai as the passages do not provide this information.",
+      "conf_full": 0.768,
+      "conf_ghost": 0.768
+    },
+    {
+      "case": "SING-005",
+      "question": "How long does standard delivery take?",
+      "removed": [
+        "harbourline-price-list-nov2026"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "12 days",
+      "conf_full": 0.71,
+      "conf_ghost": 0.685
+    },
+    {
+      "case": "SING-006",
+      "question": "What is the volume discount for orders above $5,000?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The passages do not contain information about volume discounts for orders above $5,000.",
+      "conf_full": 0.719,
+      "conf_ghost": 0.656
+    },
+    {
+      "case": "SING-007",
+      "question": "What is the minimum order value per delivery?",
+      "removed": [
+        "harbourline-price-list-nov2026"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "USD 5,000",
+      "conf_full": 0.792,
+      "conf_ghost": 0.708
+    },
+    {
+      "case": "SING-008",
+      "question": "What date is the quotation valid from?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The quotation validity date is not specified in the provided passages.",
+      "conf_full": 0.804,
+      "conf_ghost": 0.603
+    }
+  ],
+  "threshold": 0.7096,
+  "retained_answerable": [
+    8,
+    8
+  ],
+  "ghost_passed_gate": [
+    3,
+    8
+  ],
+  "ghost_leak_bound": 0.7108,
+  "abstained": [
+    5,
+    8
+  ],
+  "adopted": true
+}

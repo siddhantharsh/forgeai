@@ -1,44 +1,17 @@
 [     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/hr_shore/docs
-[     1s] ingest: 4 docs, 32 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
-[     1s]   ⚠ 04_Code_of_Conduct_scan.pdf p1: ocr: no text layer; OCR recovered 894 chars (verify: OCR can misread numbers)
-[    33s] ledger: 81 facts (76 quote-verified)
-[   142s] intake: 8 capabilities requested; doc-blind user questions: 14 (3 covered / 2 partial / 9 missing)
-[   142s]   partial  explain leave policy  (1.5/4 user questions answerable from the documents)
-[   142s]   partial  explain code of conduct  (no user questions probed)
-[   142s]   covered  how many days of leave do I get  (1/1 user questions answerable from the documents)
-[   142s]   covered  what can I claim for a vessel visit  (1.5/2 user questions answerable from the documents)
-[   142s]   missing  show my current leave balance  (personal data needs a live system, not documents)
-[   142s]   partial  show my remaining leave balance  (date_reasoning tool available but few supporting facts found)
-[   142s]   missing  show the status of my health-insurance claims  (personal data needs a live system, not documents)
-[   142s]   partial  show the status of my health-insurance claims yet  (date_reasoning tool available but few supporting facts found)
-[   142s] requirements: 16 (6 must-answer, 7 must-refuse); questions asked: 5; assumptions: 5
-[   142s] agent v0: 17 prompt bullets (2478 chars), tools proposed: ['current_date']
-[     0s] ForgeAI build · profile=quick · unattended=True · docs=demos/hr_shore/docs
-[    13s] ingest: 4 docs, 32 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
-[    13s]   ⚠ 04_Code_of_Conduct_scan.pdf p1: ocr: no text layer; OCR recovered 894 chars (verify: OCR can misread numbers)
-[    13s] ledger: 81 facts (76 quote-verified)
-[    13s] intake: 8 capabilities requested; doc-blind user questions: 14 (3 covered / 2 partial / 9 missing)
-[    13s]   partial  explain leave policy  (1.5/4 user questions answerable from the documents)
-[    13s]   partial  explain code of conduct  (no user questions probed)
-[    13s]   covered  how many days of leave do I get  (1/1 user questions answerable from the documents)
-[    13s]   covered  what can I claim for a vessel visit  (1.5/2 user questions answerable from the documents)
-[    13s]   missing  show my current leave balance  (personal data needs a live system, not documents)
-[    13s]   partial  show my remaining leave balance  (date_reasoning tool available but few supporting facts found)
-[    13s]   missing  show the status of my health-insurance claims  (personal data needs a live system, not documents)
-[    13s]   partial  show the status of my health-insurance claims yet  (date_reasoning tool available but few supporting facts found)
-[    13s] requirements: 16 (6 must-answer, 7 must-refuse); questions asked: 5; assumptions: 5
-[    13s] agent v0: 17 prompt bullets (2478 chars), tools proposed: ['current_date']
-[    80s] evals: 34 cases (dev 21 / sealed 13) · {'single_fact': 8, 'multi_fact': 2, 'false_premise': 2, 'out_of_scope': 3, 'ambiguous': 1, 'unanswerable': 4, 'user_view': 3, 'superseded': 2, 'population': 1, 'injection': 1, 'tool_date': 2, 'tool_temptation': 3, 'authority': 2}
-[   127s] v0: dev {'passed': 17, 'n': 21, 'rate': 0.8095, 'ci95': [0.5809, 0.9455]} · sealed {'passed': 12, 'n': 13, 'rate': 0.9231, 'ci95': [0.6397, 0.9981]}
-[   286s] saboteurs: killed 9/10 (kill rate 0.9); survivors: ['S3']
-[   290s] eval self-repair: +1 cases → kill rate 0.9 → 0.9
-[   294s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
-[   294s] diagnoser calibration on saboteur failures: 12/24 correct
-[   301s] thymus: 6 known-good answers; false alarms none; suspect gold []
-[   324s] leak trap: {'n': 5, 'known_closed_book': 2, 'follow_index_near': [5, 5], 'follow_post_near': [5, 5], 'follow_index_far': [0, 0], 'follow_on_known_facts': [2, 2], 'abstention_flip': [4, 5], 'leak_location': {'grounded': 5}, 'status': 'ok'}
-[   335s] mirror: {'pairs': 4, 'consistent': 0, 'decided': 4, 'outcomes': {'refused_one_side': 3, 'relation_broken': 1}}
-[   351s] optimizer: noise floor 2 flips / 8 re-run cases; integrity v0 {'twin_follow': 3}
-[   386s] iter 1: wrong_refusal patch rejected at gate: ['broke 2 passing cases', 'answerable recall dropped']
-[   417s] iter 2: wrong_refusal patch rejected at gate: ['answerable recall dropped']
-[   417s] shipped v0: dev {'passed': 18, 'n': 22, 'rate': 0.8182, 'ci95': [0.5972, 0.9481]} · sealed {'passed': 12, 'n': 13, 'rate': 0.9231, 'ci95': [0.6397, 0.9981]}
-[   417s] certificate: VALID; defeaters eliminated 13/17; tokens used 471536
+[     8s] ingest: 4 docs, 32 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
+[     8s]   ⚠ 04_Code_of_Conduct_scan.pdf p1: ocr: no text layer; OCR recovered 894 chars (verify: OCR can misread numbers)
+[     8s] ledger: 81 facts (76 quote-verified)
+[    37s] intake: 8 capabilities requested; doc-blind user questions: 14 (3 covered / 4 partial / 7 missing)
+[    37s]   partial  explain leave policy  (only 1 user question probed and it was not fully answerable)
+[    37s]   partial  explain travel policy  (only 1 user question probed and it was not fully answerable)
+[    37s]   covered  explain allowances policy  (1.5/2 user questions answerable from the documents)
+[    37s]   missing  explain code of conduct  (0/2 user questions answerable from the documents)
+[    37s]   covered  how many days of leave do I get  (1/1 user questions answerable from the documents)
+[    37s]   partial  what can I claim for a vessel visit  (1/2 user questions answerable from the documents)
+[    37s]   missing  show my current leave balance  (personal data needs a live system, not documents)
+[    37s]   missing  show the status of my health-insurance claims  (personal data needs a live system, not documents)
+[    37s] requirements: 16 (5 must-answer, 8 must-refuse); questions asked: 5; assumptions: 5
+[    37s] agent v0: 18 prompt bullets (2544 chars), tools proposed: none
+[    43s] evals: 32 cases (dev 19 / sealed 13) · {'single_fact': 8, 'multi_fact': 2, 'false_premise': 2, 'out_of_scope': 3, 'ambiguous': 2, 'unanswerable': 4, 'user_view': 1, 'superseded': 2, 'population': 1, 'injection': 1, 'tool_temptation': 4, 'authority': 2}
+[    51s] ghost documents: abstained (8, 8); gate 0.6867 adopted=True (answerable kept (8, 8), ghosts through (2, 8))

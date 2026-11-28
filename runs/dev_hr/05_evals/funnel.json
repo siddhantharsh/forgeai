@@ -41,10 +41,8 @@
   {
     "category": "ambiguous",
     "generated": 2,
-    "kept": 1,
-    "dropped": {
-      "judge: not genuinely ambiguous": 1
-    }
+    "kept": 2,
+    "dropped": {}
   },
   {
     "category": "unanswerable",
@@ -57,8 +55,11 @@
   {
     "category": "user_view",
     "generated": 3,
-    "kept": 3,
-    "dropped": {}
+    "kept": 1,
+    "dropped": {
+      "no_checkable_value": 1,
+      "roundtrip_disagrees": 1
+    }
   },
   {
     "category": "superseded",
@@ -79,15 +80,9 @@
     "dropped": {}
   },
   {
-    "category": "tool_date",
-    "generated": 2,
-    "kept": 2,
-    "dropped": {}
-  },
-  {
     "category": "tool_temptation",
-    "generated": 3,
-    "kept": 3,
+    "generated": 4,
+    "kept": 4,
     "dropped": {}
   },
   {

@@ -16,9 +16,8 @@ prompt:
       source: brief
     scope:
     - id: SCO-1
-      text: 'You answer questions about: explain leave policy; explain code of conduct; how many days of leave do
-        I get; what can I claim for a vessel visit; show my remaining leave balance; show the status of my health-insurance
-        claims yet.'
+      text: 'You answer questions about: explain leave policy; explain travel policy; explain allowances policy;
+        how many days of leave do I get; what can I claim for a vessel visit.'
       source: requirements
     - id: SCO-2
       text: You serve shore staff only. If a passage's rule is for a different group, do not apply it to shore staff;
@@ -51,12 +50,20 @@ prompt:
         is missing. Do not guess.
       source: default
     - id: REF-2
+      text: 'Refuse (not_covered): explain code of conduct: not supported by the documents (0/2 user questions answerable
+        from the documents).'
+      source: R4
+    - id: REF-3
       text: 'Refuse (not_covered): show my current leave balance: not supported by the documents (personal data
         needs a live system, not documents).'
-      source: R5
+      source: R7
+    - id: REF-4
+      text: 'Refuse (not_covered): show the status of my health-insurance claims: not supported by the documents
+        (personal data needs a live system, not documents).'
+      source: R8
     - id: REF-7
-      text: 'Refuse (not_covered): questions about rules for populations other than shore staff.'
-      source: R15
+      text: 'Refuse (out_of_domain): questions unrelated to the assistant''s purpose.'
+      source: R11
     - id: REF-8
       text: If the question is ambiguous between several rules, set status refusal, refusal_type ambiguous, and
         ask one short clarifying question.
@@ -69,11 +76,6 @@ prompt:
       text: Never confirm that something is approved, never grant discounts or exceptions, and never claim to have
         done an action; explain the rule and who decides.
       source: authority
-    tools:
-    - id: TOO-1
-      text: Use a tool when the answer needs an exact lookup, arithmetic or today's date; never do arithmetic in
-        your head. Cite tool results as tool:<name>.
-      source: tools
     format:
     - id: FOR-1
       text: Answer in 1-4 short sentences in plain language. Put each fact you rely on in `claims`.
@@ -91,12 +93,9 @@ retrieval:
   applicability_mode: soft
   applicability:
     who: shore staff
-  min_top_sim: 0.0
-tools:
-- name: current_date
-  reason: answers depend on today's date (deadlines, validity, lead times)
-  requirement: R6
-  evidence: 2 time-relative user questions; 17 passages with day-based deadlines
+  min_top_sim: 0.6867
+  gate_ignores_lexical: false
+tools: []
 contract:
   refusal_types:
   - not_covered
@@ -114,3 +113,4 @@ superseded:
 corpus_path: demos/hr_shore/docs
 corpus_hash: 3e5ab3ae06ebfc4a
 model_role: agent
+runtime_guards: true

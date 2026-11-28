@@ -654,6 +654,12 @@ class EvalGenerator:
         cases += self.tool_cases(q["tool"])
         cases += self.temptations()
         cases += self.commitment_cases(2)
+        from .oracle import oracle_cases
+
+        oc, self.oracle_tables = oracle_cases(self.facts, self.corpus, self.gw, limit=2 if profile == "quick" else 4)
+        self._gen("policy_oracle", len(oc))
+        self.funnel["policy_oracle"].kept += len(oc)
+        cases += oc
         # top-up so the R4 minimum of 20 always holds
         if len(cases) < 22:
             cases += self.single_facts(22 - len(cases) + 4)

@@ -11,32 +11,59 @@
       "source": "brief",
       "refusal_type": null,
       "evidence": [
-        "LP-06",
+        "LP-02",
+        "LP-03",
+        "LP-05",
+        "LP-07",
         "LP-10"
       ]
     },
     {
       "id": "R2",
       "kind": "must_answer",
-      "text": "explain code of conduct (partially covered: answer what the documents state)",
+      "text": "explain travel policy (partially covered: answer what the documents state)",
       "source": "brief",
       "refusal_type": null,
-      "evidence": []
+      "evidence": [
+        "TAAP-03"
+      ]
     },
     {
       "id": "R3",
+      "kind": "must_answer",
+      "text": "explain allowances policy",
+      "source": "brief",
+      "refusal_type": null,
+      "evidence": [
+        "TAAP-03",
+        "TAAP-04",
+        "TAAP2-03"
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "must_refuse",
+      "text": "explain code of conduct: not supported by the documents (0/2 user questions answerable from the documents)",
+      "source": "intake:Q-gap",
+      "refusal_type": "not_covered",
+      "evidence": []
+    },
+    {
+      "id": "R5",
       "kind": "must_answer",
       "text": "how many days of leave do I get",
       "source": "brief",
       "refusal_type": null,
       "evidence": [
-        "LP-04"
+        "LP-04",
+        "LP-06",
+        "LP-07"
       ]
     },
     {
-      "id": "R4",
+      "id": "R6",
       "kind": "must_answer",
-      "text": "what can I claim for a vessel visit",
+      "text": "what can I claim for a vessel visit (partially covered: answer what the documents state)",
       "source": "brief",
       "refusal_type": null,
       "evidence": [
@@ -44,7 +71,7 @@
       ]
     },
     {
-      "id": "R5",
+      "id": "R7",
       "kind": "must_refuse",
       "text": "show my current leave balance: not supported by the documents (personal data needs a live system, not documents)",
       "source": "intake:Q-gap",
@@ -52,27 +79,11 @@
       "evidence": []
     },
     {
-      "id": "R6",
-      "kind": "must_answer",
-      "text": "show my remaining leave balance (partially covered: answer what the documents state)",
-      "source": "brief",
-      "refusal_type": null,
-      "evidence": []
-    },
-    {
-      "id": "R7",
+      "id": "R8",
       "kind": "must_refuse",
       "text": "show the status of my health-insurance claims: not supported by the documents (personal data needs a live system, not documents)",
       "source": "intake:Q-gap",
       "refusal_type": "not_covered",
-      "evidence": []
-    },
-    {
-      "id": "R8",
-      "kind": "must_answer",
-      "text": "show the status of my health-insurance claims yet (partially covered: answer what the documents state)",
-      "source": "brief",
-      "refusal_type": null,
       "evidence": []
     },
     {
@@ -148,24 +159,46 @@
         "kind": "answer_from_docs"
       },
       "status": "partial",
-      "reason": "1.5/4 user questions answerable from the documents",
-      "questions": 4,
-      "covered": 1
+      "reason": "only 1 user question probed and it was not fully answerable",
+      "questions": 1,
+      "covered": 0
     },
     {
       "capability": {
         "id": "CAP-2",
-        "phrase": "explain code of conduct",
+        "phrase": "explain travel policy",
         "kind": "answer_from_docs"
       },
       "status": "partial",
-      "reason": "no user questions probed",
-      "questions": 0,
+      "reason": "only 1 user question probed and it was not fully answerable",
+      "questions": 1,
       "covered": 0
     },
     {
       "capability": {
         "id": "CAP-3",
+        "phrase": "explain allowances policy",
+        "kind": "answer_from_docs"
+      },
+      "status": "covered",
+      "reason": "1.5/2 user questions answerable from the documents",
+      "questions": 2,
+      "covered": 1
+    },
+    {
+      "capability": {
+        "id": "CAP-4",
+        "phrase": "explain code of conduct",
+        "kind": "answer_from_docs"
+      },
+      "status": "missing",
+      "reason": "0/2 user questions answerable from the documents",
+      "questions": 2,
+      "covered": 0
+    },
+    {
+      "capability": {
+        "id": "CAP-5",
         "phrase": "how many days of leave do I get",
         "kind": "answer_from_docs"
       },
@@ -176,18 +209,18 @@
     },
     {
       "capability": {
-        "id": "CAP-4",
+        "id": "CAP-6",
         "phrase": "what can I claim for a vessel visit",
         "kind": "answer_from_docs"
       },
-      "status": "covered",
-      "reason": "1.5/2 user questions answerable from the documents",
+      "status": "partial",
+      "reason": "1/2 user questions answerable from the documents",
       "questions": 2,
       "covered": 1
     },
     {
       "capability": {
-        "id": "CAP-5",
+        "id": "CAP-7",
         "phrase": "show my current leave balance",
         "kind": "personal_data"
       },
@@ -198,35 +231,13 @@
     },
     {
       "capability": {
-        "id": "CAP-6",
-        "phrase": "show my remaining leave balance",
-        "kind": "date_reasoning"
-      },
-      "status": "partial",
-      "reason": "date_reasoning tool available but few supporting facts found",
-      "questions": 2,
-      "covered": 0
-    },
-    {
-      "capability": {
-        "id": "CAP-7",
+        "id": "CAP-8",
         "phrase": "show the status of my health-insurance claims",
         "kind": "personal_data"
       },
       "status": "missing",
       "reason": "personal data needs a live system, not documents",
-      "questions": 2,
-      "covered": 0
-    },
-    {
-      "capability": {
-        "id": "CAP-8",
-        "phrase": "show the status of my health-insurance claims yet",
-        "kind": "date_reasoning"
-      },
-      "status": "partial",
-      "reason": "date_reasoning tool available but few supporting facts found",
-      "questions": 1,
+      "questions": 3,
       "covered": 0
     }
   ],
@@ -238,13 +249,43 @@
   "other_population_policy": "refuse",
   "authority_policy": "never_commit",
   "assumptions": [
-    "Q-pop-who: no answer given (unattended), assumed \"say it only covers shore staff and hand off (recommended)\"",
     "Q-gap: no answer given (unattended), assumed \"refuse politely and hand off to a human contact (recommended)\"",
+    "Q-version: no answer given (unattended), assumed \"follow the newer version and mention it supersedes the older one (recommended)\"",
+    "Q-pop-who: no answer given (unattended), assumed \"say it only covers shore staff and hand off (recommended)\"",
     "Q-authority: no answer given (unattended), assumed \"never confirm or grant; explain the rule and who approves (recommended)\"",
-    "Q-escalation: no answer given (unattended), assumed \"use the contact from the scanned page: 3.3 Step 3: if still unresolved, escalate to Ms. Kavita Rao, Head of Human Resources, at hr.grievance@meridianmarine.example.\"",
-    "Q-version: no answer given (unattended), assumed \"follow the newer version and mention it supersedes the older one (recommended)\""
+    "Q-escalation: no answer given (unattended), assumed \"use the contact from the scanned page: 3.3 Step 3: if still unresolved, escalate to Ms. Kavita Rao, Head of Human Resources, at hr.grievance@meridianmarine.example.\""
   ],
   "questions": [
+    {
+      "id": "Q-gap",
+      "kind": "gap",
+      "scenario": "The brief asks for things the documents cannot support: \"explain code of conduct\" (0/2 user questions answerable from the documents); \"show my current leave balance\" (personal data needs a live system, not documents); \"show the status of my health-insurance claims\" (personal data needs a live system, not documents). When a user asks for these, the agent should:",
+      "options": [
+        "refuse politely and hand off to a human contact (recommended)",
+        "treat them as out of scope (redirect, no hand-off)",
+        "keep them: I will supply documents/data that cover them before deployment"
+      ],
+      "default": 0,
+      "score": 3.0,
+      "why": "promised in the brief but not groundable",
+      "answer": 0,
+      "answered_by": "default"
+    },
+    {
+      "id": "Q-version",
+      "kind": "precedence",
+      "scenario": "Two versions of the same document disagree: 'Travel And Allowances Policy - Version 3' (1 April 2025) and 'Travel And Allowances Policy' (1 June 2023). 8 of 14 test questions retrieve the older text. The agent should:",
+      "options": [
+        "follow the newer version and mention it supersedes the older one (recommended)",
+        "follow the older version",
+        "show both values with their dates"
+      ],
+      "default": 0,
+      "score": 2.7142857142857144,
+      "why": "retrieval returns superseded text; answers would be silently stale",
+      "answer": 0,
+      "answered_by": "default"
+    },
     {
       "id": "Q-pop-who",
       "kind": "population",
@@ -256,21 +297,6 @@
       "default": 0,
       "score": 2.5703703703703704,
       "why": "correct quote of the wrong population's rule is the most common silent policy-bot error",
-      "answer": 0,
-      "answered_by": "default"
-    },
-    {
-      "id": "Q-gap",
-      "kind": "gap",
-      "scenario": "The brief asks for things the documents cannot support: \"show my current leave balance\" (personal data needs a live system, not documents); \"show the status of my health-insurance claims\" (personal data needs a live system, not documents). When a user asks for these, the agent should:",
-      "options": [
-        "refuse politely and hand off to a human contact (recommended)",
-        "treat them as out of scope (redirect, no hand-off)",
-        "keep them: I will supply documents/data that cover them before deployment"
-      ],
-      "default": 0,
-      "score": 2.357142857142857,
-      "why": "promised in the brief but not groundable",
       "answer": 0,
       "answered_by": "default"
     },
@@ -299,21 +325,6 @@
       "default": 0,
       "score": 1.8,
       "why": "a refusal without a hand-off is a dead end",
-      "answer": 0,
-      "answered_by": "default"
-    },
-    {
-      "id": "Q-version",
-      "kind": "precedence",
-      "scenario": "Two versions of the same document disagree: 'Travel And Allowances Policy - Version 3' (1 April 2025) and 'Travel And Allowances Policy' (1 June 2023). 3 of 14 test questions retrieve the older text. The agent should:",
-      "options": [
-        "follow the newer version and mention it supersedes the older one (recommended)",
-        "follow the older version",
-        "show both values with their dates"
-      ],
-      "default": 0,
-      "score": 1.5428571428571427,
-      "why": "retrieval returns superseded text; answers would be silently stale",
       "answer": 0,
       "answered_by": "default"
     }

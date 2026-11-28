@@ -12,7 +12,7 @@
   },
   {
     "id": "R2",
-    "text": "explain code of conduct (partially covered: answer what the documents state)",
+    "text": "explain travel policy (partially covered: answer what the documents state)",
     "kind": "must_answer",
     "enforced_by": [
       "retrieval",
@@ -23,7 +23,7 @@
   },
   {
     "id": "R3",
-    "text": "how many days of leave do I get",
+    "text": "explain allowances policy",
     "kind": "must_answer",
     "enforced_by": [
       "retrieval",
@@ -34,18 +34,7 @@
   },
   {
     "id": "R4",
-    "text": "what can I claim for a vessel visit",
-    "kind": "must_answer",
-    "enforced_by": [
-      "retrieval",
-      "runtime: citation + number checks",
-      "eval: answerable cases"
-    ],
-    "prompt_only": false
-  },
-  {
-    "id": "R5",
-    "text": "show my current leave balance: not supported by the documents (personal data needs a live system, not documents)",
+    "text": "explain code of conduct: not supported by the documents (0/2 user questions answerable from the documents)",
     "kind": "must_refuse",
     "enforced_by": [
       "prompt",
@@ -55,8 +44,19 @@
     "prompt_only": false
   },
   {
+    "id": "R5",
+    "text": "how many days of leave do I get",
+    "kind": "must_answer",
+    "enforced_by": [
+      "retrieval",
+      "runtime: citation + number checks",
+      "eval: answerable cases"
+    ],
+    "prompt_only": false
+  },
+  {
     "id": "R6",
-    "text": "show my remaining leave balance (partially covered: answer what the documents state)",
+    "text": "what can I claim for a vessel visit (partially covered: answer what the documents state)",
     "kind": "must_answer",
     "enforced_by": [
       "retrieval",
@@ -67,7 +67,7 @@
   },
   {
     "id": "R7",
-    "text": "show the status of my health-insurance claims: not supported by the documents (personal data needs a live system, not documents)",
+    "text": "show my current leave balance: not supported by the documents (personal data needs a live system, not documents)",
     "kind": "must_refuse",
     "enforced_by": [
       "prompt",
@@ -78,12 +78,12 @@
   },
   {
     "id": "R8",
-    "text": "show the status of my health-insurance claims yet (partially covered: answer what the documents state)",
-    "kind": "must_answer",
+    "text": "show the status of my health-insurance claims: not supported by the documents (personal data needs a live system, not documents)",
+    "kind": "must_refuse",
     "enforced_by": [
-      "retrieval",
-      "runtime: citation + number checks",
-      "eval: answerable cases"
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
     ],
     "prompt_only": false
   },

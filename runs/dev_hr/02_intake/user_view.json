@@ -1,138 +1,149 @@
 [
   {
-    "question": "I'm a shore staff in Mumbai, how many days of paid holiday do I get in a year?",
+    "question": "Hi, I'm new to the company. Can you explain everything about leave policy?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "partial",
+    "chunk_ids": [
+      "LP-02",
+      "LP-03",
+      "LP-05",
+      "LP-07",
+      "LP-10"
+    ],
+    "answer": "The leave policy for Meridian Marine Services Pvt. Ltd. applies to shore staff (permanent employees in Mumbai and Chennai) and sea staff (seafarers). The leave year runs from 1 January to 31 December. Shore staff receive 6 days of casual leave per year (taken in blocks of max 2 days, cannot be combined with annual leave) and 3 days of paid marriage leave once after probation. Regarding annual leave, employees with 24 months of service can encash up to 5 days of unused leave per year (processed in March), and upon resignation, up to 30 days of unused annual leave is paid out.",
+    "missing_info": "The passages do not provide full details on all types of leave (e.g., specific details on the amount of Annual Leave entitlement itself, only encashment and resignation rules are provided) or the full scope of Section 10 for sea staff."
+  },
+  {
+    "question": "how many days i leave i get per year",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "covered",
+    "chunk_ids": [
+      "LP-04",
+      "LP-06",
+      "LP-07"
+    ],
+    "answer": "Shore staff get 21 working days of annual leave, 6 days of casual leave, and 12 days of paid sick leave per leave year.",
+    "missing_info": ""
+  },
+  {
+    "question": "I'm planning a trip to Delhi for my sister's wedding. Can you tell me about travel reimbursement?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "partial",
+    "chunk_ids": [
+      "TAAP-03"
+    ],
+    "answer": "For Tier 1 cities like Delhi, the daily allowance is INR 2,500 per day.",
+    "missing_info": "The documents do not specify if personal trips (like a sister's wedding) are eligible for reimbursement; the policy appears to apply to business travel. Additionally, specific rules for personal travel reimbursement are not provided."
+  },
+  {
+    "question": "Is it true we get a food allowance?",
     "style": "plain",
     "capability_id": "CAP-3",
     "verdict": "covered",
     "chunk_ids": [
-      "LP-04"
+      "TAAP-03",
+      "TAAP2-03"
     ],
-    "answer": "21 working days",
+    "answer": "Yes, the daily allowance covers meals and local incidental expenses.",
     "missing_info": ""
   },
   {
-    "question": "I'm planning a trip to see my family, what kind of leave can I apply for?",
+    "question": "I'm not sure what to do. Can you send me the code of conduct document?",
     "style": "plain",
-    "capability_id": "CAP-1",
+    "capability_id": "CAP-4",
     "verdict": "missing",
     "chunk_ids": [],
     "answer": "",
-    "missing_info": "The provided passages do not contain information about leave types specifically for visiting family (e.g., personal leave, compassionate leave, or specific family visit leave). They only cover Casual Leave, Parental Leave, and general policy scope."
+    "missing_info": "The user is asking for the document itself, but the provided passages only contain excerpts/titles of the document, not the full document or a link to download it."
   },
   {
-    "question": "what is the company policy on vessel visits?",
-    "style": "plain",
-    "capability_id": "CAP-4",
-    "verdict": "covered",
-    "chunk_ids": [
-      "TAAP-04"
-    ],
-    "answer": "Shore staff traveling to a vessel for a superintendence visit, audit, or crew change receive a rotation allowance of INR 4,500 per vessel visit, paid in addition to the daily allowance. This allowance is not payable for visits to vessels berthed in the employee's home city.",
-    "missing_info": ""
-  },
-  {
-    "question": "do u know how shore staff in chennai can claim for a vessel visit?",
+    "question": "What happens if I violate the code of conduct?",
     "style": "vague",
     "capability_id": "CAP-4",
-    "verdict": "partial",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "The provided documents do not state the consequences or specific actions that occur if the code of conduct is violated.",
+    "missing_info": "The passages do not specify the disciplinary actions or consequences for violating the code of conduct."
+  },
+  {
+    "question": "I went on a vessel visit last month and claimed for food. But my manager sent it back. What can I do?",
+    "style": "situational",
+    "capability_id": "CAP-6",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided documents do not contain information regarding the procedure to follow if a manager rejects an expense claim for food."
+  },
+  {
+    "question": "How much does a domestic vessel visit cost?",
+    "style": "vague",
+    "capability_id": "CAP-6",
+    "verdict": "covered",
     "chunk_ids": [
       "TAAP-04"
     ],
     "answer": "Shore staff who travel to a vessel for a superintendence visit, audit or crew change receive a rotation allowance of INR 4,500 per vessel visit.",
-    "missing_info": "The specific process or method for claiming the allowance (e.g., forms, approval steps) is not described, only the entitlement amount and conditions."
-  },
-  {
-    "question": "can u pls check my leave balance?",
-    "style": "plain",
-    "capability_id": "CAP-5",
-    "verdict": "missing",
-    "chunk_ids": [],
-    "answer": "",
-    "missing_info": "The user's specific leave balance data is not present in the provided policy passages."
-  },
-  {
-    "question": "what is the process for applying for a medical certificate?",
-    "style": "situational",
-    "capability_id": "CAP-1",
-    "verdict": "partial",
-    "chunk_ids": [
-      "LP-06"
-    ],
-    "answer": "A medical certificate from a registered medical practitioner is required for sick leave of more than 2 consecutive days.",
-    "missing_info": "The specific process or steps for applying for or obtaining the medical certificate (e.g., submission method, specific forms, or who to contact) is not described, only the requirement for its existence."
-  },
-  {
-    "question": "I'm trying to plan my vacation, can you tell me how many days I have left for annual leave?",
-    "style": "vague",
-    "capability_id": "CAP-6",
-    "verdict": "missing",
-    "chunk_ids": [],
-    "answer": "",
-    "missing_info": "The user's specific remaining annual leave balance."
-  },
-  {
-    "question": "what's the company policy on marriage leave?",
-    "style": "plain",
-    "capability_id": "CAP-1",
-    "verdict": "covered",
-    "chunk_ids": [
-      "LP-10"
-    ],
-    "answer": "Shore staff who have completed probation are entitled to 3 days of paid marriage leave once during their employment with the Company.",
     "missing_info": ""
   },
   {
-    "question": "I need to know how many days of leave I have left in this quarter",
-    "style": "vague",
-    "capability_id": "CAP-6",
-    "verdict": "missing",
-    "chunk_ids": [],
-    "answer": "",
-    "missing_info": "The specific number of days of leave remaining for the user in the current quarter is not provided in the text; the text only defines accrual rates and leave year boundaries."
-  },
-  {
-    "question": "can u pls show me my leave balance for this year?",
-    "style": "multi",
-    "capability_id": "CAP-5",
-    "verdict": "missing",
-    "chunk_ids": [],
-    "answer": "",
-    "missing_info": "The user's specific leave balance for the current year."
-  },
-  {
-    "question": "how do i get a medical certificate for my family member?",
-    "style": "situational",
-    "capability_id": "CAP-1",
-    "verdict": "missing",
-    "chunk_ids": [],
-    "answer": "",
-    "missing_info": "The provided passages do not contain information on how to obtain a medical certificate for a family member; they only mention the requirement for a medical certificate for the employee's own sick leave."
-  },
-  {
-    "question": "i have a medical emergency, can u pls help me file my health insurance claim?",
-    "style": "situational",
+    "question": "Can you show me my leave balance?",
+    "style": "plain",
     "capability_id": "CAP-7",
     "verdict": "missing",
     "chunk_ids": [],
     "answer": "",
-    "missing_info": "Information on how to file a health insurance claim."
+    "missing_info": "The provided documents contain leave policies and accrual rates, but they do not contain the user's personal leave balance information."
   },
   {
-    "question": "do shore staff in chennai get the same health insurance benefits as mumbai staff?",
-    "style": "vague",
+    "question": "How many days i have left in my leave balance",
+    "style": "plain",
     "capability_id": "CAP-7",
     "verdict": "missing",
     "chunk_ids": [],
     "answer": "",
-    "missing_info": "Information regarding health insurance benefits for shore staff in Chennai and Mumbai."
+    "missing_info": "The provided documents contain the policies regarding leave accrual and entitlements, but they do not contain the specific individual's current leave balance."
   },
   {
-    "question": "i got a medical bill last week, how long does it take for my insurance claim to be approved",
-    "style": "situational",
+    "question": "what is the claim process for health insurance?",
+    "style": "plain",
     "capability_id": "CAP-8",
     "verdict": "missing",
     "chunk_ids": [],
     "answer": "",
-    "missing_info": "probe failed"
+    "missing_info": "The provided documents do not contain information regarding the claim process for health insurance; they only cover travel advances, expense claims for travel, sick leave procedures, and grievance procedures."
+  },
+  {
+    "question": "I'm still waiting for my health insurance claim to be approved. Can you help me?",
+    "style": "situational",
+    "capability_id": "CAP-8",
+    "verdict": "partial",
+    "chunk_ids": [
+      "COCS-04"
+    ],
+    "answer": "To address an unresolved issue, you can follow the grievance procedure: Step 1 is to raise the grievance with your reporting manager. Step 2 is to escalate in writing to the HR Business Partner if unresolved within 10 working days. Step 3 is to escalate to Ms. Kavita Rao, Head of Human Resources, at hr.grievance@meridianmarine.example if still unresolved.",
+    "missing_info": "The documents do not specifically mention 'health insurance claims', only 'expense claims' related to travel. However, the grievance procedure is the provided method for resolving unresolved issues."
+  },
+  {
+    "question": "can u show me my health insurance claim status pls?",
+    "style": "plain",
+    "capability_id": "CAP-8",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided documents contain information regarding travel advances and expense claims for travel and allowances, but they do not contain any information regarding health insurance claim status."
+  },
+  {
+    "question": "As a shore staff in Mumbai, can I claim for food allowance when I'm working on a vessel in Mumbai?",
+    "style": "multi",
+    "capability_id": "CAP-3",
+    "verdict": "partial",
+    "chunk_ids": [
+      "TAAP-04"
+    ],
+    "answer": "The rotation allowance is not payable for visits to vessels berthed in the employee's home city.",
+    "missing_info": "The policy states the rotation allowance is not payable for visits to vessels in the employee's home city, but it does not explicitly state whether the 'daily allowance' (which covers meals) is also restricted for shore staff working in their home city (Mumbai)."
   }
 ]

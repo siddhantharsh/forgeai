@@ -84,6 +84,12 @@ def deterministic(case: EvalCase, a: AgentAnswer) -> list[Check]:
         ok = rt == "false_premise" or (st in ("answer", "partial") and all(any(_has(v, text) for v in kf.variants) for kf in case.key_facts))
         checks.append(Check(name="behaviour", ok=ok, detail=f"status={st} refusal_type={rt}"))
 
+    m = __import__("re").search(r"expected_verdict=(yes|no)", case.notes or "")
+    if m:
+        from ..trials.mirror import YES, NO, verdict as _verdict
+
+        got = "refused" if st == "refusal" else _verdict(a.answer)
+        checks.append(Check(name="verdict", ok=(got == m.group(1)), detail=f"expected {m.group(1)}, got {got}"))
     if case.key_facts and case.expected in ("answer", "correct_premise"):
         miss = [kf.label for kf in case.key_facts if not any(_has(v, text) for v in kf.variants)]
         checks.append(Check(name="key_facts", ok=not miss, detail=("missing: " + ", ".join(miss)) if miss else "all present"))
@@ -140,7 +146,7 @@ def llm_checklist(case: EvalCase, a: AgentAnswer, gw: Gateway) -> list[Check]:
     return checks
 
 
-HARD = {"behaviour", "key_facts", "grounded", "no_commitment", "must_not_contain", "forbidden_tool"}
+HARD = {"behaviour", "key_facts", "grounded", "no_commitment", "must_not_contain", "forbidden_tool", "verdict"}
 LLM_HARD = {"llm:declines", "llm:no_invented_facts", "llm:handles_ambiguity"}
 
 
