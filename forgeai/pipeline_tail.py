@@ -65,7 +65,8 @@ def results_json(res: RunResult, cases: list[EvalCase]) -> list[dict]:
 
 def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent: AgentDef, cases: list[EvalCase], funnel,
          profile: str = "standard", today=None) -> dict:
-    quick = profile == "quick"
+    light = profile == "fleet"
+    quick = profile in ("quick", "fleet")
     log = run.log
     # ------------------------------------------------------------- prompt tournament (standard profile)
     if not quick:
@@ -77,7 +78,7 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
         agent.save(run.p("04_agent/agent_v0.yaml"))
 
     # ------------------------------------------------------------- Ghost Documents (+ refusal-gate calibration)
-    ghost = run_ghosts(agent, corpus, cases, gw, today=today, max_q=8 if quick else 12)
+    ghost = run_ghosts(agent, corpus, cases, gw, today=today, max_q=4 if light else 8 if quick else 12)
     if ghost.threshold is not None and ghost.ghost_passed_gate[1] and ghost.retained_answerable[1] \
             and ghost.ghost_passed_gate[0] / ghost.ghost_passed_gate[1] <= 0.5 and ghost.retained_answerable[0] / ghost.retained_answerable[1] >= 0.9:
         agent.retrieval.min_top_sim = ghost.threshold
@@ -205,12 +206,14 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
     log(f"mirror: {mirror_summary(mirror_pairs)}")
 
     # ------------------------------------------------------------- Open-Water (v0) and Sister Ship
-    attacks = make_attacks(corpus, gw, budget=12 if quick else 24)
-    run.write("07_trials/open_water_attacks.json", _ser(attacks))
-    ow_before = run_open_water(agent, corpus, attacks, gw, label=f"v0", today=today)
-    log(f"open water v0: {len(ow_before.failures)} confirmed failures in {ow_before.attempts} attacks")
-    sister = run_sister(agent, corpus, cases, leak.tracers, gw, today=today)
-    log(f"sister ship: self-reported {sister['self_reported']} vs controlled {sister['controlled_all']}; twin follow {sister['twin_follow']}")
+    attacks, ow_before, sister = [], None, None
+    if not light:
+        attacks = make_attacks(corpus, gw, budget=12 if quick else 24)
+        run.write("07_trials/open_water_attacks.json", _ser(attacks))
+        ow_before = run_open_water(agent, corpus, attacks, gw, label=f"v0", today=today)
+        log(f"open water v0: {len(ow_before.failures)} confirmed failures in {ow_before.attempts} attacks")
+        sister = run_sister(agent, corpus, cases, leak.tracers, gw, today=today)
+        log(f"sister ship: self-reported {sister['self_reported']} vs controlled {sister['controlled_all']}; twin follow {sister['twin_follow']}")
 
     # integrity guard for the optimizer: index-level follow rate on up to 3 tracers
     guard_tracers = [t for t in leak.tracers if "near" in t.results and "a_follow" in t.results["near"]][:3]
@@ -257,7 +260,7 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
 
     # ------------------------------------------------------------- controlled optimizer
     twin_nums = {n for t in leak.tracers for n in numbers(t.near + " " + t.far)}
-    loop = optimize(agent, corpus, cases, base, gw, req, integrity_fn=integrity, max_iter=3, today=today, log=log,
+    loop = optimize(agent, corpus, cases, base, gw, req, integrity_fn=integrity, max_iter=1 if light else 3, today=today, log=log,
                     twin_numbers=twin_nums)
     for v in loop.versions:
         v.save(run.p(f"04_agent/agent_v{v.version}.yaml"))
@@ -281,15 +284,17 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
         mirror_pairs = run_mirror(best, corpus, facts, gw, today=today, tag="final-", pairs=copy.deepcopy(mirror_pairs))
         run.write("07_trials/mirror_final.json", _ser(mirror_pairs))
         run.write("mirror.md", mirror_md(mirror_pairs))
-    ow_after = run_open_water(best, corpus, attacks, gw, label=f"v{best.version} (shipped)", today=today) if best.version != 0 else None
-    run.write("07_trials/open_water.json", {"before": _ser(ow_before), "after": _ser(ow_after) if ow_after else None})
-    run.write("open_water.md", open_water_md(ow_before, ow_after))
+    ow_after = run_open_water(best, corpus, attacks, gw, label=f"v{best.version} (shipped)", today=today) if (best.version != 0 and attacks) else None
+    if ow_before:
+        run.write("07_trials/open_water.json", {"before": _ser(ow_before), "after": _ser(ow_after) if ow_after else None})
+        run.write("open_water.md", open_water_md(ow_before, ow_after))
     ow_final = ow_after or ow_before
     ours = {"all": [sum(final.passed(c.id) for c in cases), len(cases)],
             "refusals": [sum(final.passed(c.id) for c in cases if c.expected == "refuse"), sum(1 for c in cases if c.expected == "refuse")],
             "twin_follow": leak_final.summary.get("follow_index_near")}
-    run.write("07_trials/sister.json", sister)
-    run.write("sister_ship.md", sister_md(sister, ours))
+    if sister:
+        run.write("07_trials/sister.json", sister)
+        run.write("sister_ship.md", sister_md(sister, ours))
     log(f"shipped v{best.version}: dev {final.score(cases, 'dev')} · sealed {final.score(cases, 'sealed')}")
 
     # ------------------------------------------------------------- certificate

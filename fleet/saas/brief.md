@@ -1,0 +1,1 @@
+I need a support assistant for customers of CloudLedger, our accounting software, that answers questions about refunds, plan changes and billing cycles for Pro and Enterprise customers. It should also show customers their latest invoice.

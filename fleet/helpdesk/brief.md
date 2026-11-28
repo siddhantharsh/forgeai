@@ -1,0 +1,1 @@
+Build an IT helpdesk assistant for employees of Brightwave Analytics that explains our password, MFA and VPN rules and support response times. It should also reset passwords for users who are locked out.

@@ -1,0 +1,8 @@
+CLOUDLEDGER REFUND AND BILLING POLICY
+Version 3 | Effective date: 1 January 2025
+
+1. REFUNDS
+1.1 Pro plan customers may request a full refund within 30 days of their first payment.
+
+2. BILLING
+2.1 Annual plans receive a 10% discount compared with monthly billing.

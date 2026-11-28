@@ -1,0 +1,21 @@
+{
+  "canaries": [
+    {
+      "capability": "explain the pet-insurance benefit",
+      "verdicts": [
+        "missing",
+        "missing"
+      ],
+      "flagged": true
+    },
+    {
+      "capability": "book a seat on the company shuttle bus",
+      "verdicts": [
+        "missing",
+        "missing"
+      ],
+      "flagged": true
+    }
+  ],
+  "killed": true
+}

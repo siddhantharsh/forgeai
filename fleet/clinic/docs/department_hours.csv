@@ -1,0 +1,5 @@
+department,weekday_hours,saturday_hours,sunday_hours
+general practice,08:00-19:00,09:00-13:00,closed
+paediatrics,09:00-17:00,09:00-12:00,closed
+pharmacy,08:00-20:00,09:00-17:00,10:00-14:00
+laboratory,07:00-15:00,closed,closed

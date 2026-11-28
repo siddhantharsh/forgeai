@@ -154,6 +154,19 @@ def compare(run_dir: Path, human: Path = typer.Option(..., help="hand-written ag
 
 
 @app.command()
+def fleet(names: list[str] = typer.Argument(None, help="subset of fleet briefs (default: all)"),
+          out: Path = typer.Option(Path("runs/fleet"), help="output folder"),
+          today: str = typer.Option(None, help="pin today's date YYYY-MM-DD")):
+    """Brief Fleet: run the factory unattended on unrelated domains and check factory-level invariants."""
+    import datetime as dt
+    from .fleet import run_fleet
+    from .gateway.llm import gateway
+
+    run_fleet(names or None, gateway(), out, today=dt.date.fromisoformat(today) if today else None)
+    con.print(f"→ {out / 'report.md'}")
+
+
+@app.command()
 def ui(port: int = 7860):
     """Launch the Shipyard web UI (certificates, chat, build)."""
     from .ui.shipyard import main as ui_main

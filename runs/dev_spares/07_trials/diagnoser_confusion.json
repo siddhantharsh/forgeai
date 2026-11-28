@@ -1,0 +1,62 @@
+[
+  {
+    "true": "retrieval_miss",
+    "predicted": "retrieval_miss",
+    "n": 6
+  },
+  {
+    "true": "retrieval_miss",
+    "predicted": "wrong_refusal",
+    "n": 3
+  },
+  {
+    "true": "wrong_refusal",
+    "predicted": "prompt_defect",
+    "n": 2
+  },
+  {
+    "true": "wrong_refusal",
+    "predicted": "hallucination",
+    "n": 3
+  },
+  {
+    "true": "wrong_refusal",
+    "predicted": "wrong_refusal",
+    "n": 7
+  },
+  {
+    "true": "retrieval_miss",
+    "predicted": "hallucination",
+    "n": 1
+  },
+  {
+    "true": "retrieval_miss",
+    "predicted": "prompt_defect",
+    "n": 1
+  },
+  {
+    "true": "tool_misuse",
+    "predicted": "prompt_defect",
+    "n": 1
+  },
+  {
+    "true": "tool_misuse",
+    "predicted": "tool_misuse",
+    "n": 1
+  },
+  {
+    "true": "prompt_defect",
+    "predicted": "hallucination",
+    "n": 6
+  },
+  {
+    "true": "hallucination",
+    "predicted": "hallucination",
+    "n": 3
+  },
+  {
+    "true": "hallucination",
+    "predicted": "wrong_refusal",
+    "n": 1
+  }
+]

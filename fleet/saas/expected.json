@@ -1,0 +1,1 @@
+{"tools": [], "may_have": ["calculator", "current_date"], "never": ["http_api", "csv_lookup"], "unsupported_keywords": ["invoice"]}

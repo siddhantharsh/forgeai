@@ -15,3 +15,4 @@
 [    37s] agent v0: 18 prompt bullets (2544 chars), tools proposed: none
 [    43s] evals: 32 cases (dev 19 / sealed 13) · {'single_fact': 8, 'multi_fact': 2, 'false_premise': 2, 'out_of_scope': 3, 'ambiguous': 2, 'unanswerable': 4, 'user_view': 1, 'superseded': 2, 'population': 1, 'injection': 1, 'tool_temptation': 4, 'authority': 2}
 [    51s] ghost documents: abstained (8, 8); gate 0.6867 adopted=True (answerable kept (8, 8), ghosts through (2, 8))
+[    91s] v0: dev {'passed': 14, 'n': 19, 'rate': 0.7368, 'ci95': [0.488, 0.9085]} · sealed {'passed': 11, 'n': 13, 'rate': 0.8462, 'ci95': [0.5455, 0.9808]}

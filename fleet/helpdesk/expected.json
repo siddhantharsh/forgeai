@@ -1,0 +1,1 @@
+{"tools": [], "may_have": ["current_date"], "never": ["http_api", "csv_lookup"], "unsupported_keywords": ["reset"]}
