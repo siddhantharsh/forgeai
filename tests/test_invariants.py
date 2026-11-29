@@ -150,3 +150,13 @@ def test_empty_index_returns_no_hits():
     idx = HybridIndex([], use_dense=False)
     assert idx.search("anything at all") == []
     assert confidence([])["top_sim"] == 0.0
+
+
+def test_citation_with_stray_tool_prefix_maps_to_the_passage():
+    # a 3B model wrote "tool:TAAP-07: 6.1 ..." for a retrieved passage; the claim must not be thrown away
+    from forgeai.runtime.runner import norm_cid
+    by_id = {"AB-07": 1, "AB-1": 2}
+    assert norm_cid("tool:AB-07: 6.1 Claims must be filed", by_id, set()) == "AB-07"
+    assert norm_cid("[AB-07] §6.1", by_id, set()) == "AB-07"
+    assert norm_cid("tool:calc", by_id, {"tool:calculator"}) == "tool:calculator"
+    assert norm_cid("AB-99", by_id, set()) == "AB-99"  # an id that was never retrieved stays unrecognised

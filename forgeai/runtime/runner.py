@@ -54,6 +54,40 @@ class AgentStep(BaseModel):
     )
 
 
+class DirectStep(BaseModel):
+    """AgentStep for agents with no tools: tool wording in the format would only mislead a small model."""
+    status: Literal["answer", "partial", "refusal"] = "answer"
+    answer: str = ""
+    claims: list[Claim] = Field(default_factory=list)
+    conditions: list[str] = Field(default_factory=list)
+    refusal_type: Optional[str] = None
+
+    __prompt_hint__ = (
+        "Respond with ONLY one JSON object, no prose, no code fences:\n"
+        '{"status": "answer" | "partial" | "refusal",\n'
+        ' "answer": "<the reply to the user>",\n'
+        ' "claims": [{"text": "<one factual statement used in the answer>", "chunk_id": "<id of the passage that states it, exactly as shown in [brackets]>"}],\n'
+        ' "conditions": ["<any condition/eligibility rule the answer depends on>"],\n'
+        ' "refusal_type": null | "not_covered" | "ambiguous" | "false_premise" | "conflict" | "out_of_domain" | "needs_human"}'
+    )
+
+
+def norm_cid(raw: str, by_id: dict, executed: set[str]) -> str:
+    """Map a model's citation string onto a retrieved passage id or an executed tool, if it clearly names one."""
+    c = raw.strip().strip("[]()").strip()
+    if c in by_id or c in executed:
+        return c
+    prefixed = c.lower().startswith("tool")
+    bare = re.sub(r"^tool\s*:\s*", "", c, flags=re.I).strip("[]()").strip()
+    # tolerate "TAAP-07:6.1", "TAAP-07 §6.1", "tool:TAAP-07: 6.1 ..." etc.: map to the retrieved id it starts with
+    for rid in sorted(by_id, key=len, reverse=True):
+        if bare.startswith(rid) and (len(bare) == len(rid) or not bare[len(rid)].isalnum()):
+            return rid
+    if prefixed and len(executed) == 1:
+        return next(iter(executed))
+    return c
+
+
 class Violation(BaseModel):
     kind: str
     detail: str
@@ -168,9 +202,9 @@ class Runner:
         step: AgentStep | None = None
         model = ""
         for round_ in range(3):
-            res = self.gw.chat(self.agent.model_role, msgs, schema=AgentStep, stage=stage, seed=seed,
-                               temperature=temperature, tag=cache_tag, max_tokens=900)
-            step, model = res.parsed, res.candidate
+            res = self.gw.chat(self.agent.model_role, msgs, schema=AgentStep if self.agent.tools else DirectStep,
+                               stage=stage, seed=seed, temperature=temperature, tag=cache_tag, max_tokens=900)
+            step, model = AgentStep(**res.parsed.model_dump()), res.candidate
             if step.tool_calls and round_ < 2 and self.agent.tools:
                 results = []
                 for tc in step.tool_calls[:3]:
@@ -199,20 +233,8 @@ class Runner:
         violations: list[Violation] = []
         kept, dropped = [], []
         q_nums = numbers(question)
-        def norm_cid(raw: str) -> str:
-            c = raw.strip().strip("[]()").strip()
-            if c in by_id or c in executed:
-                return c
-            if c.lower().startswith("tool") and executed:
-                return next(iter(executed)) if len(executed) == 1 else c
-            # tolerate "TAAP-07:6.1", "TAAP-07 §6.1", "[TAAP-07]" etc.: map to the retrieved id it starts with
-            for rid in sorted(by_id, key=len, reverse=True):
-                if c.startswith(rid) and (len(c) == len(rid) or not c[len(rid)].isalnum()):
-                    return rid
-            return c
-
         for cl in step.claims:
-            cid = norm_cid(cl.chunk_id)
+            cid = norm_cid(cl.chunk_id, by_id, executed)
             if cid not in by_id and cid not in executed:
                 violations.append(Violation(kind="citation_not_retrieved", detail=f"{cid}: {cl.text[:80]}"))
                 dropped.append(cl)
