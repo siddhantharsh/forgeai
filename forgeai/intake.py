@@ -234,9 +234,28 @@ def coverage(spec: BriefSpec, uqs: list[UserQ], corpus: Corpus, gw: Gateway) -> 
             frac = cov / len(qs)
             status = "covered" if frac >= 0.6 else "partial" if frac >= 0.25 else "missing"
             reason = f"{cov:g}/{len(qs)} user questions answerable from the documents"
+        # a few off-target user questions must not block a topic that a whole document is plainly about
+        if status == "missing" and c.kind == "answer_from_docs":
+            titled = titled_documents(c.phrase, corpus)
+            if titled:
+                status, reason = "partial", f"{reason}; but the folder has a document on it: {titled[0]}"
         caps.append(CapCoverage(capability=c, status=status, reason=reason, questions=len(qs),
                                 covered=int(sum(1 for p in qs if p.verdict == "covered"))))
     return probed, caps
+
+
+GENERIC_TOPIC = {"answer", "question", "explain", "show", "tell", "rule", "policy", "policie", "about", "their", "they",
+                 "what", "how", "with", "from", "that", "this", "information", "detail", "employee", "customer",
+                 "student", "staff", "user", "member", "people", "guide", "document", "provide", "give", "much", "long"}
+
+
+def titled_documents(phrase: str, corpus: Corpus) -> list[str]:
+    """Titles of documents carrying most of the capability's distinctive topic words ("dress code" is not "code of conduct")."""
+    def words(s):
+        return {w.rstrip("s") for w in re.findall(r"[a-z]{4,}", s.lower())} - GENERIC_TOPIC
+
+    want = words(phrase)
+    return [d.title for d in corpus.docs if want and len(want & words(d.title)) / len(want) > 0.5]
 
 
 def find_escalation_contact(corpus: Corpus) -> tuple[str, str, bool]:

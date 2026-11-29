@@ -62,7 +62,9 @@ def propose_tools(spec: BriefSpec, corpus: Corpus, probed: list[ProbedQ], req: R
     if "computation" in kinds or re.search(r"\b(total|sum|discount|percent|cost of|calculate|compute|convert)\b", phrases):
         tools.append(ToolBinding(name="calculator", reason="the brief asks for arithmetic (totals/discounts); small models miscalculate",
                                  requirement=req_for("computation"), evidence="capability kind: computation"))
-    time_qs = [p.question for p in probed if TIME_WORDS.search(p.question)]
+    # time words only count from questions the agent will actually answer: a date tool is useless for a refused topic
+    refused = {c.capability.id for c in req.capabilities if c.status == "missing"}
+    time_qs = [p.question for p in probed if p.capability_id not in refused and TIME_WORDS.search(p.question)]
     dated = sum(1 for c in corpus.prose_chunks() if re.search(r"\bwithin \d+|\bvalid(ity)? |\d+ (calendar )?days|effective", c.text, re.I))
     if "date_reasoning" in kinds or (len(time_qs) >= 2 and dated >= 2):
         tools.append(ToolBinding(name="current_date",

@@ -160,3 +160,12 @@ def test_citation_with_stray_tool_prefix_maps_to_the_passage():
     assert norm_cid("[AB-07] §6.1", by_id, set()) == "AB-07"
     assert norm_cid("tool:calc", by_id, {"tool:calculator"}) == "tool:calculator"
     assert norm_cid("AB-99", by_id, set()) == "AB-99"  # an id that was never retrieved stays unrecognised
+
+
+def test_titled_document_needs_most_topic_words():
+    from types import SimpleNamespace as NS
+    from forgeai.intake import titled_documents
+    corpus = NS(docs=[NS(title="Code Of Conduct"), NS(title="Refund Policy")])
+    assert titled_documents("answer questions about code of conduct", corpus) == ["Code Of Conduct"]
+    assert titled_documents("explain the refund policy", corpus) == ["Refund Policy"]
+    assert titled_documents("tell users about the dress code", corpus) == []
