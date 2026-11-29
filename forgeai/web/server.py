@@ -14,10 +14,12 @@ import time
 from pathlib import Path
 
 import httpx
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from markdown_it import MarkdownIt
+
+from . import auth
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "runs"
@@ -25,7 +27,7 @@ WEB = Path(__file__).resolve().parent
 DOC_TYPES = {".pdf", ".docx", ".txt", ".md", ".html", ".csv", ".xlsx"}
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")  # report text comes from user documents: never raw HTML
 PAGES = {"": ("index", "Home"), "features": ("features", "Features"), "results": ("results", "Results"),
-         "chat": ("chat", "Chat"), "build": ("build", "Build"), "install": ("install", "Install")}
+         "chat": ("chat", "Chat"), "build": ("build", "Build"), "install": ("install", "Install"), "account": ("account", "Account")}
 REPORTS = [("certificate.md", "Certificate"), ("requirements.md", "Requirements"), ("groundability.md", "Groundability"),
            ("coverage_card.md", "Coverage"), ("tournament.md", "Tournament"), ("leak_trap.md", "Leak Trap"),
            ("ghost.md", "Ghost Documents"), ("mirror.md", "Mirror Questions"), ("kill_matrix_after.md", "Saboteurs"),
@@ -86,6 +88,20 @@ def media(name: str):
 
 
 # ------------------------------------------------------------------ data
+def visible(d: Path, uid: str | None) -> bool:
+    """A run built on the website belongs to whoever built it; the committed demo runs are everyone's."""
+    owner = d / "owner"
+    return not owner.exists() or (uid is not None and owner.read_text() == uid) or auth.config() is None
+
+
+def _viewer(request: Request) -> str | None:
+    """Like auth.user, but reading results does not require signing in."""
+    try:
+        return auth.user(request)
+    except HTTPException:
+        return None
+
+
 def run_dirs() -> dict[str, Path]:
     found = [p.parent for p in list(RUNS.glob("*/certificate.json")) + list(RUNS.glob("fleet/*/certificate.json"))]
     order = {"hr_shore": 0, "ship_spares": 1}
@@ -93,9 +109,9 @@ def run_dirs() -> dict[str, Path]:
     return {str(p.relative_to(RUNS)).replace("/", "~"): p for p in found}
 
 
-def _run(name: str) -> Path:
+def _run(name: str, uid: str | None = None) -> Path:
     d = run_dirs().get(name)
-    if not d:
+    if not d or not visible(d, uid):
         raise HTTPException(404, "unknown run")
     return d
 
@@ -108,9 +124,11 @@ def _json(path: Path, default=None):
 
 
 @app.get("/api/runs")
-def runs():
+def runs(uid: str | None = Depends(_viewer)):
     out = []
     for name, d in run_dirs().items():
+        if not visible(d, uid):
+            continue
         c = _json(d / "certificate.json", {})
         h = c.get("headline", {})
         out.append({"name": name, "label": name.replace("~", " / "), "title": c.get("agent", name).strip(),
@@ -140,8 +158,8 @@ def _samples(d: Path) -> list[dict]:
 
 
 @app.get("/api/runs/{name}")
-def run_detail(name: str):
-    d = _run(name)
+def run_detail(name: str, uid: str | None = Depends(_viewer)):
+    d = _run(name, uid)
     c = _json(d / "certificate.json", {})
     reports = []
     for rel, title in REPORTS:
@@ -165,10 +183,73 @@ def _local_up() -> bool:
 
 
 @app.get("/api/status")
-def status():
-    from ..gateway import llm  # noqa: F401  (loads .env)
+def status(uid: str | None = Depends(_viewer)):
+    from ..gateway.choice import PROVIDERS
 
-    return {"local": _local_up(), "groq": bool(os.environ.get("GROQ_API_KEY")), "google": bool(os.environ.get("GOOGLE_API_KEY"))}
+    saved = set(auth.load_keys(uid)) if uid else set()
+    return {"local": _local_up(), "accounts": auth.config() is not None, "default_allowed": auth.share_env_keys(), "providers": [
+        {"id": k, "label": v["label"], "saved": k in saved,
+         "has_key": k in saved or bool(auth.share_env_keys() and v["key_env"] and os.environ.get(v["key_env"]))}
+        for k, v in PROVIDERS.items()]}
+
+
+@app.get("/api/auth/config")
+def auth_config():
+    return {"config": auth.config()}
+
+
+@app.get("/api/keys")
+def keys(uid: str | None = Depends(auth.user)):
+    return {"saved": sorted(auth.load_keys(uid)) if uid else []}
+
+
+@app.post("/api/keys")
+def set_key(body: dict, uid: str | None = Depends(auth.user)):
+    from ..gateway.choice import PROVIDERS
+
+    provider = str(body.get("provider", ""))
+    if uid is None:
+        raise HTTPException(400, "accounts are not set up: keys come from .env or the page")
+    if provider not in PROVIDERS or provider == "local":
+        raise HTTPException(400, "unknown provider")
+    auth.save_key(uid, provider, str(body.get("key", ""))[:400])
+    return {"saved": sorted(auth.load_keys(uid))}
+
+
+@app.post("/api/models")
+def models(body: dict, uid: str | None = Depends(auth.user)):
+    from ..gateway.choice import list_models
+
+    provider = str(body.get("provider", ""))
+    try:
+        return {"models": list_models(provider, _key_for(uid, provider, str(body.get("key", ""))), str(body.get("base_url", "")))}
+    except (ValueError, httpx.HTTPError) as e:
+        raise HTTPException(400, str(e)[:200])
+
+
+def _key_for(uid: str | None, provider: str, typed: str) -> str:
+    """A typed key wins, then the user's saved key; the machine's .env only when sharing is allowed."""
+    from ..gateway.choice import PROVIDERS
+
+    key = typed.strip() or (auth.load_keys(uid).get(provider, "") if uid else "")
+    if not key and not auth.share_env_keys() and PROVIDERS.get(provider, {}).get("key_env"):
+        raise HTTPException(400, "add your own API key for this provider (type it, or save it on the Account page)")
+    return key
+
+
+def _chosen(choice: dict | None, uid: str | None = None):
+    """The gateway for the model the user picked on the page, or None to use models.yaml."""
+    from ..gateway.choice import gateway_for
+
+    if not choice or not choice.get("provider") or choice.get("provider") == "default":
+        if not auth.share_env_keys():
+            raise HTTPException(400, "choose a provider and add your API key")
+        return None
+    provider, model, grader, typed, base_url = (str(choice.get(k, "")) for k in ("provider", "model", "grader", "key", "base_url"))
+    try:
+        return gateway_for(provider, model, grader, _key_for(uid, provider, typed), base_url)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
 
 
 # ------------------------------------------------------------------ chat
@@ -176,9 +257,9 @@ _RUNNERS: dict[str, object] = {}
 _LOCK = threading.Lock()
 
 
-def _runner(name: str):
+def _runner(name: str, uid: str | None = None):
     with _LOCK:
-        d = _run(name)
+        d = _run(name, uid)
         if name not in _RUNNERS:
             from ..agentdef import AgentDef
             from ..corpus import Corpus
@@ -194,13 +275,18 @@ def _runner(name: str):
 
 
 @app.post("/api/chat")
-def chat(body: dict):
+def chat(body: dict, uid: str | None = Depends(auth.user)):
     question = str(body.get("message", "")).strip()[:1000]
     if not question:
         raise HTTPException(400, "empty question")
     history = [{"role": m["role"], "content": str(m["content"])[:2000]} for m in (body.get("history") or [])
                if m.get("role") in ("user", "assistant")][-6:]
-    r = _runner(str(body.get("run", "")))
+    r = _runner(str(body.get("run", "")), uid)
+    gw = _chosen(body.get("model"), uid)
+    if gw is not None:
+        from ..runtime.runner import Runner
+
+        r = Runner(r.agent, r.corpus, gw)
     t0 = time.time()
     try:
         a = r.answer(question, history=history, stage="web_chat")
@@ -218,28 +304,27 @@ _BUILDS: dict[str, dict] = {}
 
 
 @app.post("/api/build")
-def start_build(brief: str = Form(...), profile: str = Form("quick"), mode: str = Form("local"),
-                groq: str = Form(""), google: str = Form(""), files: list[UploadFile] = File(...)):
+def start_build(brief: str = Form(...), profile: str = Form("light"), choice: str = Form("{}"),
+                files: list[UploadFile] = File(...), uid: str | None = Depends(auth.user)):
     if any(not s["done"] for s in _BUILDS.values()):
         raise HTTPException(409, "a build is already running")
-    if profile not in ("quick", "standard"):
+    if profile not in ("light", "quick", "standard"):
         raise HTTPException(400, "unknown profile")
     if not brief.strip():
         raise HTTPException(400, "write a brief first")
-    if mode == "local" and not _local_up():
-        raise HTTPException(400, "the local model server is not running: start scripts/serve_local.sh (see Install)")
+    try:
+        picked = json.loads(choice or "{}")
+    except ValueError:
+        raise HTTPException(400, "bad model choice")
+    gw = _chosen(picked, uid)
+    if (gw is None or picked.get("provider") == "local") and not _local_up():
+        raise HTTPException(400, "the local model server is not running: pick a provider with a key, or start scripts/serve_local.sh")
     docs_in = [(Path(f.filename or "").name, f) for f in files]
     docs_in = [(n, f) for n, f in docs_in if Path(n).suffix.lower() in DOC_TYPES]
     if not docs_in:
         raise HTTPException(400, f"upload at least one document ({', '.join(sorted(DOC_TYPES))})")
     from ..gateway import llm
 
-    if mode == "keys":
-        for k, v in (("GROQ_API_KEY", groq), ("GOOGLE_API_KEY", google)):
-            if v.strip():
-                os.environ[k] = v.strip()  # held in this process only, never written anywhere
-        if not os.environ.get("GROQ_API_KEY"):
-            raise HTTPException(400, "a Groq key is needed when you are not using the local model")
     name = f"web-{time.strftime('%Y%m%d-%H%M%S')}"
     out = RUNS / name
     docs = out / "docs"
@@ -248,16 +333,16 @@ def start_build(brief: str = Form(...), profile: str = Form("quick"), mode: str 
         with open(docs / fname, "wb") as fh:
             shutil.copyfileobj(f.file, fh)
     (out / "brief_input.md").write_text(brief)
-    state = _BUILDS[name] = {"done": False, "error": ""}
+    if uid:
+        (out / "owner").write_text(uid)
+    state = _BUILDS[name] = {"done": False, "error": "", "owner": uid}
 
     def work():
         try:
             from ..build import build
 
-            gw = llm.Gateway()
-            if mode == "keys":
-                gw.dead |= {c.id for cands in gw.roles.values() for c in cands if c.provider in ("local", "ollama")}
-            build(out / "brief_input.md", docs, out, unattended=True, profile=profile, gw=gw)
+            build(out / "brief_input.md", docs, out, unattended=True, profile="fleet" if profile == "light" else profile,
+                  gw=gw or llm.Gateway())
         except Exception as e:  # shown in the log panel
             state["error"] = f"{type(e).__name__}: {e}"[:600]
         state["done"] = True
@@ -267,9 +352,9 @@ def start_build(brief: str = Form(...), profile: str = Form("quick"), mode: str 
 
 
 @app.get("/api/build/{name}")
-def build_status(name: str):
+def build_status(name: str, uid: str | None = Depends(auth.user)):
     state = _BUILDS.get(name)
-    if not state:
+    if not state or state.get("owner") != uid:
         raise HTTPException(404, "unknown build")
     log = RUNS / name / "build.log"
     return {"log": log.read_text()[-20000:] if log.exists() else "starting...", **state}

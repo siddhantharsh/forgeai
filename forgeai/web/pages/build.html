@@ -5,19 +5,11 @@
   <div class="split">
     <form id="buildform">
       <label class="field"><span>Brief</span><textarea name="brief" rows="6" placeholder="One paragraph: who the assistant is for, what it should answer, what it should do."></textarea></label>
-      <label class="field"><span>Documents</span><input type="file" name="files" multiple accept=".pdf,.docx,.txt,.md,.html,.csv,.xlsx"></label>
-      <label class="field"><span>Profile</span><select name="profile"><option value="quick">quick</option><option value="standard">standard</option></select></label>
-      <label class="field"><span>Models</span></label>
-      <div class="choice">
-        <label><input type="radio" name="mode" value="local" checked>Local model<small>Recommended. No quota, documents stay on this machine except for grading calls.</small></label>
-        <label><input type="radio" name="mode" value="keys">My own API keys<small>Needs a plan with enough tokens. Free tiers are too small for a build.</small></label>
-      </div>
-      <p class="dim" id="server" style="margin-top:10px"></p>
-      <div id="keys" hidden>
-        <label class="field"><span>Groq API key</span><input type="password" name="groq" autocomplete="off"></label>
-        <label class="field"><span>Google AI Studio key (optional)</span><input type="password" name="google" autocomplete="off"></label>
-        <p class="dim">Keys stay in this app's memory and are not written to disk.</p>
-      </div>
+      <label class="field"><span>Documents</span><input type="file" name="files" id="files" multiple accept=".pdf,.docx,.txt,.md,.html,.csv,.xlsx"></label>
+      <label class="field"><span>Profile</span><select name="profile"><option value="light">light (fewest tests, quickest)</option><option value="quick">quick</option><option value="standard">standard</option></select></label>
+      <h3>Models</h3>
+      <div class="panel" id="modelpanel"></div>
+      <p class="dim">A build uses hundreds of thousands of tokens. Free tiers may stop partway; a local model has no limit.</p>
       <button class="primary" id="go" type="submit">Build agent</button>
       <p class="msgline" id="buildnote" aria-live="polite"></p>
     </form>

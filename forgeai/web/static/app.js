@@ -2,8 +2,27 @@
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+/* accounts: only active when the server has a Firebase config */
+const FIREBASE = "https://www.gstatic.com/firebasejs/10.12.2";
+let account = { on: false, user: null };
+const accountReady = (async () => {
+  try {
+    const { config } = await (await fetch("/api/auth/config")).json();
+    if (!config) return;
+    const [{ initializeApp }, fb] = await Promise.all([import(`${FIREBASE}/firebase-app.js`), import(`${FIREBASE}/firebase-auth.js`)]);
+    const auth = fb.getAuth(initializeApp(config));
+    account = { on: true, user: null, auth, fb };
+    await new Promise(done => fb.onAuthStateChanged(auth, u => { account.user = u; paintAccount(); done(); }));
+  } catch (e) { console.warn("accounts unavailable:", e.message); }
+})();
+function paintAccount() {
+  const link = document.querySelector('.nav nav a[href="/account"]');
+  if (link) link.textContent = account.user ? account.user.email.split("@")[0] : "Sign in";
+}
 const api = async (url, opts = {}) => {
-  const r = await fetch(url, { ...opts, headers: { "X-Forge": "1", ...(opts.headers || {}) } });
+  await accountReady;
+  const token = account.user ? { Authorization: `Bearer ${await account.user.getIdToken()}` } : {};
+  const r = await fetch(url, { ...opts, headers: { "X-Forge": "1", ...token, ...(opts.headers || {}) } });
   if (!r.ok) { let d = r.statusText; try { d = (await r.json()).detail || d; } catch (e) {} throw new Error(d); }
   return r.json();
 };
@@ -14,6 +33,62 @@ $("#theme")?.addEventListener("click", () => {
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem("forge-theme", next); } catch (e) {}
 });
+
+/* ---------------------------------------------------------------- model picker (chat and build) */
+const SLOT = "forge-model";
+const saved = () => { try { return JSON.parse(sessionStorage.getItem(SLOT)) || {}; } catch (e) { return {}; } };
+
+async function modelPanel(host) {
+  const status = await api("/api/status");
+  const choice = { provider: "default", model: "", grader: "", key: "", base_url: "", ...saved() };
+  const field = (label, input) => { const l = el("label", "field"); l.append(el("span", "", label), input); return l; };
+  const provider = el("select"), key = el("input"), base = el("input"), load = el("button", "", "Load models"),
+        model = el("input"), grader = el("input"), list = el("datalist"), note = el("p", "msgline");
+  list.id = "model-list"; load.type = "button";
+  key.type = "password"; key.autocomplete = "off"; base.type = "text"; base.placeholder = "https://host/v1";
+  for (const i of [model, grader]) { i.type = "text"; i.setAttribute("list", list.id); i.autocomplete = "off"; }
+  model.placeholder = "load models, then choose"; grader.placeholder = "a different model is better";
+  if (status.default_allowed) provider.append(new Option("This machine's default", "default"));
+  else if (choice.provider === "default") choice.provider = "cerebras";
+  provider.append(...status.providers.map(p => new Option(p.label, p.id)));
+  const keyField = field("Your API key", key), baseField = field("Base URL", base), modelField = field("Agent model", model),
+        graderField = field("Grading model", grader), hint = el("p", "dim");
+  const keep = () => { Object.assign(choice, { provider: provider.value, key: key.value, base_url: base.value, model: model.value, grader: grader.value });
+    try { sessionStorage.setItem(SLOT, JSON.stringify(choice)); } catch (e) {} };
+  const redraw = () => {
+    const p = status.providers.find(x => x.id === provider.value), custom = provider.value;
+    const picking = custom !== "default";
+    keyField.hidden = !picking || custom === "local"; baseField.hidden = custom !== "custom";
+    load.hidden = modelField.hidden = graderField.hidden = !picking;
+    key.placeholder = p?.saved ? "using your saved key" : p?.has_key ? "using the key in .env on this machine" : "paste your key";
+    hint.textContent = !picking ? `Uses forgeai/models.yaml. Local model server: ${status.local ? "running" : "not running"}.`
+      : custom === "local" ? `Local model server: ${status.local ? "running" : "not running (see Install)"}.`
+      : "A typed key stays in this browser tab and the app's memory. It is never written to disk.";
+  };
+  const fill = async () => {
+    note.textContent = "loading models...";
+    try {
+      const { models } = await api("/api/models", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider: provider.value, key: key.value, base_url: base.value }) });
+      list.replaceChildren(...models.map(m => new Option(m)));
+      const prefer = (...wants) => wants.map(w => models.find(m => m.includes(w))).find(Boolean);
+      if (!models.includes(model.value)) model.value = prefer("qwen", "llama", "gpt-oss-20b", "gemma") || models[0] || "";
+      // Cerebras allows very few requests a minute on its gpt-oss model, so grading there would stall a build
+      if (!models.includes(grader.value)) grader.value = provider.value === "cerebras" ? model.value
+        : prefer("gpt-oss-120b", "gemma", "llama") || models.find(m => m !== model.value) || model.value;
+      note.textContent = `${models.length} models available`; keep();
+    } catch (e) { note.textContent = e.message; }
+  };
+  provider.value = choice.provider; key.value = choice.key; base.value = choice.base_url; model.value = choice.model; grader.value = choice.grader;
+  provider.onchange = () => { model.value = grader.value = key.value = ""; list.replaceChildren(); note.textContent = ""; keep(); redraw();
+    if (status.providers.find(x => x.id === provider.value)?.has_key || provider.value === "local") fill(); };
+  load.onclick = fill;
+  if (status.accounts && !account.user) { const a = el("a", "", "Sign in"); a.href = "/account"; note.append(a, el("span", "", " to chat and build.")); }
+  for (const i of [key, base, model, grader]) i.oninput = keep;
+  host.replaceChildren(field("Provider", provider), baseField, keyField, load, modelField, graderField, list, note, hint);
+  redraw();
+}
+const modelChoice = () => { const c = saved(); return c.provider && c.provider !== "default" ? c : null; };
 
 /* ---------------------------------------------------------------- landing: ASCII hero */
 function hero() {
@@ -218,7 +293,7 @@ async function chat() {
     form.dataset.busy = "1"; input.value = ""; say("you", q);
     const wait = say("agent", "working...");
     try {
-      const a = await api("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ run, message: q, history: history_ }) });
+      const a = await api("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ run, message: q, history: history_, model: modelChoice() }) });
       wait.remove();
       const tag = a.status === "answer" ? "" : `[${a.status}${a.refusal_type ? " · " + a.refusal_type.replace(/_/g, " ") : ""}] `;
       say("agent", tag + a.answer, a.handoff);
@@ -226,6 +301,7 @@ async function chat() {
     } catch (e) { wait.remove(); say("agent", e.message); }
     delete form.dataset.busy; input.focus();
   });
+  modelPanel($("#modelpanel"));
   const runs = await api("/api/runs");
   for (const r of runs) { const b = el("button", "pick", r.label); b.type = "button"; b.dataset.name = r.name; b.title = r.title; b.onclick = () => open(r.name); agents.append(b); }
   if (runs[0]) open(runs[0].name);
@@ -234,13 +310,16 @@ async function chat() {
 /* ---------------------------------------------------------------- build */
 async function build() {
   const form = $("#buildform"); if (!form) return;
-  const note = $("#buildnote"), log = $("#buildlog"), keys = $("#keys"), go = $("#go"), state = $("#server");
-  form.mode.forEach(r => r.addEventListener("change", () => { keys.hidden = form.mode.value !== "keys"; }));
-  api("/api/status").then(s => { state.textContent = s.local ? "local model server: running" : "local model server: not running (see Install)"; }).catch(() => {});
+  const note = $("#buildnote"), log = $("#buildlog"), go = $("#go");
+  modelPanel($("#modelpanel"));
   form.addEventListener("submit", async ev => {
     ev.preventDefault(); note.textContent = ""; go.disabled = true;
     try {
-      const { id } = await api("/api/build", { method: "POST", body: new FormData(form) });
+      const data = new FormData();
+      data.append("brief", form.brief.value); data.append("profile", form.profile.value);
+      data.append("choice", JSON.stringify(modelChoice() || {}));
+      for (const f of form.files.files) data.append("files", f);
+      const { id } = await api("/api/build", { method: "POST", body: data });
       log.textContent = `build ${id} started\n`;
       const poll = async () => {
         const s = await api(`/api/build/${id}`);
@@ -255,4 +334,46 @@ async function build() {
   });
 }
 
-hero(); landing(); results(); chat(); build();
+/* ---------------------------------------------------------------- account page */
+async function accountPage() {
+  const root = $("#account"); if (!root) return;
+  await accountReady;
+  const note = $("#accountnote"), signed = $("#signedin"), signedOut = $("#signedout");
+  if (!account.on) { $("#accountsoff").hidden = false; return; }
+  const { auth, fb } = account;
+  const explain = e => ({ "auth/invalid-credential": "wrong email or password", "auth/email-already-in-use": "that email already has an account",
+    "auth/weak-password": "use at least 6 characters", "auth/invalid-email": "that is not an email address",
+    "auth/operation-not-allowed": "email sign-in is not enabled in the Firebase console" })[e.code] || e.message;
+  const paintKeys = async () => {
+    const [{ providers }, { saved }] = [await api("/api/status"), await api("/api/keys")];
+    $("#savedkeys").replaceChildren(...(saved.length ? saved : ["none yet"]).map(id => {
+      const row = el("div", "item"); row.append(el("span", "", providers.find(p => p.id === id)?.label || id));
+      if (saved.length) { const b = el("button", "ghost", "forget"); b.type = "button"; b.style.marginLeft = "12px";
+        b.onclick = async () => { await api("/api/keys", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider: id, key: "" }) }); paintKeys(); };
+        row.append(b); }
+      return row; }));
+    const pick = $("#keyprovider");
+    if (!pick.options.length) pick.append(...providers.filter(p => p.id !== "local").map(p => new Option(p.label, p.id)));
+  };
+  const paint = () => { signed.hidden = !account.user; signedOut.hidden = !!account.user; paintAccount();
+    if (account.user) { $("#who").textContent = account.user.email; paintKeys().catch(e => note.textContent = e.message); } };
+  fb.onAuthStateChanged(auth, u => { account.user = u; paint(); });
+  const form = $("#signform");
+  const go = async make => {
+    note.textContent = "";
+    try { await make(auth, form.email.value.trim(), form.password.value); form.password.value = ""; }
+    catch (e) { note.textContent = explain(e); }
+  };
+  form.addEventListener("submit", e => { e.preventDefault(); go(fb.signInWithEmailAndPassword); });
+  $("#create").onclick = () => go(fb.createUserWithEmailAndPassword);
+  $("#signout").onclick = () => fb.signOut(auth);
+  $("#keyform").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target;
+    try { await api("/api/keys", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider: f.provider.value, key: f.key.value }) });
+      f.key.value = ""; note.textContent = "key saved (encrypted on this machine)"; paintKeys(); }
+    catch (err) { note.textContent = err.message; }
+  });
+}
+
+hero(); landing(); results(); chat(); build(); accountPage();

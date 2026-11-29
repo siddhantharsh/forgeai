@@ -181,8 +181,10 @@ def _schema_hint(model: type[BaseModel]) -> str:
 
 
 class Gateway:
-    def __init__(self, config_path: Path | None = None, cache_path: Path | None = None, offline: bool = False):
-        cfg = yaml.safe_load((config_path or Path(__file__).resolve().parents[1] / "models.yaml").read_text())
+    def __init__(self, config_path: Path | None = None, cache_path: Path | None = None, offline: bool = False,
+                 config: dict | None = None, keys: dict | None = None):
+        cfg = config or yaml.safe_load((config_path or Path(__file__).resolve().parents[1] / "models.yaml").read_text())
+        self.keys = keys or {}  # keys a user typed for this gateway only: held in memory, never written anywhere
         self.providers: dict[str, dict] = cfg["providers"]
         self.roles: dict[str, list[Candidate]] = {
             role: [Candidate.parse(c) for c in cands] for role, cands in cfg["roles"].items()
@@ -202,6 +204,8 @@ class Gateway:
 
     # ---------------- availability ----------------
     def _key(self, provider: str) -> str | None:
+        if self.keys.get(provider):
+            return self.keys[provider]
         env = self.providers[provider].get("key_env")
         return os.environ.get(env) if env else "ollama"
 

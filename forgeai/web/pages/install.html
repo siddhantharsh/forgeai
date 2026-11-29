@@ -35,6 +35,9 @@ scripts/serve_local.sh --parallel 2</pre>
     </section>
 
     <section id="keys"><h2>Your own API keys</h2>
+      <p>On the <a href="/chat">Chat</a> and <a href="/build">Build</a> pages choose a provider (Groq, Cerebras, OpenRouter, Google AI Studio,
+         Mistral or any OpenAI-compatible URL), paste your key, load the model list and pick a model. A different model for grading is better.
+         Or put the key in <code>.env</code> and the page will use it.</p>
       <p>Without a local server ForgeAI uses the hosted models in <code>forgeai/models.yaml</code>. Chatting with a built agent works on a free key.
          A full build needs hundreds of thousands to millions of tokens, which free tiers do not allow, so use a paid plan.</p>
       <p>Any OpenAI-compatible endpoint can be added to <code>models.yaml</code>: give it a name, a base URL and the name of the key variable, then list its models under each role.</p>

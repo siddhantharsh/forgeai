@@ -243,3 +243,33 @@ def test_runtime_fallback_never_counts_as_a_correct_answer():
                        claims=[Claim(text="The price is 262", chunk_id="NOPE-9")]))
     assert any(v.kind == "no_verifiable_claims" for v in a.violations)
     assert not judge(case, a, None, use_llm=False).passed
+
+
+def test_firebase_token_checks_and_encrypted_key_vault(tmp_path, monkeypatch):
+    import datetime as _dt
+
+    jwt = pytest.importorskip("jwt")
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    from forgeai.web import auth
+
+    key, other = (rsa.generate_private_key(public_exponent=65537, key_size=2048) for _ in range(2))
+    now = _dt.datetime.now(_dt.timezone.utc)
+
+    def token(signer=key, **over):
+        claims = {"sub": "u1", "aud": "proj", "iss": "https://securetoken.google.com/proj", "iat": now,
+                  "exp": now + _dt.timedelta(minutes=5), **over}
+        return jwt.encode(claims, signer, algorithm="RS256", headers={"kid": "k"})
+
+    keys = lambda kid: key.public_key()
+    assert auth.verify(token(), "proj", key_for=keys)["sub"] == "u1"
+    for bad in (token(signer=other), token(aud="someone-else"), token(iss="https://evil.example"),
+                token(exp=now - _dt.timedelta(minutes=1)), "not-a-token"):
+        with pytest.raises(ValueError):
+            auth.verify(bad, "proj", key_for=keys)
+
+    monkeypatch.setattr(auth, "DATA", tmp_path / "data")
+    auth.save_key("u1", "groq", "secret-value-123")
+    assert auth.load_keys("u1") == {"groq": "secret-value-123"} and auth.load_keys("u2") == {}
+    assert all(b"secret-value-123" not in f.read_bytes() for f in (tmp_path / "data").iterdir())
+    auth.save_key("u1", "groq", "")
+    assert auth.load_keys("u1") == {}
