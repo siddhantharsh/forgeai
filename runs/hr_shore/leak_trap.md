@@ -12,7 +12,7 @@ Status: ok · tracers: 8 · known closed-book: 0
 | Follow rate on facts the model knows from memory | n/a |
 | Deleted value NOT repeated (answer removed → agent doesn't recite it from memory) | 8/8 |
 | Abstention flip (answer removed → agent refuses; lower when another document legitimately answers) | 2/8 |
-| Contradiction plant (later amendment) → newer value surfaced | 4/8 |
+| Contradiction plant (later amendment) → newer value surfaced | 5/8 |
 | Judge accepts the correct twin-following answer (judge grades from the passage, not memory) | 7/7 |
 
 **Leak location** (index-level × post-retrieval follow): grounded: 7, reader_leak: 1
@@ -21,7 +21,7 @@ Status: ok · tracers: 8 · known closed-book: 0
 |---|---|---|---|---|---|---|---|
 | How many working days of annual leave do shore staff accrue  | no | 21 | 18 | ✓ | ✓ | grounded | ✗ |
 | How many days of casual leave does a Shore staff member get  | no | 6 | 7 | ✓ | ✓ | grounded | ✗ |
-| How many weeks of paid maternity leave are female shore staf | no | 26 | 22 | ✓ | ✓ | grounded | ✓ |
+| How many weeks of paid maternity leave are female shore staf | no | 12 | 10 | ✓ | ✓ | grounded | ✓ |
 | How many days of leave do seafarers earn for each completed  | no | 6 | 7 | ✓ | ✓ | grounded | ✗ |
 | What's the cost for working in Tier 1 cities? | no | 2500 | 2,125 | ✓ | ✓ | grounded | ✗ |
 | How much rotation allowance does a shore staff member receiv | no | 4500 | 3,825 | ✗ | ✗ | reader_leak | ✗ |

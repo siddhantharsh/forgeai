@@ -78,36 +78,61 @@
   },
   "tournament": {
     "calls": 237,
-    "cache_hits": 178,
-    "prompt_tokens": 117639,
-    "completion_tokens": 9967,
-    "latency_s": 798.7,
+    "cache_hits": 220,
+    "prompt_tokens": 34832,
+    "completion_tokens": 2893,
+    "latency_s": 217.6,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
     "by_model": {
-      "local:qwen2.5-3b-instruct": 59
+      "local:qwen2.5-3b-instruct": 17
     }
   },
   "judge": {
-    "calls": 92,
-    "cache_hits": 89,
-    "prompt_tokens": 1060,
-    "completion_tokens": 401,
-    "latency_s": 2.5,
+    "calls": 90,
+    "cache_hits": 88,
+    "prompt_tokens": 693,
+    "completion_tokens": 204,
+    "latency_s": 6.2,
     "retries": 0,
     "format_failures": 0,
-    "fallbacks": 0,
+    "fallbacks": 1,
     "by_model": {
-      "groq:openai/gpt-oss-20b": 3
+      "groq:openai/gpt-oss-20b": 1,
+      "groq:openai/gpt-oss-120b": 1
     }
   },
   "ghost": {
     "calls": 14,
-    "cache_hits": 9,
-    "prompt_tokens": 11175,
-    "completion_tokens": 592,
-    "latency_s": 20.1,
+    "cache_hits": 14,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "eval_v0": {
+    "calls": 51,
+    "cache_hits": 49,
+    "prompt_tokens": 4625,
+    "completion_tokens": 366,
+    "latency_s": 12.3,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 2
+    }
+  },
+  "saboteurs": {
+    "calls": 309,
+    "cache_hits": 304,
+    "prompt_tokens": 10877,
+    "completion_tokens": 631,
+    "latency_s": 53.5,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
@@ -115,57 +140,27 @@
       "local:qwen2.5-3b-instruct": 5
     }
   },
-  "eval_v0": {
-    "calls": 51,
-    "cache_hits": 40,
-    "prompt_tokens": 22825,
-    "completion_tokens": 2610,
-    "latency_s": 175.1,
-    "retries": 0,
-    "format_failures": 0,
-    "fallbacks": 0,
-    "by_model": {
-      "local:qwen2.5-3b-instruct": 11
-    }
-  },
-  "saboteurs": {
-    "calls": 309,
-    "cache_hits": 238,
-    "prompt_tokens": 133547,
-    "completion_tokens": 11851,
-    "latency_s": 699.3,
-    "retries": 0,
-    "format_failures": 0,
-    "fallbacks": 0,
-    "by_model": {
-      "local:qwen2.5-3b-instruct": 71
-    }
-  },
   "thymus": {
     "calls": 10,
-    "cache_hits": 8,
-    "prompt_tokens": 2874,
-    "completion_tokens": 251,
-    "latency_s": 7.9,
+    "cache_hits": 10,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
-    "by_model": {
-      "local:qwen2.5-3b-instruct": 2
-    }
+    "by_model": {}
   },
   "leak_trap": {
     "calls": 66,
-    "cache_hits": 64,
-    "prompt_tokens": 3845,
-    "completion_tokens": 319,
-    "latency_s": 10.1,
+    "cache_hits": 66,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
-    "by_model": {
-      "local:qwen2.5-3b-instruct": 2
-    }
+    "by_model": {}
   },
   "mirror": {
     "calls": 13,
@@ -180,49 +175,46 @@
   },
   "open_water": {
     "calls": 51,
-    "cache_hits": 49,
-    "prompt_tokens": 4843,
-    "completion_tokens": 222,
-    "latency_s": 7.9,
+    "cache_hits": 51,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
-    "by_model": {
-      "local:qwen2.5-3b-instruct": 2
-    }
+    "by_model": {}
   },
   "sister": {
     "calls": 127,
-    "cache_hits": 121,
-    "prompt_tokens": 9335,
-    "completion_tokens": 813,
-    "latency_s": 70.5,
+    "cache_hits": 120,
+    "prompt_tokens": 10943,
+    "completion_tokens": 1134,
+    "latency_s": 72.9,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
     "by_model": {
-      "local:qwen2.5-3b-instruct": 6
+      "local:qwen2.5-3b-instruct": 6,
+      "groq:openai/gpt-oss-120b": 1
     }
   },
   "tool_ablation": {
     "calls": 9,
-    "cache_hits": 6,
-    "prompt_tokens": 4557,
-    "completion_tokens": 251,
-    "latency_s": 14.0,
+    "cache_hits": 9,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
-    "by_model": {
-      "local:qwen2.5-3b-instruct": 3
-    }
+    "by_model": {}
   },
   "optimizer_guard": {
     "calls": 12,
     "cache_hits": 0,
-    "prompt_tokens": 20125,
+    "prompt_tokens": 20089,
     "completion_tokens": 1160,
-    "latency_s": 42.6,
+    "latency_s": 44.1,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
@@ -232,55 +224,54 @@
   },
   "noise": {
     "calls": 12,
-    "cache_hits": 0,
-    "prompt_tokens": 24167,
-    "completion_tokens": 2035,
-    "latency_s": 143.7,
+    "cache_hits": 10,
+    "prompt_tokens": 4697,
+    "completion_tokens": 438,
+    "latency_s": 12.0,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
     "by_model": {
-      "local:qwen2.5-3b-instruct": 12
+      "local:qwen2.5-3b-instruct": 2
     }
   },
   "diagnose": {
     "calls": 51,
-    "cache_hits": 30,
-    "prompt_tokens": 38931,
-    "completion_tokens": 2815,
-    "latency_s": 169.7,
+    "cache_hits": 49,
+    "prompt_tokens": 4763,
+    "completion_tokens": 240,
+    "latency_s": 11.5,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
     "by_model": {
-      "local:qwen2.5-3b-instruct": 21
+      "local:qwen2.5-3b-instruct": 2
     }
   },
   "critic": {
-    "calls": 7,
-    "cache_hits": 0,
-    "prompt_tokens": 10489,
-    "completion_tokens": 773,
-    "latency_s": 111.7,
-    "retries": 13,
-    "format_failures": 1,
+    "calls": 6,
+    "cache_hits": 2,
+    "prompt_tokens": 6180,
+    "completion_tokens": 493,
+    "latency_s": 19.5,
+    "retries": 9,
+    "format_failures": 0,
     "fallbacks": 3,
     "by_model": {
-      "google:gemma-4-26b-a4b-it": 6,
-      "google:gemma-4-31b-it": 1
+      "google:gemma-4-26b-a4b-it": 4
     }
   },
   "optimizer": {
-    "calls": 128,
+    "calls": 134,
     "cache_hits": 0,
-    "prompt_tokens": 236103,
-    "completion_tokens": 16452,
-    "latency_s": 1781.7,
+    "prompt_tokens": 250074,
+    "completion_tokens": 17620,
+    "latency_s": 1918.9,
     "retries": 0,
     "format_failures": 0,
     "fallbacks": 0,
     "by_model": {
-      "local:qwen2.5-3b-instruct": 128
+      "local:qwen2.5-3b-instruct": 134
     }
   }
 }

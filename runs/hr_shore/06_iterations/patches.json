@@ -5,13 +5,13 @@
     "targeted": [
       "USER-029"
     ],
-    "rationale": "The agent failed to ground the numbers '1' and '2500' in the claims section, likely because the rule for copying numbers was not strictly enforced in the format requirements.",
+    "rationale": "The agent failed to include the source passage IDs in the 'claims' field for numbers and cities, violating the grounding requirement.",
     "ops": [
       {
         "op": "MODIFY",
-        "section": "format",
-        "bullet_id": "FOR-1",
-        "text": "Answer in 1-4 short sentences in plain language. Every number, amount, or date used must be explicitly listed in `claims` with its source ID.",
+        "section": "evidence",
+        "bullet_id": "EVI-2",
+        "text": "Every factual statement in your answer must appear in `claims` with the id of the passage that states it. Copy numbers, amounts and dates exactly as the passage writes them.",
         "source": "diagnosis"
       }
     ],
@@ -21,17 +21,16 @@
     "real": {
       "fixed": [],
       "broke": [
-        "CROS-014",
-        "USER-030"
+        "SING-012"
       ],
       "targeted_fixed": [],
       "dev": {
-        "passed": 22,
+        "passed": 23,
         "n": 27,
-        "rate": 0.8148,
+        "rate": 0.8519,
         "ci95": [
-          0.6192,
-          0.937
+          0.6627,
+          0.9581
         ]
       }
     },
@@ -44,15 +43,15 @@
         "twin_follow": 3
       },
       "answerable_before": 14,
-      "answerable_after": 12,
+      "answerable_after": 13,
       "user_view_before": 7,
-      "user_view_after": 6
+      "user_view_after": 7
     },
-    "forecast_brier": 0.81,
+    "forecast_brier": 1.0,
     "baseline_brier": 0.0,
     "decision": "rejected",
     "label": "rejected",
-    "reason": "real-arm gate: no net gain on dev (fixed 0, broke 2); fixed none of the targeted cases; broke 2 passing cases; answerable recall dropped; user-view score dropped",
+    "reason": "real-arm gate: no net gain on dev (fixed 0, broke 1); fixed none of the targeted cases; answerable recall dropped",
     "score_before": {
       "dev": {
         "passed": 24,

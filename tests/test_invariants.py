@@ -219,3 +219,27 @@ def test_unusable_citation_is_repaired_only_when_a_passage_holds_the_claim():
     assert better_source("Late cancellations incur a fee of USD 90.", "tool:csv_lookup", by_id) is None
     assert better_source("Parking is free for patients.", "tool:csv_lookup", by_id) is None
     assert NOT_FOUND.search("The fee for a vaccination is not specified in the provided documents.")
+
+
+def test_fleet_runs_every_brief_it_was_asked_for(tmp_path, monkeypatch):
+    # a local variable once overwrote the list of requested briefs, so only the first one ever ran
+    import forgeai.fleet as fleet
+    ran = []
+
+    def fake_build(brief, docs, out, **kw):
+        ran.append(out.name)
+        raise RuntimeError("stop here")
+
+    monkeypatch.setattr(fleet, "build", fake_build)
+    fleet.run_fleet(None, type("G", (), {"total_tokens": lambda self: 0})(), tmp_path)
+    assert len(ran) == len([d for d in (fleet.ROOT / "fleet").iterdir() if d.is_dir()]) >= 2
+
+
+def test_runtime_fallback_never_counts_as_a_correct_answer():
+    from forgeai.judge.score import judge
+    case = EvalCase(id="A1", category="single_fact", question="q", expected="answer",
+                    key_facts=[KeyFact(label="v", variants=["262"])])
+    a = _run(AgentStep(status="partial", refusal_type="conflict", answer="It is 262.",
+                       claims=[Claim(text="The price is 262", chunk_id="NOPE-9")]))
+    assert any(v.kind == "no_verifiable_claims" for v in a.violations)
+    assert not judge(case, a, None, use_llm=False).passed

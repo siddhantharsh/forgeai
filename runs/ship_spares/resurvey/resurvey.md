@@ -12,13 +12,14 @@ The documents changed, so the previous certificate is **SURVEY-DUE**. The old ev
 |---|---|
 | old agent, old documents | 27/38 |
 | old agent, new documents | 26/38 |
-| regenerated agent, new documents | 26/38 |
+| regenerated agent, new documents | 27/38 |
 
-**What broke and why:** FIXED_BY_UPDATE: 1, STALE_GOLD: 2, unchanged_fail: 10, unchanged_pass: 25
+**What broke and why:** FIXED_BY_UPDATE: 2, STALE_GOLD: 2, unchanged_fail: 9, unchanged_pass: 25
 
 | Case | Class | Question | Answer now |
 |---|---|---|---|
 | SING-002 | STALE_GOLD | What is the price for IMPA 330101 gasket sheet non-asbestos 1.5mm, sheet 1500x15 | The price for IMPA 330101 gasket sheet non-asbestos 1.5mm, sheet 1500x1500 per SHT is $42. |
+| SING-008 | FIXED_BY_UPDATE | What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per  | I couldn't verify a precise answer from the documents. The most relevant passages are: [HP |
 | SING-009 | STALE_GOLD | What percentage is added to the order value for urgent delivery? | The percentage added to the order value for urgent delivery is 15%. |
 | TOOL-027 | FIXED_BY_UPDATE | If the order confirmation was on 19 November 2026, what is the last date for thi | The last date for this order to be within 5 calendar days of order confirmation is Novembe |
 

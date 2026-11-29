@@ -111,10 +111,10 @@
           "answer": "The percentage added to the order value for urgent delivery is 12%."
         },
         "deletion": {
-          "refused": false,
+          "refused": true,
           "old_value_given": false,
           "answer": "The question about the percentage added to the order value for urgent delivery is not covered by the provided documents.",
-          "status": "answer"
+          "status": "refusal"
         }
       },
       "location": "grounded"
@@ -360,7 +360,7 @@
       0
     ],
     "abstention_flip": [
-      1,
+      2,
       8
     ],
     "deleted_value_not_repeated": [

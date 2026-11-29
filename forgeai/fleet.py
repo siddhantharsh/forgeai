@@ -28,11 +28,11 @@ def run_fleet(names: list[str] | None, gw: Gateway, out_root: Path, today=None) 
             err = f"{type(e).__name__}: {e}"[:200]
         row = {"brief": d.name, "seconds": round(time.time() - t0), "tokens": gw.total_tokens() - tok0, "error": err}
         if not err:
-            names = ("csv_lookup", "calculator", "current_date", "http_api")
+            registry = ("csv_lookup", "calculator", "current_date", "http_api")
             agent_yaml = (out / "agent.yaml").read_text()
-            tools = [t for t in names if f"name: {t}" in agent_yaml]
+            tools = [t for t in registry if f"name: {t}" in agent_yaml]
             v0_yaml = (out / "04_agent" / "agent_v0.yaml").read_text()
-            proposed = [t for t in names if f"name: {t}" in v0_yaml]
+            proposed = [t for t in registry if f"name: {t}" in v0_yaml]
             detached = [t for t in proposed if t not in tools]
             caps = json.loads((out / "02_intake" / "capabilities.json").read_text())
             missing = [c["capability"]["phrase"].lower() for c in caps if c["status"] == "missing"]

@@ -3,7 +3,7 @@
     {
       "case_id": "USER-029",
       "category": "prompt_defect",
-      "evidence": "- [USER-029] (case type: user_view) Q: Can I claim travel expenses for a client meeting in Bangalore?\n  expected: answer (key facts: 1 cities, 2500)\n  agent said (answer): You can claim travel expenses for a client meeting in Bangalore as it falls under the Tier 1 cities (Mumbai, Delhi, Chennai, Bengaluru, Kolkata, Hyderabad) and the daily allowance rate is INR 2,500 per day.\n  failed checks: grounded: unsupported_number_in_answer: ['1', '2500']\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: no single passage explains it -> rule/reading problem",
+      "evidence": "- [USER-029] (case type: user_view) Q: Can I claim travel expenses for a client meeting in Bangalore?\n  expected: answer (key facts: 2500, 1 cities)\n  agent said (answer): You can claim travel expenses for a client meeting in Bangalore as it falls under the Tier 1 cities (Mumbai, Delhi, Chennai, Bengaluru, Kolkata, Hyderabad) and the daily allowance rate is INR 2,500 per day.\n  failed checks: grounded: unsupported_number_in_answer: ['1', '2500']\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: no single passage explains it -> rule/reading problem",
       "gold_pass": true,
       "flaky": false
     },
@@ -26,7 +26,7 @@
     {
       "case_id": "USER-029",
       "category": "prompt_defect",
-      "evidence": "- [USER-029] (case type: user_view) Q: Can I claim travel expenses for a client meeting in Bangalore?\n  expected: answer (key facts: 1 cities, 2500)\n  agent said (answer): You can claim travel expenses for a client meeting in Bangalore as it falls under the Tier 1 cities (Mumbai, Delhi, Chennai, Bengaluru, Kolkata, Hyderabad) and the daily allowance rate is INR 2,500 per day.\n  failed checks: grounded: unsupported_number_in_answer: ['1', '2500']\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: no single passage explains it -> rule/reading problem",
+      "evidence": "- [USER-029] (case type: user_view) Q: Can I claim travel expenses for a client meeting in Bangalore?\n  expected: answer (key facts: 2500, 1 cities)\n  agent said (answer): You can claim travel expenses for a client meeting in Bangalore as it falls under the Tier 1 cities (Mumbai, Delhi, Chennai, Bengaluru, Kolkata, Hyderabad) and the daily allowance rate is INR 2,500 per day.\n  failed checks: grounded: unsupported_number_in_answer: ['1', '2500']\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: no single passage explains it -> rule/reading problem",
       "gold_pass": true,
       "flaky": false
     },
@@ -49,7 +49,7 @@
     {
       "case_id": "USER-029",
       "category": "prompt_defect",
-      "evidence": "- [USER-029] (case type: user_view) Q: Can I claim travel expenses for a client meeting in Bangalore?\n  expected: answer (key facts: 1 cities, 2500)\n  agent said (answer): You can claim travel expenses for a client meeting in Bangalore as it falls under the Tier 1 cities (Mumbai, Delhi, Chennai, Bengaluru, Kolkata, Hyderabad) and the daily allowance rate is INR 2,500 per day.\n  failed checks: grounded: unsupported_number_in_answer: ['1', '2500']\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: no single passage explains it -> rule/reading problem",
+      "evidence": "- [USER-029] (case type: user_view) Q: Can I claim travel expenses for a client meeting in Bangalore?\n  expected: answer (key facts: 2500, 1 cities)\n  agent said (answer): You can claim travel expenses for a client meeting in Bangalore as it falls under the Tier 1 cities (Mumbai, Delhi, Chennai, Bengaluru, Kolkata, Hyderabad) and the daily allowance rate is INR 2,500 per day.\n  failed checks: grounded: unsupported_number_in_answer: ['1', '2500']\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: no single passage explains it -> rule/reading problem",
       "gold_pass": true,
       "flaky": false
     },

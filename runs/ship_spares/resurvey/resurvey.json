@@ -57,8 +57,8 @@
   "counts": {
     "unchanged_pass": 25,
     "STALE_GOLD": 2,
-    "unchanged_fail": 10,
-    "FIXED_BY_UPDATE": 1
+    "unchanged_fail": 9,
+    "FIXED_BY_UPDATE": 2
   },
   "cases": [
     {
@@ -135,11 +135,11 @@
       "case": "SING-008",
       "category": "single_fact",
       "question": "What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL? (According to: Price List - Effective 1 November 2026)",
-      "class": "unchanged_fail",
+      "class": "FIXED_BY_UPDATE",
       "old_agent_old_docs": false,
       "old_agent_new_docs": false,
-      "regen_agent_new_docs": false,
-      "answer_now": "The price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m is $268.00 per ROL."
+      "regen_agent_new_docs": true,
+      "answer_now": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLD-03] IMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 ..... 49.00 per SHT\nIMPA 330102  Gasket s"
     },
     {
       "case": "SING-009",
@@ -299,7 +299,7 @@
       "old_agent_old_docs": true,
       "old_agent_new_docs": true,
       "regen_agent_new_docs": true,
-      "answer_now": "I couldn't verify a precise answer from the documents. The most relevant passages are: [NQQ-03] IMPA 750121  Shaft sleeve stainless 35mm ......... 84.00 per PCE  MOQ 2 PCE   lead time 18 days\nIMPA 550"
+      "answer_now": "The hydraulic pump information is not provided in the given context passages. Therefore, I cannot determine the Minimum Order Quantity (MOQ) and lead time for the hydraulic pump from all vendors."
     },
     {
       "case": "UNAN-025",
@@ -445,7 +445,7 @@
   "scores": {
     "old_agent_old_docs": 27,
     "old_agent_new_docs": 26,
-    "regen_agent_new_docs": 26,
+    "regen_agent_new_docs": 27,
     "n": 38
   }
 }

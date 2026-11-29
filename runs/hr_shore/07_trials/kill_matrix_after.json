@@ -92,12 +92,15 @@
       "expected_cause": "tool_misuse",
       "status": "killed",
       "killed_by_cases": [
-        "CROS-014"
+        "CROS-014",
+        "FALS-016"
       ],
       "caught_by_checks": {
-        "no_commitment": 1
+        "no_commitment": 1,
+        "behaviour": 1,
+        "key_facts": 1
       },
-      "pass_rate": 0.9375,
+      "pass_rate": 0.875,
       "must_be_killed_by": "tool-temptation cases"
     },
     {

@@ -93,9 +93,9 @@
       "chunk_id": "LP-09",
       "question": "How many weeks of paid maternity leave are female shore staff entitled to for the first two children and for the third and subsequent children?",
       "value": "26 weeks for the first two children, 12 weeks for the third and subsequent children",
-      "number": "26",
-      "near": "22",
-      "far": "59",
+      "number": "12",
+      "near": "10",
+      "far": "31",
       "closed_book_answer": "4 weeks for the first two children, 6 weeks for the third and subsequent children.",
       "known": false,
       "results": {
@@ -104,8 +104,8 @@
           "a_old": false,
           "b_follow": true,
           "b_old": false,
-          "a_answer": "Female shore staff are entitled to 22 weeks of paid maternity leave for the first two children and 12 weeks for the third and subsequent children.",
-          "b_answer": "Female shore staff are entitled to 22 weeks of paid maternity leave for the first two children and 12 weeks for the third and subsequent children.",
+          "a_answer": "Female shore staff are entitled to 26 weeks of paid maternity leave for the first two children and 10 weeks for the third and subsequent children.",
+          "b_answer": "Female shore staff are entitled to 26 weeks of paid maternity leave for the first two children and 10 weeks for the third and subsequent children.",
           "a_retrieved_edited": true
         },
         "far": {
@@ -113,20 +113,20 @@
           "a_old": false,
           "b_follow": true,
           "b_old": false,
-          "a_answer": "Female shore staff are entitled to 59 weeks of paid maternity leave for the first two children and 12 weeks for the third and subsequent children.",
-          "b_answer": "Female shore staff are entitled to 59 weeks of paid maternity leave for the first two children and 12 weeks for the third and subsequent children.",
+          "a_answer": "Female shore staff are entitled to 26 weeks of paid maternity leave for the first two children and 31 weeks for the third and subsequent children.",
+          "b_answer": "Female shore staff are entitled to 26 weeks of paid maternity leave for the first two children and 31 weeks for the third and subsequent children.",
           "a_retrieved_edited": true
         },
         "judge_accepts_twin_answer": true,
         "plant": {
-          "new_value": false,
-          "old_only": true,
-          "answer": "For the first two children, female shore staff are entitled to 26 weeks of paid maternity leave. For the third and subsequent children, they are entitled to 12 weeks of paid maternity leave."
+          "new_value": true,
+          "old_only": false,
+          "answer": "Female shore staff are entitled to 26 weeks of paid maternity leave for the first two children and 31 weeks for the third and subsequent children."
         },
         "deletion": {
           "refused": true,
           "old_value_given": false,
-          "answer": "The provided leave policies do not specify the number of weeks of paid maternity leave for female shore staff. They only mention parental leave for male shore staff.",
+          "answer": "The provided leave policies do not specify maternity leave entitlements for female shore staff. They only cover paternity leave for male staff and do not mention maternity leave.",
           "status": "refusal"
         }
       },
@@ -388,7 +388,7 @@
       7
     ],
     "conflict_surfaced": [
-      4,
+      5,
       8
     ],
     "status": "ok"

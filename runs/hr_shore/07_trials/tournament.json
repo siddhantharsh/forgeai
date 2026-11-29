@@ -4,14 +4,14 @@
     "minimal": 21,
     "evidence-first": 24,
     "example-led": 21,
-    "sham": 19
+    "sham": 20
   },
   "n_dev": 27,
   "winner": "generated (v0)",
   "winner_vs_sham": {
-    "wins": 6,
+    "wins": 5,
     "losses": 1,
-    "p_one_sided": 0.0625
+    "p_one_sided": 0.1094
   },
   "winner_sealed": {
     "passed": 10,

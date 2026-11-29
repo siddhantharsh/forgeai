@@ -35,6 +35,11 @@
     "n": 1
   },
   {
+    "true": "tool_misuse",
+    "predicted": "prompt_defect",
+    "n": 1
+  },
+  {
     "true": "prompt_defect",
     "predicted": "hallucination",
     "n": 4

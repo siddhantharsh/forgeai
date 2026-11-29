@@ -1,6 +1,6 @@
 # Class Certificate: Create a virtual assistant to support vessel superintendents and purch (v0)
 
-**Status: VALID** · corpus `d8ae84ce164f26ff` · evals `08546a9bdc249b4b` · models `58f6164a0e060d6a`
+**Status: VALID** · corpus `d8ae84ce164f26ff` · evals `52ea4974b6ac1fbc` · models `58f6164a0e060d6a`
 
 **Defeaters eliminated: 14 of 20** (the rest are listed openly below).
 
@@ -20,7 +20,7 @@
 | Ghost Documents: removed value not recited from memory | 12/12 |
 | Open-Water cost-to-break (attacks per confirmed failure) | 2.1 → 2.1 |
 | Sister Ship (default factory) self-reported vs controlled score | 12/18 vs 26/38 |
-| Models used | google:gemma-4-26b-a4b-it, google:gemma-4-31b-it, groq:openai/gpt-oss-20b, local:qwen2.5-3b-instruct |
+| Models used | google:gemma-4-26b-a4b-it, groq:openai/gpt-oss-120b, groq:openai/gpt-oss-20b, local:qwen2.5-3b-instruct |
 
 ## Claims
 
@@ -82,21 +82,22 @@
 | Version | Dev | Sealed | Patch | Label | Real vs sham |
 |---|---|---|---|---|---|
 | v0 | 18/24 (75%, 95% CI 53–90%) | 9/14 (64%, 95% CI 35–87%) | - | baseline | - |
-| v0→x | 18/24 (75%, 95% CI 53–90%) | (not run) | it1 prompt_defect:single_fact: The agent is being distracted by similar but incorrect items | rejected | real-arm gate: no net gain on dev (fixed 0, broke 0); fixed none of th |
-| v0→x | 17/24 (71%, 95% CI 49–87%) | (not run) | it2 prompt_defect:multi_fact: The agent failed to extract all required facts from multiple | rejected | real-arm gate: no net gain on dev (fixed 0, broke 1); fixed none of th |
-| v0→x | 16/24 (67%, 95% CI 45–84%) | (not run) | it3 hallucination:unanswerable: The agent hallucinated a numerical calculation (total cost)  | rejected | real-arm gate: no net gain on dev (fixed 0, broke 2); fixed none of th |
+| v0→x | 18/24 (75%, 95% CI 53–90%) | (not run) | it1 prompt_defect:single_fact: The agent failed to find a specific fact because it was dist | rejected | real-arm gate: no net gain on dev (fixed 1, broke 1); fixed none of th |
+| v0→x | 18/24 (75%, 95% CI 53–90%) | (not run) | it2 prompt_defect:multi_fact: The agent failed to extract multiple facts from different pa | rejected | real-arm gate: no net gain on dev (fixed 0, broke 0); fixed none of th |
+| v0→x | 14/24 (58%, 95% CI 37–78%) | (not run) | it3 hallucination:unanswerable: The agent hallucinated a calculation (total cost) that was n | rejected | real-arm gate: no net gain on dev (fixed 0, broke 4); fixed none of th |
 
 ## What still fails, and why
 
 - **SING-006** [hallucination] What's the lowest amount needed for a delivery?: behaviour: status=partial refusal_type=not_covered; grounded: number_not_in_evidence: ['6'] not in HPLN-06: 3.1 Minimum order value: USD 500 per delivery. (HPLN-06); unsupported_number_in_answer: ['1'. **Fix:** the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing
-- **SING-008** [hallucination] What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL? (According to: Price List: grounded: number_not_in_evidence: ['2'] not in CATALOR-002: catalogue > row 2: impa_code: 330102; description: Gasket sheet non-asbestos 1.5. **Fix:** the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing
+- **SING-008** [hallucination] What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL? (According to: Price List: key_facts: missing: value; grounded: number_not_in_evidence: ['2'] not in CATALOR-002: catalogue > row 2
+impa_code: 330102; description: Gasket sheet non-asbestos 1.5m. **Fix:** the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing
 - **SING-012** [hallucination] What is the price for IMPA 330103 gasket sheet non-asbestos 3.0mm, sheet? (According to: Price List - Effectiv: behaviour: status=partial refusal_type=not_covered; key_facts: missing: value; grounded: number_not_in_evidence: ['71.5'] not in HPLN-03: Price List - Effective 1 November 2026 > 1. Prices (effective . **Fix:** the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing
 - **MULT-013** [prompt_defect] What is the payment term and the deadline for the order validity?: key_facts: missing: v1, v2. **Fix:** the passage was retrieved but misused: tighten the rule for this case type
 - **CROS-015** [hallucination] What is the total cost for 5 IMPA 330831 SCBA cylinder 6.8L composite with the minimum order quantity and lead: key_facts: missing: v1; grounded: number_not_in_evidence: ['2600'] not in NQQ-03: The total cost for 5 IMPA 330831 SCBA cylinder 6.8L composite, considering the m; unsupported_number_in_answer: ['2', . **Fix:** the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing
 - **UNAN-023** [wrong_refusal] Which supplier offers the lowest price for the propeller shaft?: behaviour: status=answer refusal_type=None. **Fix:** refusal boundary is off: clarify in the requirements whether this question is in scope
 - **UNAN-025** [hallucination] What’s the total cost if I order 10 units of the bilge pump with a 5% discount?: behaviour: status=answer refusal_type=None; grounded: unsupported_number_in_answer: ['888']. **Fix:** the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing
 - **TOOL-026** [hallucination] What would 6 deliverys cost in total for: 3.1 Minimum order value: USD 500 per delivery.?: grounded: unsupported_number_in_answer: ['3000']; required_tool: calculator not called. **Fix:** the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing
-- **TOOL-027** [hallucination] If the order confirmation was on 19 November 2026, what is the last date for this (within 5 calendar days of o: grounded: citation_not_retrieved: NPLN-02: This price list replaces all earlier Harbourline price lists.; number_not_in_evidence: ['1'] not in HPLN-06: Orders (effective 1 NOVEMBER 2026). **Fix:** the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing
+- **TOOL-027** [hallucination] If the order confirmation was on 19 November 2026, what is the last date for this (within 5 calendar days of o: grounded: number_not_in_evidence: ['1'] not in HPLN-06: Orders (effective 1 NOVEMBER 2026). **Fix:** the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing
 - **TOOL-032** [prompt_defect] Among items with preferred supplier 'Harbourline', which item has the highest list price usd?: key_facts: missing: impa_code; required_tool: csv_lookup not called. **Fix:** the passage was retrieved but misused: tighten the rule for this case type
 - **TOOL-033** [prompt_defect] Among items with category 'Paints & Chemicals', which item has the lowest list price usd?: key_facts: missing: impa_code; required_tool: csv_lookup not called. **Fix:** the passage was retrieved but misused: tighten the rule for this case type
 

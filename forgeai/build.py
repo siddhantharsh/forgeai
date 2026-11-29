@@ -32,6 +32,8 @@ class Run:
         self.resume = resume
         self.t0 = time.time()
         self.log_lines: list[str] = []
+        if not resume:  # a fresh build starts a fresh log; a resumed one appends to the interrupted run's
+            self.p("build.log").unlink(missing_ok=True)
 
     def p(self, name: str) -> Path:
         return self.dir / name

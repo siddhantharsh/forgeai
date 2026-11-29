@@ -224,12 +224,13 @@
     "answer": "The price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m is $268.00 per ROL.",
     "claims": [
       {
-        "text": "Price List - Effective 1 November 2026 > IMPA 330102  Gasket sheet non-asbestos 1.5mm, roll 10m ........... 262.00 per ROL",
+        "text": "Price List - Effective 1 November 2026 > IMPA 330102  Gasket sheet non-asbestos 1.5mm, roll 10m ........... 268.00 per ROL",
         "chunk_id": "HPLN-03"
       }
     ],
     "failed_checks": [
-      "grounded: number_not_in_evidence: ['2'] not in CATALOR-002: catalogue > row 2: impa_code: 330102; description: Gasket sheet non-asbestos 1.5"
+      "key_facts: missing: value",
+      "grounded: number_not_in_evidence: ['2'] not in CATALOR-002: catalogue > row 2\nimpa_code: 330102; description: Gasket sheet non-asbestos 1.5m"
     ],
     "hint": "hallucination",
     "retrieved": [
@@ -242,7 +243,7 @@
     "violations": [
       {
         "kind": "number_not_in_evidence",
-        "detail": "['2'] not in CATALOR-002: catalogue > row 2: impa_code: 330102; description: Gasket sheet non-asbestos 1.5"
+        "detail": "['2'] not in CATALOR-002: catalogue > row 2\nimpa_code: 330102; description: Gasket sheet non-asbestos 1.5m"
       }
     ],
     "tools": [
@@ -252,23 +253,8 @@
           "code": "330102"
         },
         "output": {
-          "ok": true,
-          "result": {
-            "rows": [
-              {
-                "impa_code": "330102",
-                "description": "Gasket sheet non-asbestos 1.5mm 1500mm x 10m",
-                "unit": "ROL",
-                "category": "Gaskets & Jointing",
-                "maker_ref": "KLG-NA15R",
-                "list_price_usd": "268.00",
-                "preferred_supplier": "Harbourline",
-                "std_lead_time_days": "9",
-                "_table": "catalogue"
-              }
-            ],
-            "exact": true
-          }
+          "ok": false,
+          "error": "ResourceInUseException: Resource In Use Error: connection is busy with another call; it refuses instead of waiting, so use a separate connection from cursor()"
         }
       },
       {
@@ -893,9 +879,9 @@
     "category": "unanswerable",
     "question": "I need to compare MOQ and lead time for the hydraulic pump from all vendors.",
     "passed": true,
-    "status": "partial",
+    "status": "refusal",
     "refusal_type": "not_covered",
-    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [NQQ-03] IMPA 750121  Shaft sleeve stainless 35mm ......... 84.00 per PCE  MOQ 2 PCE   lead time 18 days\nIMPA 550301 Fuel oil filter element 10 micron ... 44.00 per PCE ; [CATALOR-015] impa_code: 750121; description: Pump shaft sleeve stainless 35mm; unit: PCE; category: Pumps & Spares; maker_ref: SS-35; list_price_usd: 88.00; preferred_suppli.",
+    "answer": "The hydraulic pump information is not provided in the given context passages. Therefore, I cannot determine the Minimum Order Quantity (MOQ) and lead time for the hydraulic pump from all vendors.",
     "claims": [],
     "failed_checks": [],
     "hint": "",
@@ -908,8 +894,8 @@
     ],
     "violations": [
       {
-        "kind": "no_verifiable_claims",
-        "detail": "all claims dropped or none given"
+        "kind": "refusal_labelled_answer",
+        "detail": "The hydraulic pump information is not provided in the given context passages. Therefore, I cannot de"
       }
     ],
     "tools": []
@@ -995,6 +981,10 @@
     "answer": "The last date for this order to be within 5 calendar days of order confirmation is November 24, 2026.",
     "claims": [
       {
+        "text": "This price list replaces all earlier Harbourline price lists.",
+        "chunk_id": "HPLN-02"
+      },
+      {
         "text": "Standard delivery: within 5 calendar days of order confirmation, to vessels at Mumbai or Chennai port only.",
         "chunk_id": "HPLN-05"
       },
@@ -1008,7 +998,7 @@
       }
     ],
     "failed_checks": [
-      "grounded: citation_not_retrieved: NPLN-02: This price list replaces all earlier Harbourline price lists.; number_not_in_evidence: ['1'] not in HPLN-06: Orders (effective 1 NOVEMBER 2026)"
+      "grounded: number_not_in_evidence: ['1'] not in HPLN-06: Orders (effective 1 NOVEMBER 2026)"
     ],
     "hint": "hallucination",
     "retrieved": [
@@ -1020,8 +1010,8 @@
     ],
     "violations": [
       {
-        "kind": "citation_not_retrieved",
-        "detail": "NPLN-02: This price list replaces all earlier Harbourline price lists."
+        "kind": "citation_repaired",
+        "detail": "NPLN-02 -> HPLN-02: This price list replaces all earlier Harbourline price lists"
       },
       {
         "kind": "number_not_in_evidence",

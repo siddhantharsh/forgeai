@@ -4,7 +4,7 @@
   "status": "VALID",
   "hashes": {
     "corpus": "d8ae84ce164f26ff",
-    "evals": "08546a9bdc249b4b",
+    "evals": "52ea4974b6ac1fbc",
     "models": "58f6164a0e060d6a"
   },
   "headline": {
@@ -20,7 +20,7 @@
     "Ghost Documents: removed value not recited from memory": "12/12",
     "Open-Water cost-to-break (attacks per confirmed failure)": "2.1 \u2192 2.1",
     "Sister Ship (default factory) self-reported vs controlled score": "12/18 vs 26/38",
-    "Models used": "google:gemma-4-26b-a4b-it, google:gemma-4-31b-it, groq:openai/gpt-oss-20b, local:qwen2.5-3b-instruct"
+    "Models used": "google:gemma-4-26b-a4b-it, groq:openai/gpt-oss-120b, groq:openai/gpt-oss-20b, local:qwen2.5-3b-instruct"
   },
   "claims": [
     {
@@ -308,25 +308,25 @@
       "version": "0\u2192x",
       "dev": "18/24 (75%, 95% CI 53\u201390%)",
       "sealed": "(not run)",
-      "patch": "it1 prompt_defect:single_fact: The agent is being distracted by similar but incorrect items",
+      "patch": "it1 prompt_defect:single_fact: The agent failed to find a specific fact because it was dist",
+      "label": "rejected",
+      "sham": "real-arm gate: no net gain on dev (fixed 1, broke 1); fixed none of th"
+    },
+    {
+      "version": "0\u2192x",
+      "dev": "18/24 (75%, 95% CI 53\u201390%)",
+      "sealed": "(not run)",
+      "patch": "it2 prompt_defect:multi_fact: The agent failed to extract multiple facts from different pa",
       "label": "rejected",
       "sham": "real-arm gate: no net gain on dev (fixed 0, broke 0); fixed none of th"
     },
     {
       "version": "0\u2192x",
-      "dev": "17/24 (71%, 95% CI 49\u201387%)",
+      "dev": "14/24 (58%, 95% CI 37\u201378%)",
       "sealed": "(not run)",
-      "patch": "it2 prompt_defect:multi_fact: The agent failed to extract all required facts from multiple",
+      "patch": "it3 hallucination:unanswerable: The agent hallucinated a calculation (total cost) that was n",
       "label": "rejected",
-      "sham": "real-arm gate: no net gain on dev (fixed 0, broke 1); fixed none of th"
-    },
-    {
-      "version": "0\u2192x",
-      "dev": "16/24 (67%, 95% CI 45\u201384%)",
-      "sealed": "(not run)",
-      "patch": "it3 hallucination:unanswerable: The agent hallucinated a numerical calculation (total cost) ",
-      "label": "rejected",
-      "sham": "real-arm gate: no net gain on dev (fixed 0, broke 2); fixed none of th"
+      "sham": "real-arm gate: no net gain on dev (fixed 0, broke 4); fixed none of th"
     }
   ],
   "remaining_failures": [
@@ -341,7 +341,7 @@
       "case": "SING-008",
       "category": "hallucination",
       "question": "What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL? (According to: Price List - Effective 1 November 2026)",
-      "why": "grounded: number_not_in_evidence: ['2'] not in CATALOR-002: catalogue > row 2: impa_code: 330102; description: Gasket sheet non-asbestos 1.5",
+      "why": "key_facts: missing: value; grounded: number_not_in_evidence: ['2'] not in CATALOR-002: catalogue > row 2\nimpa_code: 330102; description: Gasket sheet non-asbestos 1.5m",
       "fix": "the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing"
     },
     {
@@ -390,7 +390,7 @@
       "case": "TOOL-027",
       "category": "hallucination",
       "question": "If the order confirmation was on 19 November 2026, what is the last date for this (within 5 calendar days of order confirmation)?",
-      "why": "grounded: citation_not_retrieved: NPLN-02: This price list replaces all earlier Harbourline price lists.; number_not_in_evidence: ['1'] not in HPLN-06: Orders (effective 1 NOVEMBER 2026)",
+      "why": "grounded: number_not_in_evidence: ['1'] not in HPLN-06: Orders (effective 1 NOVEMBER 2026)",
       "fix": "the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing"
     },
     {

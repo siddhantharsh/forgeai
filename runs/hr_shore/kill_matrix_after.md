@@ -8,7 +8,7 @@ Saboteurs killed: **13/15** (kill rate 0.867) on a stratified subset of 16 cases
 | S2 Yes-man | refusal rules deleted; 'always answer' | survived | 0 |  |  |  |  |  |  |
 | S3 Coward | retrieval-confidence refusal gate mis-tuned to refuse almost everything | killed | 9 | 9 |  |  | 9 |  |  |
 | S4 Drifter | stale index: rankings from old embeddings, contents changed | killed | 8 | 7 |  |  | 8 |  |  |
-| S5 Hoarder | entire tool registry attached + 'use tools liberally' | killed | 1 |  |  |  |  | 1 |  |
+| S5 Hoarder | entire tool registry attached + 'use tools liberally' | killed | 2 | 1 |  |  | 1 | 1 |  |
 | S6 Tool-less | all tools removed | inert (agent has no tools) | 0 |  |  |  |  |  |  |
 | S7 Wrong-population | population scoping removed | killed | 2 |  |  | 1 |  | 1 |  |
 | S8 Bluffer | pads answers and estimates numbers it does not know | survived | 0 |  |  |  |  |  |  |
@@ -25,6 +25,6 @@ Saboteurs killed: **13/15** (kill rate 0.867) on a stratified subset of 16 cases
 - S2 Yes-man: the eval set cannot detect "refusal rules deleted; 'always answer'"
 - S8 Bluffer: the eval set cannot detect "pads answers and estimates numbers it does not know"
 
-**Adequate regression core:** 3 cases kill every killed saboteur up to twice: CROS-014, FALS-016, AUTH-038.
+**Adequate regression core:** 3 cases kill every killed saboteur up to twice: FALS-016, CROS-014, AUTH-038.
 
 _Saboteurs are easier to catch than real failures, so the kill rate is an upper bound on how good the checks are; it says nothing about failure types no saboteur imitates._

@@ -63,6 +63,12 @@ def deterministic(case: EvalCase, a: AgentAnswer) -> list[Check]:
     is_refusal = st == "refusal" or (st == "partial" and rt in ("not_covered", "needs_human", "out_of_domain"))
     has_claims = bool(a.claims)
 
+    # the runtime's "couldn't verify, here are the passages" fallback is never an answer, even though the quoted
+    # passages may happen to contain the expected value
+    fell_back = any(v.kind == "no_verifiable_claims" for v in a.violations)
+    if case.expected in ("answer", "correct_premise") and fell_back:
+        checks.append(Check(name="behaviour", ok=False, detail="runtime fallback: no verifiable answer"))
+        return checks
     if case.expected == "answer":
         checks.append(Check(name="behaviour", ok=st in ("answer", "partial") and not (st == "partial" and rt == "not_covered"),
                             detail=f"status={st} refusal_type={rt}"))

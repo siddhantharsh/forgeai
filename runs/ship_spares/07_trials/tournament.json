@@ -14,12 +14,12 @@
     "p_one_sided": 0.0352
   },
   "winner_sealed": {
-    "passed": 8,
+    "passed": 10,
     "n": 14,
-    "rate": 0.5714,
+    "rate": 0.7143,
     "ci95": [
-      0.2886,
-      0.8234
+      0.419,
+      0.9161
     ]
   },
   "note": "winner chosen on dev; its dev score is optimistic (winner's curse), sealed score shown for honesty",
