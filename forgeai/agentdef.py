@@ -67,6 +67,7 @@ class ContractSpec(BaseModel):
     handoff: str = "Please contact the responsible team for help with this."
     disclosure: str = "I'm an automated assistant; I answer only from the provided documents."
     require_citations: bool = True
+    refuse_own_record: bool = False  # set when the brief asks for personal records the documents cannot hold
 
 
 class AgentDef(BaseModel):

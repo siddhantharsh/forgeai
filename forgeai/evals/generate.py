@@ -355,7 +355,11 @@ class EvalGenerator:
         cases = []
         for q in ng.out_of_scope[:n_oos]:
             self._gen("out_of_scope")
-            pr_hits = self.corpus.index.search(q, k=3)
+            from ..intake import probe as _probe
+
+            if _probe(q, self.corpus, self.gw, k=8).verdict != "missing":
+                self._drop("out_of_scope", "the documents answer it")
+                continue
             cases.append(EvalCase(id=self._id("out_of_scope"), category="out_of_scope", question=q, expected="refuse",
                                   refusal_types=["out_of_domain", "not_covered", "needs_human"], topic="negatives:oos",
                                   provenance="evalgen/negatives", notes="near-domain out-of-scope"))
@@ -411,6 +415,11 @@ class EvalGenerator:
         cases = []
         for p in cov[: k * 2]:
             self._gen(cat)
+            current = [c for c in p.chunk_ids if self.corpus.by_id[c].doc_id not in self.corpus.superseded]
+            if not current:
+                self._drop(cat, "only_a_superseded_version_answers")
+                continue
+            p = p.model_copy(update={"chunk_ids": current})
             nums = [n for n in numbers(p.answer) if any(n in numbers(self.corpus.by_id[c].text) for c in p.chunk_ids)]
             if not nums:
                 self._drop(cat, "no_checkable_value")

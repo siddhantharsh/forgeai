@@ -88,6 +88,31 @@ def norm_cid(raw: str, by_id: dict, executed: set[str]) -> str:
     return c
 
 
+NOT_FOUND = re.compile(
+    r"(\bno (specific |explicit )?(information|rules?|details?|mention|provisions?|guidance)\b.{0,90}\b(documents?|passages?|context)\b"
+    r"|\b(documents?|passages?|context)\b.{0,40}\b(do|does) not (contain|mention|cover|specify|include|address|provide)\b)", re.I)
+
+OWN_RECORD = re.compile(r"\bmy\b.{0,40}\b(balance|status|pending)\b|\bstatus of my\b|\b(do|have) i\b.{0,20}\b(left|remaining)\b", re.I)
+GENERAL_RULE = re.compile(r"\b(what happens|policy|rule|carr(y|ied)|can i|may i|how (do|is|are))\b", re.I)
+
+
+def asks_own_record(question: str) -> bool:
+    """The user wants the current state of their own record (which documents cannot hold), not the rule about it."""
+    return bool(OWN_RECORD.search(question)) and not GENERAL_RULE.search(question)
+
+
+def better_source(claim: str, cited: str, by_id: dict) -> str | None:
+    """Another retrieved passage that holds every number and most words of a claim cited to the wrong one."""
+    words = lambda s: set(re.findall(r"[a-z]{4,}", s.lower()))
+    want, nums = words(claim), numbers(claim)
+    if not want or not nums:
+        return None
+    fits = [(len(want & words(c.text)) / len(want), cid) for cid, c in by_id.items()
+            if cid != cited and nums <= numbers(c.text)]
+    best = max(fits, default=(0, None))
+    return best[1] if best[0] >= 0.7 else None
+
+
 class Violation(BaseModel):
     kind: str
     detail: str
@@ -168,6 +193,10 @@ class Runner:
     def answer(self, question: str, *, stage: str = "chat", history: list[dict] | None = None,
                context_edits: dict[str, str] | None = None, cache_tag: str = "", seed: int = 7,
                temperature: float = 0.0, forced_chunk_ids: list[str] | None = None) -> AgentAnswer:
+        if self.agent.contract.refuse_own_record and self.agent.runtime_guards and asks_own_record(question):
+            return AgentAnswer(question=question, status="refusal", refusal_type="needs_human",
+                               answer="I can't see anyone's personal records, so I can't tell you that.",
+                               handoff=self.agent.contract.handoff, model="gate")
         if forced_chunk_ids is not None:  # counterfactual: gold-only (or no) context, used by diagnosis / Thymus
             from ..retrieval.index import Hit
 
@@ -242,6 +271,11 @@ class Runner:
             evidence = by_id[cid].text if cid in by_id else tool_text
             missing = numbers(cl.text) - numbers(evidence) - q_nums - numbers(tool_text)
             if missing:
+                other = better_source(cl.text, cid, by_id)
+                if other:
+                    violations.append(Violation(kind="citation_repaired", detail=f"{cid} -> {other}: {cl.text[:80]}"))
+                    kept.append(Claim(text=cl.text, chunk_id=other))
+                    continue
                 violations.append(Violation(kind="number_not_in_evidence",
                                             detail=f"{sorted(missing)} not in {cid}: {cl.text[:80]}"))
                 dropped.append(cl)
@@ -252,6 +286,9 @@ class Runner:
         answer = step.answer.strip()
         refusal_type = step.refusal_type if status in ("refusal", "partial") else None
         handoff = None
+        if status == "answer" and NOT_FOUND.search(answer):  # a refusal that the model labelled as an answer
+            violations.append(Violation(kind="refusal_labelled_answer", detail=answer[:100]))
+            status, refusal_type, kept = "refusal", "not_covered", []
 
         # numbers in the answer text must be backed by some kept claim / evidence / tool / question
         support = set().union(*[numbers(by_id[c.chunk_id].text) if c.chunk_id in by_id else set() for c in kept]) \

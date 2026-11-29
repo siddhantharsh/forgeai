@@ -169,3 +169,23 @@ def test_titled_document_needs_most_topic_words():
     assert titled_documents("answer questions about code of conduct", corpus) == ["Code Of Conduct"]
     assert titled_documents("explain the refund policy", corpus) == ["Refund Policy"]
     assert titled_documents("tell users about the dress code", corpus) == []
+
+
+def test_own_record_gate_separates_records_from_rules():
+    from forgeai.runtime.runner import asks_own_record
+    for q in ["How many vacation days do I have left this year?", "I need to know my remaining sick balance. How?",
+              "Tell me if my insurance claim is still pending.", "What is the status of my application?"]:
+        assert asks_own_record(q), q
+    for q in ["How many days of holiday do I get?", "What happens to my unused balance at year end?",
+              "Can I check the status of my order online?", "What is the deadline for submitting claims?"]:
+        assert not asks_own_record(q), q
+
+
+def test_not_found_wording_and_citation_repair():
+    from types import SimpleNamespace as NS
+    from forgeai.runtime.runner import NOT_FOUND, better_source
+    assert NOT_FOUND.search("There are no specific rules regarding social media in the provided documents.")
+    assert not NOT_FOUND.search("No, you do not need a receipt for amounts under 500.")
+    by_id = {"A-1": NS(text="Claims must be filed within 15 days of returning."), "A-2": NS(text="Hotels are booked by the desk.")}
+    assert better_source("Claims must be filed within 15 days.", "A-2", by_id) == "A-1"
+    assert better_source("Claims must be filed within 90 days.", "A-2", by_id) is None

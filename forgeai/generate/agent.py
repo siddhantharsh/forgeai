@@ -131,7 +131,9 @@ def generate_agent(spec: BriefSpec, req: Requirements, corpus: Corpus, probed: l
 
     retrieval = RetrievalSpec(top_k=5, pool=30, rerank=False, chunk_max_chars=700, recency_precedence=True,
                               applicability_mode="soft" if req.population else "off", applicability=req.population)
+    refused = {c.capability.id for c in req.capabilities if c.status == "missing"}
     contract = ContractSpec(
+        refuse_own_record=any(c.kind == "personal_data" and c.id in refused for c in spec.capabilities),
         handoff=(f"For help with this, please contact: {req.escalation_contact}" if req.escalation_contact
                  else "Please contact the responsible team for help with this."),
         disclosure=f"I'm an automated assistant for {req.audience}. I answer only from the provided documents and may be wrong; please verify important decisions.",
