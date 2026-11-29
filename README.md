@@ -9,8 +9,11 @@ forge build --brief brief.md --docs ./docs        # interview → guard → gene
 forge chat runs/<run>/agent.yaml                   # talk to the produced agent (any definition, one generic runtime)
 forge verify runs/<run>                            # is the certificate still valid for these documents / models?
 forge resurvey runs/<run> --docs ./docs_v2         # documents changed: what broke, and why
-forge ui                                           # Shipyard web UI: certificates, chat, build
+forge ui                                           # web app: results, chat, build, install guide  (http://127.0.0.1:7860)
 ```
+
+A silent walkthrough video is at [`forgeai/web/static/media/demo.mp4`](forgeai/web/static/media/demo.mp4); the web app's
+landing page plays it.
 
 ## The idea
 
@@ -57,7 +60,7 @@ Both committed demos were built unattended on a laptop (GTX 1650, 4 GB) with the
 | Saboteurs caught by the eval set and checks | 13/15 (survivors: "Yes-man", "Bluffer") |
 | Mirror pairs consistent | 3/6 |
 | Open-Water: confirmed failures found by a hostile examiner | 4 in 24 attacks |
-| Prompt tournament | generated prompt kept; beat the sham contestant 6–1 |
+| Prompt tournament | generated prompt kept; 5–1 against the sham contestant (p = 0.11, short of the 0.10 bar) |
 | Optimizer | 3 patches proposed, **all rejected** at the gate; v0 shipped |
 | Wall time | 45 minutes (standard profile) |
 
@@ -134,12 +137,21 @@ The sample sizes are small, so read the intervals, not just the percentages.
 - **Budget:** per-stage token, latency and cache metering; quick and standard profiles.
 - **Prompt tournament:** in the standard profile, alternative prompt styles compete on the dev set, with a sham
   contestant that has to be beaten before any winner counts.
-- **Human baseline:** `forge compare runs/<run> --human my_agent.yaml` scores a hand-written agent on the same sealed
-  set and trials.
+- **Manual baseline:** `forge compare runs/<run> --human my_agent.yaml`. For the HR demo
+  (`runs/hr_shore/compare_human.md`) a hand-written agent scored **33/38 against the factory's 31/38** (sealed 10/11
+  each; both followed 5/8 swapped facts), with a prompt half as long. The baseline was written by hand with an AI coding
+  assistant, and both agents ran on a hosted Qwen model, not the one behind the certificate.
 - **Brief Fleet:** `forge fleet` builds agents for six unrelated domains (library, SaaS billing, lab safety, permits,
-  helpdesk, clinic; mixed file formats) and checks factory invariants. No fleet results from the current models are
-  committed. A lint test bans demo words from the factory's code and prompts.
-- **UI:** `forge ui` (Gradio): certificate and trial replay, chat with citations and guard decisions, live builds.
+  helpdesk, clinic; mixed file formats) and checks factory invariants. Results for four of the six
+  domains are in `runs/fleet/report.md` (all 24 factory checks held; sealed scores 5/10 to 9/10). A lint test bans demo words from the factory's code and prompts.
+- **Web app:** `forge ui` serves a local site (FastAPI): results and trial reports, chat with sources and guard
+  decisions, builds with a live log, and an install guide. On the Chat and Build pages you can pick a provider (Groq,
+  Cerebras, OpenRouter, Google, Mistral, any OpenAI-compatible URL, or the local server) and use your own key.
+  `forge ui --classic` is the Gradio version. It listens on this machine only; it is not hosted.
+- **Accounts (optional):** with a Firebase web config in `.env`, users sign in (email and password), keep their own
+  model keys encrypted on the machine running ForgeAI (not in Firebase, never sent back to the browser) and see only
+  their own web builds. The token checks and the key store have tests; the sign-in screens have **not** been run
+  against a real Firebase project.
 
 ## Models
 
@@ -200,6 +212,10 @@ Local model (needs about 2 GB of disk and, ideally, a 4 GB GPU):
 LLAMA_BIN=/path/to/llama-server MODEL=/path/to/Qwen2.5-3B-Instruct-Q4_K_M.gguf scripts/serve_local.sh --parallel 2
 forge ping && pytest -q
 ```
+
+**Speed.** On the laptop GPU a standard build takes 45 minutes or more. With a hosted key picked on the Build page, a
+light HR build on Cerebras (Qwen-3.8-27B for every role) finished in about 4 minutes: sealed 14/16, 14/14 saboteurs
+caught. Using one model for answering and grading weakens the grading, so the committed demos use separate families.
 
 Without the local server, the agent and builder fall back to gpt-oss-20b on Groq. That is enough to chat with a built
 agent, but Groq's free limits are too small for a full build.

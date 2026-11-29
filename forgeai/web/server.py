@@ -131,7 +131,10 @@ def runs(uid: str | None = Depends(_viewer)):
             continue
         c = _json(d / "certificate.json", {})
         h = c.get("headline", {})
-        out.append({"name": name, "label": name.replace("~", " / "), "title": c.get("agent", name).strip(),
+        title = c.get("agent", name).strip()
+        if len(title) >= 58 and " " in title:  # the agent name is cut at a fixed length: end it on a whole word
+            title = title.rsplit(" ", 1)[0] + "..."
+        out.append({"name": name, "label": name.replace("~", " / "), "title": title,
                     "status": c.get("status", "?"),
                     "sealed": h.get("Sealed-split score (headline, never optimised on)", ""),
                     "dev": h.get("Dev-split score (optimised on)", "")})
