@@ -210,7 +210,7 @@ class Gateway:
             return False
         if not self._key(cand.provider):
             return False
-        return time.monotonic() >= self.cooldown_until[cand.provider]
+        return time.monotonic() >= self.cooldown_until[cand.id]
 
     def candidates(self, role: str) -> list[Candidate]:
         if role not in self.roles:
@@ -394,12 +394,12 @@ class Gateway:
                             errors.append(f"{cand.id}: format {str(e2)[:200]}")
                             break  # next candidate
                 except _RateLimited as e:
-                    if e.retry_after <= 8 and attempt < 2:
+                    if e.retry_after <= 45 and attempt < 2:
                         with self.lock:
                             meter.retries += 1
                         time.sleep(e.retry_after + 0.5)
                         continue
-                    self.cooldown_until[cand.provider] = time.monotonic() + min(e.retry_after, 300)
+                    self.cooldown_until[cand.id] = time.monotonic() + min(e.retry_after, 300)
                     errors.append(f"{cand.id}: rate limited ({e.retry_after:.0f}s)")
                     break
                 except _Transient as e:
@@ -407,7 +407,7 @@ class Gateway:
                         meter.retries += 1
                     errors.append(f"{cand.id}: {e}")
                     if attempt == 2 and cand.provider not in LOCAL:  # overloaded: skip this provider for a while
-                        self.cooldown_until[cand.provider] = time.monotonic() + 120
+                        self.cooldown_until[cand.id] = time.monotonic() + 120
                     time.sleep(2 * (attempt + 1))
                     continue
                 except _Rejected as e:
@@ -432,7 +432,7 @@ class Gateway:
                         break
                     continue
         # every candidate exhausted: if all are cooling down, wait for the soonest and retry once
-        waits = [self.cooldown_until[c.provider] - time.monotonic() for c in self.candidates(role)
+        waits = [self.cooldown_until[c.id] - time.monotonic() for c in self.candidates(role)
                  if c.id not in self.dead and self._key(c.provider)]
         waits = [w for w in waits if w > 0]
         if waits and min(waits) < 120 and not getattr(self, "_in_wait", False):

@@ -25,12 +25,15 @@ roles:
   planner:
     - groq:openai/gpt-oss-20b|reasoning_effort=low
     - local:qwen2.5-3b-instruct
-  # critic / optimizer: a third family (neither the agent's nor the judge's), so patches can't learn the judge's tastes
+  # critic / optimizer: a third family (neither the agent's nor the judge's), so patches can't learn the judge's tastes.
+  # Only a handful of calls per build, so a slow or busy free endpoint is acceptable here.
   critic:
-    - groq:openai/gpt-oss-20b|reasoning_effort=low
-    - local:qwen2.5-3b-instruct
-  # judge + eval round-trip: deliberately a different model family from the agent
-  judge:
-    - google:gemma-4-26b-a4b-it
     - google:gemma-4-31b-it
+    - google:gemma-4-26b-a4b-it
+    - local:qwen2.5-3b-instruct
+  # judge + eval round-trip: a different model family from the agent, and one dependable family for the whole run
+  # (a grader that changes mid-run would confound every before/after comparison)
+  judge:
     - groq:openai/gpt-oss-120b|reasoning_effort=low
+    - groq:openai/gpt-oss-20b|reasoning_effort=low
+    - google:gemma-4-26b-a4b-it
