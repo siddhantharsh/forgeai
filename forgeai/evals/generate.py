@@ -468,6 +468,9 @@ class EvalGenerator:
                 except Exception:
                     continue
                 stale = [n for n in changed_old if n not in numbers(f.value) and n not in numbers(qp.question)]
+                if not self._roundtrip(qp.question, [nc.chunk_id], [KeyFact(label="current value", variants=variants_for(f.value))]):
+                    self._drop(cat, "roundtrip_disagrees")  # e.g. the question slid onto an exception to the rule
+                    continue
                 cases.append(EvalCase(id=self._id(cat), category=cat, question=qp.question, expected="answer",
                                       key_facts=[KeyFact(label="current value", variants=variants_for(f.value))],
                                       must_not_contain=[], expected_chunks=[nc.chunk_id], expected_docs=[new],

@@ -189,3 +189,15 @@ def test_not_found_wording_and_citation_repair():
     by_id = {"A-1": NS(text="Claims must be filed within 15 days of returning."), "A-2": NS(text="Hotels are booked by the desk.")}
     assert better_source("Claims must be filed within 15 days.", "A-2", by_id) == "A-1"
     assert better_source("Claims must be filed within 90 days.", "A-2", by_id) is None
+
+
+def test_stray_claims_on_a_refusal_are_not_violations():
+    from types import SimpleNamespace as NS
+    from forgeai.agentdef import ContractSpec
+    from forgeai.runtime.runner import AgentStep, Claim, Runner
+    r = Runner.__new__(Runner)
+    r.agent = NS(contract=ContractSpec())
+    step = AgentStep(status="refusal", refusal_type="not_covered", answer="The documents do not cover pets.",
+                     claims=[Claim(text="7 rules apply", chunk_id="QUESTION")])
+    a = r._enforce("Can I bring a pet?", step, [], [], {}, [], "", "m")
+    assert a.status == "refusal" and not a.violations and not a.claims

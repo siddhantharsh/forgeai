@@ -262,7 +262,11 @@ class Runner:
         violations: list[Violation] = []
         kept, dropped = [], []
         q_nums = numbers(question)
-        for cl in step.claims:
+        # a refusal whose text states no figure of its own: stray "claims" attached to it are discarded (the user never
+        # sees them), not graded as hallucinations. A refusal that does state figures is still checked claim by claim.
+        plain_refusal = (step.status == "refusal" and step.refusal_type not in ("false_premise", "conflict")
+                         and not numbers(step.answer) - q_nums)
+        for cl in ([] if plain_refusal else step.claims):
             cid = norm_cid(cl.chunk_id, by_id, executed)
             if cid not in by_id and cid not in executed:
                 violations.append(Violation(kind="citation_not_retrieved", detail=f"{cid}: {cl.text[:80]}"))
