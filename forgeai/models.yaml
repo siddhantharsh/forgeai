@@ -6,7 +6,7 @@ providers:
   # llama.cpp server on this machine (scripts/serve_local.sh): no quota, no key, grammar-constrained JSON
   local:      {base_url: "http://127.0.0.1:8080/v1",                                key_env: null,               rpm: 6000, timeout: 600, constrain_json: true}
   groq:       {base_url: "https://api.groq.com/openai/v1",                          key_env: GROQ_API_KEY,       rpm: 12}
-  google:     {base_url: "https://generativelanguage.googleapis.com/v1beta/openai", key_env: GOOGLE_API_KEY,     rpm: 28}
+  google:     {base_url: "https://generativelanguage.googleapis.com/v1beta/openai", key_env: GOOGLE_API_KEY,     rpm: 28, unsupported: [seed], min_max_tokens: 2000}
   openrouter: {base_url: "https://openrouter.ai/api/v1",                            key_env: OPENROUTER_API_KEY, rpm: 60}
   ollama:     {base_url: "${OLLAMA_HOST}/v1",                                       key_env: null,               rpm: 600,  timeout: 600}
 

@@ -247,7 +247,12 @@ class Gateway:
             headers["X-Title"] = "ForgeAI"
         self.pacers[cand.provider].wait()
         timeout = httpx.Timeout(float(prov.get("timeout", 90)), connect=10.0)
-        r = self.client.post(url, headers=headers, json={**body, **cand.extra, "model": cand.model}, timeout=timeout)
+        payload = {**body, **cand.extra, "model": cand.model}
+        if prov.get("min_max_tokens"):  # models that "think" first need room before the visible answer
+            payload["max_tokens"] = max(int(payload.get("max_tokens", 0)), int(prov["min_max_tokens"]))
+        for key in prov.get("unsupported", []):  # parameters this API rejects outright (a 400 would drop the model)
+            payload.pop(key, None)
+        r = self.client.post(url, headers=headers, json=payload, timeout=timeout)
         if r.status_code == 429:
             ra = r.headers.get("retry-after")
             raise _RateLimited(float(ra) if ra and ra.replace(".", "").isdigit() else 20.0, r.text[:300])
@@ -401,6 +406,8 @@ class Gateway:
                     with self.lock:
                         meter.retries += 1
                     errors.append(f"{cand.id}: {e}")
+                    if attempt == 2 and cand.provider not in LOCAL:  # overloaded: skip this provider for a while
+                        self.cooldown_until[cand.provider] = time.monotonic() + 120
                     time.sleep(2 * (attempt + 1))
                     continue
                 except _Rejected as e:
