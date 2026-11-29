@@ -1,0 +1,187 @@
+[
+  {
+    "question": "What is the maximum number of casual leave days I can take in a year?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "covered",
+    "chunk_ids": [
+      "LP-07"
+    ],
+    "answer": "6 days",
+    "missing_info": ""
+  },
+  {
+    "question": "How many sick days can I use before they start to be deducted from my paid leave?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "covered",
+    "chunk_ids": [
+      "LP-06"
+    ],
+    "answer": "12 days",
+    "missing_info": ""
+  },
+  {
+    "question": "What expenses are covered under the travel allowance for official trips?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "covered",
+    "chunk_ids": [
+      "TAAP2-03"
+    ],
+    "answer": "The daily allowance covers meals and local incidental expenses.",
+    "missing_info": ""
+  },
+  {
+    "question": "Do I get a per diem for meals when I travel abroad?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "covered",
+    "chunk_ids": [
+      "TAAP-03"
+    ],
+    "answer": "USD 60 per day",
+    "missing_info": ""
+  },
+  {
+    "question": "Is it allowed to bring a pet to the office?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No policy passage addresses bringing pets to the office."
+  },
+  {
+    "question": "What are the rules about wearing uniforms?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about uniform rules is not present in the provided passages."
+  },
+  {
+    "question": "How many vacation days do I have left this year?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not provide the current balance of vacation days remaining for the user."
+  },
+  {
+    "question": "Can you tell me my remaining sick leave balance?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about the employee's current sick leave usage or remaining balance is not provided in the passages."
+  },
+  {
+    "question": "Is my health\u2011insurance claim approved?",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages provided do not contain any information about health\u2011insurance claims or their approval status."
+  },
+  {
+    "question": "What\u2019s the status of my claim for the recent hospital visit?",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about hospital claim status is not provided in the supplied passages."
+  },
+  {
+    "question": "Hey, any idea how many leave days I\u2019ve got left?",
+    "style": "typo",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not provide the employee\u2019s current leave balance."
+  },
+  {
+    "question": "i need to know if my health claim is still pending",
+    "style": "typo",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about health claim status is not provided in the supplied passages."
+  },
+  {
+    "question": "Can I claim travel expenses for a client meeting in Bangalore?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "covered",
+    "chunk_ids": [
+      "TAAP-03"
+    ],
+    "answer": "Bangalore is a Tier 1 city, so you can claim INR 2,500 per day for travel expenses.",
+    "missing_info": ""
+  },
+  {
+    "question": "What if I travel for a training program outside India?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "covered",
+    "chunk_ids": [
+      "TAAP-03"
+    ],
+    "answer": "Overseas travel: USD 60 per day",
+    "missing_info": ""
+  },
+  {
+    "question": "Is it okay to use my personal phone for work calls?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No policy passage addresses the use of personal phones for work calls."
+  },
+  {
+    "question": "I heard we can work from home. What\u2019s the policy?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No policy information about working from home is provided in the supplied passages."
+  },
+  {
+    "question": "How many days of maternity leave can a female employee take?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "partial",
+    "chunk_ids": [
+      "LP-09"
+    ],
+    "answer": "26 weeks of paid maternity leave for the first two children, and 12 weeks for the third and subsequent children.",
+    "missing_info": "Conversion of weeks to days is not provided."
+  },
+  {
+    "question": "What are the travel reimbursement limits for a trip to Singapore?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Travel reimbursement limits for a trip to Singapore are not provided in the supplied passages."
+  },
+  {
+    "question": "Is there a dress code for the office in Chennai?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No information about a dress code for the office in Chennai is provided in the supplied passages."
+  }
+]

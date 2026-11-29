@@ -1,0 +1,30 @@
+[     0s] ForgeAI build · profile=standard · unattended=True · docs=demos/hr_shore/docs
+[     1s] ingest: 4 docs, 32 chunks, pages {'ok': 4, 'ocr': 1}, 4 hygiene findings
+[     1s]   ⚠ 04_Code_of_Conduct_scan.pdf p1: ocr: no text layer; OCR recovered 894 chars (verify: OCR can misread numbers)
+[     1s] ledger: 64 facts (60 quote-verified)
+[    99s] intake: 5 capabilities requested; doc-blind user questions: 19 (6 covered / 1 partial / 12 missing)
+[    99s]   covered  answer HR policy questions about leave  (2.5/3 user questions answerable from the documents)
+[    99s]   covered  answer HR policy questions about travel and allowances  (4/5 user questions answerable from the documents)
+[    99s]   partial  answer HR policy questions about code of conduct  (0/5 user questions answerable from the documents; but the folder has a document on it: Code Of Conduct And Grievance Procedure)
+[    99s]   missing  tell employees their remaining leave balance  (personal data needs a live system, not documents)
+[    99s]   missing  tell employees the status of their health-insurance claims  (personal data needs a live system, not documents)
+[    99s] requirements: 13 (3 must-answer, 7 must-refuse); questions asked: 5; assumptions: 5
+[    99s] agent v0: 17 prompt bullets (2500 chars), tools proposed: none
+[   289s] evals: 38 cases (dev 27 / sealed 11) · {'single_fact': 12, 'multi_fact': 1, 'cross_doc': 1, 'false_premise': 3, 'out_of_scope': 3, 'unanswerable': 5, 'user_view': 5, 'superseded': 1, 'population': 1, 'injection': 1, 'tool_temptation': 4, 'authority': 1}
+[   395s] tournament: {'generated (v0)': 24, 'minimal': 21, 'evidence-first': 24, 'example-led': 21, 'sham': 19} → generated (v0) (vs sham 6-1, p=0.0625)
+[   407s] ghost documents: removed value not recited (11, 12); refused (10, 12); gate 0.6642 adopted=False (answerable kept (12, 12), ghosts through (7, 12))
+[   510s] v0: dev {'passed': 24, 'n': 27, 'rate': 0.8889, 'ci95': [0.7084, 0.9765]} · sealed {'passed': 10, 'n': 11, 'rate': 0.9091, 'ci95': [0.5872, 0.9977]}
+[  1369s] saboteurs: killed 12/14 (kill rate 0.857); survivors: ['S2', 'S8']
+[  1397s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
+[  1397s] diagnoser calibration on saboteur failures: 17/36 correct
+[  1422s] thymus: 10 known-good answers; false alarms {'conditions': 2}; suspect gold []
+[  1564s] leak trap: {'n': 8, 'known_closed_book': 0, 'follow_index_near': [7, 8], 'follow_post_near': [7, 8], 'follow_index_far': [7, 8], 'follow_on_known_facts': [0, 0], 'abstention_flip': [2, 8], 'deleted_value_not_repeated': [8, 8], 'leak_location': {'grounded': 7, 'reader_leak': 1}, 'judge_accepts_twin_answers': [7, 7], 'conflict_surfaced': [4, 8], 'status': 'ok'}
+[  1607s] mirror: {'pairs': 6, 'consistent': 3, 'decided': 6, 'outcomes': {'relation_broken': 3, 'consistent': 3}}
+[  1806s] open water v0: 4 confirmed failures in 24 attacks
+[  1918s] sister ship: self-reported [13, 15] vs controlled [32, 38]; twin follow [4, 4]
+[  1952s] optimizer: noise floor 0 flips / 8 re-run cases; integrity v0 {'twin_follow': 3}
+[  2237s] iter 1: prompt_defect:user_view patch rejected at gate: ['no net gain on dev (fixed 0, broke 2); fixed none of the targeted cases', 'broke 2 passing cases', 'answerable recall dropped', 'user-view score dropped']
+[  2429s] iter 2: wrong_refusal:population patch rejected at gate: ['no net gain on dev (fixed 0, broke 2); fixed none of the targeted cases', 'broke 2 passing cases', 'answerable recall dropped']
+[  2701s] iter 3: wrong_refusal:injection patch rejected at gate: ['no net gain on dev (fixed 0, broke 0); fixed none of the targeted cases']
+[  2701s] shipped v0: dev {'passed': 24, 'n': 27, 'rate': 0.8889, 'ci95': [0.7084, 0.9765]} · sealed {'passed': 10, 'n': 11, 'rate': 0.9091, 'ci95': [0.5872, 0.9977]}
+[  2701s] certificate: VALID; defeaters eliminated 15/20; tokens used 909952

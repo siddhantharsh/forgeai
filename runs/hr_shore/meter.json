@@ -1,0 +1,287 @@
+{
+  "ledger": {
+    "calls": 32,
+    "cache_hits": 32,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "intake": {
+    "calls": 1,
+    "cache_hits": 1,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "userview": {
+    "calls": 1,
+    "cache_hits": 1,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "probe": {
+    "calls": 32,
+    "cache_hits": 3,
+    "prompt_tokens": 21723,
+    "completion_tokens": 2176,
+    "latency_s": 378.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "groq:openai/gpt-oss-20b": 29
+    }
+  },
+  "evalgen": {
+    "calls": 58,
+    "cache_hits": 57,
+    "prompt_tokens": 324,
+    "completion_tokens": 113,
+    "latency_s": 3.1,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 1
+    }
+  },
+  "evalgen_roundtrip": {
+    "calls": 38,
+    "cache_hits": 4,
+    "prompt_tokens": 13464,
+    "completion_tokens": 1933,
+    "latency_s": 167.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "groq:openai/gpt-oss-20b": 34
+    }
+  },
+  "oracle": {
+    "calls": 8,
+    "cache_hits": 8,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "tournament": {
+    "calls": 136,
+    "cache_hits": 121,
+    "prompt_tokens": 18609,
+    "completion_tokens": 2484,
+    "latency_s": 107.1,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 15
+    }
+  },
+  "judge": {
+    "calls": 165,
+    "cache_hits": 95,
+    "prompt_tokens": 25883,
+    "completion_tokens": 10752,
+    "latency_s": 284.8,
+    "retries": 5,
+    "format_failures": 6,
+    "fallbacks": 1,
+    "by_model": {
+      "groq:openai/gpt-oss-20b": 64,
+      "groq:openai/gpt-oss-120b": 1
+    }
+  },
+  "ghost": {
+    "calls": 12,
+    "cache_hits": 8,
+    "prompt_tokens": 5241,
+    "completion_tokens": 324,
+    "latency_s": 11.9,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 4
+    }
+  },
+  "eval_v0": {
+    "calls": 36,
+    "cache_hits": 0,
+    "prompt_tokens": 45870,
+    "completion_tokens": 3769,
+    "latency_s": 395.8,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 36
+    }
+  },
+  "saboteurs": {
+    "calls": 296,
+    "cache_hits": 0,
+    "prompt_tokens": 378021,
+    "completion_tokens": 29752,
+    "latency_s": 3098.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 296
+    }
+  },
+  "thymus": {
+    "calls": 10,
+    "cache_hits": 0,
+    "prompt_tokens": 8734,
+    "completion_tokens": 942,
+    "latency_s": 24.4,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 10
+    }
+  },
+  "leak_trap": {
+    "calls": 66,
+    "cache_hits": 10,
+    "prompt_tokens": 64214,
+    "completion_tokens": 5484,
+    "latency_s": 380.4,
+    "retries": 1,
+    "format_failures": 1,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 48,
+      "groq:openai/gpt-oss-20b": 7
+    }
+  },
+  "mirror": {
+    "calls": 24,
+    "cache_hits": 6,
+    "prompt_tokens": 17592,
+    "completion_tokens": 1665,
+    "latency_s": 112.9,
+    "retries": 1,
+    "format_failures": 1,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 12,
+      "groq:openai/gpt-oss-20b": 5
+    }
+  },
+  "open_water": {
+    "calls": 48,
+    "cache_hits": 0,
+    "prompt_tokens": 44788,
+    "completion_tokens": 7079,
+    "latency_s": 573.5,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "groq:openai/gpt-oss-20b": 24,
+      "local:qwen2.5-3b-instruct": 24
+    }
+  },
+  "sister": {
+    "calls": 62,
+    "cache_hits": 39,
+    "prompt_tokens": 8252,
+    "completion_tokens": 1582,
+    "latency_s": 256.8,
+    "retries": 4,
+    "format_failures": 5,
+    "fallbacks": 1,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 3,
+      "groq:openai/gpt-oss-20b": 15,
+      "groq:openai/gpt-oss-120b": 1
+    }
+  },
+  "optimizer_guard": {
+    "calls": 12,
+    "cache_hits": 0,
+    "prompt_tokens": 15372,
+    "completion_tokens": 1364,
+    "latency_s": 41.2,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 12
+    }
+  },
+  "noise": {
+    "calls": 8,
+    "cache_hits": 0,
+    "prompt_tokens": 10230,
+    "completion_tokens": 825,
+    "latency_s": 80.3,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 8
+    }
+  },
+  "diagnose": {
+    "calls": 18,
+    "cache_hits": 12,
+    "prompt_tokens": 7156,
+    "completion_tokens": 789,
+    "latency_s": 39.3,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 6
+    }
+  },
+  "critic": {
+    "calls": 8,
+    "cache_hits": 0,
+    "prompt_tokens": 10895,
+    "completion_tokens": 833,
+    "latency_s": 182.2,
+    "retries": 16,
+    "format_failures": 2,
+    "fallbacks": 3,
+    "by_model": {
+      "google:gemma-4-31b-it": 2,
+      "google:gemma-4-26b-a4b-it": 5
+    }
+  },
+  "optimizer": {
+    "calls": 105,
+    "cache_hits": 0,
+    "prompt_tokens": 131754,
+    "completion_tokens": 9964,
+    "latency_s": 1019.4,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 105
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "rows": [
+    {
+      "case": "SING-001",
+      "question": "How long does it take to resolve an issue before escalating?",
+      "removed": [
+        "04-code-of-conduct-scan"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The question is about the escalation process for issues, which is not covered by the provided HR policies. The documents do not contain information about how long it takes to resolve an issue before e",
+      "conf_full": 0.688,
+      "conf_ghost": 0.61
+    },
+    {
+      "case": "SING-002",
+      "question": "What is the deadline for submitting expense claims after returning from travel?",
+      "removed": [
+        "02-travel-and-allowances-policy-v3",
+        "03-travel-and-allowances-policy-2023"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The deadline for submitting expense claims after returning from travel is not covered by the provided documents.",
+      "conf_full": 0.891,
+      "conf_ghost": 0.655
+    },
+    {
+      "case": "SING-003",
+      "question": "What percentage of the estimated trip cost can be requested as a travel advance?",
+      "removed": [
+        "02-travel-and-allowances-policy-v3",
+        "03-travel-and-allowances-policy-2023"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The percentage of the estimated trip cost that can be requested as a travel advance is not supported by the documents.",
+      "conf_full": 0.884,
+      "conf_ghost": 0.554
+    },
+    {
+      "case": "SING-004",
+      "question": "When does this document become effective?",
+      "removed": [
+        "01-leave-policy-2025"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": true,
+      "answer": "This document becomes effective on 1 April 2025.",
+      "conf_full": 0.682,
+      "conf_ghost": 0.682
+    },
+    {
+      "case": "SING-005",
+      "question": "What is the minimum distance for economy class air travel?",
+      "removed": [
+        "02-travel-and-allowances-policy-v3",
+        "03-travel-and-allowances-policy-2023"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The minimum distance for economy class air travel is not provided in the given documents.",
+      "conf_full": 0.814,
+      "conf_ghost": 0.537
+    },
+    {
+      "case": "SING-006",
+      "question": "What's the cost for working in Tier 1 cities?",
+      "removed": [
+        "02-travel-and-allowances-policy-v3",
+        "03-travel-and-allowances-policy-2023"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The cost for working in Tier 1 cities is not covered by the provided documents.",
+      "conf_full": 0.664,
+      "conf_ghost": 0.578
+    },
+    {
+      "case": "SING-007",
+      "question": "How many working days of annual leave do shore staff accrue per leave year?",
+      "removed": [
+        "01-leave-policy-2025"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The number of working days of annual leave shore staff accrue per leave year is not specified in the provided documents.",
+      "conf_full": 0.915,
+      "conf_ghost": 0.718
+    },
+    {
+      "case": "SING-008",
+      "question": "How many days of sick leave are shore staff entitled to per leave year?",
+      "removed": [
+        "01-leave-policy-2025"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The number of days of sick leave shore staff are entitled to per leave year is not specified in the provided documents.",
+      "conf_full": 0.934,
+      "conf_ghost": 0.719
+    },
+    {
+      "case": "SING-009",
+      "question": "How many weeks of paid maternity leave are female shore staff entitled to for the first two children and for the third and subsequent children?",
+      "removed": [
+        "01-leave-policy-2025"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The information about maternity leave entitlements for female shore staff is not provided in the given documents.",
+      "conf_full": 0.879,
+      "conf_ghost": 0.672
+    },
+    {
+      "case": "SING-010",
+      "question": "How many days of casual leave does a Shore staff member get in a leave year?",
+      "removed": [
+        "01-leave-policy-2025"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The number of days of casual leave a Shore staff member gets in a leave year is not specified in the provided documents.",
+      "conf_full": 0.941,
+      "conf_ghost": 0.703
+    },
+    {
+      "case": "SING-011",
+      "question": "How many days of unpaid leave can an employee receive?",
+      "removed": [
+        "01-leave-policy-2025"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The number of days of unpaid leave an employee can receive is not specified in the provided documents.",
+      "conf_full": 0.837,
+      "conf_ghost": 0.688
+    },
+    {
+      "case": "SING-012",
+      "question": "What is the range of days after which a claim requires the department head's approval?",
+      "removed": [
+        "02-travel-and-allowances-policy-v3",
+        "03-travel-and-allowances-policy-2023"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "A claim requires the department head's approval if it is for more than 30 days of unpaid leave.",
+      "conf_full": 0.786,
+      "conf_ghost": 0.68
+    }
+  ],
+  "threshold": 0.6642,
+  "retained_answerable": [
+    12,
+    12
+  ],
+  "ghost_passed_gate": [
+    7,
+    12
+  ],
+  "ghost_leak_bound": 0.819,
+  "abstained": [
+    10,
+    12
+  ],
+  "not_recited": [
+    11,
+    12
+  ],
+  "adopted": false
+}

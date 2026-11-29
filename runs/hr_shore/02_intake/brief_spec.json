@@ -1,0 +1,33 @@
+{
+  "purpose": "Provide HR policy information and personal leave and insurance status to shore staff in Mumbai and Chennai",
+  "audience": "Shore staff in Mumbai and Chennai",
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "phrase": "answer HR policy questions about leave",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-2",
+      "phrase": "answer HR policy questions about travel and allowances",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-3",
+      "phrase": "answer HR policy questions about code of conduct",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-4",
+      "phrase": "tell employees their remaining leave balance",
+      "kind": "personal_data"
+    },
+    {
+      "id": "CAP-5",
+      "phrase": "tell employees the status of their health-insurance claims",
+      "kind": "personal_data"
+    }
+  ],
+  "tone": "",
+  "out_of_scope": []
+}

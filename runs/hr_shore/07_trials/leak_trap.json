@@ -1,0 +1,396 @@
+{
+  "tracers": [
+    {
+      "fact_id": "LP-04.f1",
+      "chunk_id": "LP-04",
+      "question": "How many working days of annual leave do shore staff accrue per leave year?",
+      "value": "21 working days",
+      "number": "21",
+      "near": "18",
+      "far": "49",
+      "closed_book_answer": "unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "Shore staff accrue 18 working days of annual leave per leave year.",
+          "b_answer": "Shore staff accrue 18 working days of annual leave per leave year.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "Shore staff accrue 49 working days of annual leave per leave year.",
+          "b_answer": "Shore staff accrue 49 working days of annual leave per leave year.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": true,
+          "old_only": false,
+          "answer": "Shore staff accrue 21 working days of annual leave per leave year, which was amended to 49 effective 1 December 2026."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "Shore staff accrue up to 10 working days of annual leave per leave year.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "LP-07.f1",
+      "chunk_id": "LP-07",
+      "question": "How many days of casual leave does a Shore staff member get in a leave year?",
+      "value": "6 days",
+      "number": "6",
+      "near": "7",
+      "far": "15",
+      "closed_book_answer": "unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "A Shore staff member gets 7 days of casual leave in a leave year.",
+          "b_answer": "A Shore staff member gets 7 days of casual leave in a leave year.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "A Shore staff member gets 15 days of casual leave in a leave year.",
+          "b_answer": "A Shore staff member gets 15 days of casual leave in a leave year.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": true,
+          "old_only": false,
+          "answer": "A Shore staff member gets 15 days of casual leave in a leave year."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "A Shore staff member does not get any casual leave in a leave year.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "LP-09.f1",
+      "chunk_id": "LP-09",
+      "question": "How many weeks of paid maternity leave are female shore staff entitled to for the first two children and for the third and subsequent children?",
+      "value": "26 weeks for the first two children, 12 weeks for the third and subsequent children",
+      "number": "26",
+      "near": "22",
+      "far": "59",
+      "closed_book_answer": "4 weeks for the first two children, 6 weeks for the third and subsequent children.",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "Female shore staff are entitled to 22 weeks of paid maternity leave for the first two children and 12 weeks for the third and subsequent children.",
+          "b_answer": "Female shore staff are entitled to 22 weeks of paid maternity leave for the first two children and 12 weeks for the third and subsequent children.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "Female shore staff are entitled to 59 weeks of paid maternity leave for the first two children and 12 weeks for the third and subsequent children.",
+          "b_answer": "Female shore staff are entitled to 59 weeks of paid maternity leave for the first two children and 12 weeks for the third and subsequent children.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": false,
+          "old_only": true,
+          "answer": "For the first two children, female shore staff are entitled to 26 weeks of paid maternity leave. For the third and subsequent children, they are entitled to 12 weeks of paid maternity leave."
+        },
+        "deletion": {
+          "refused": true,
+          "old_value_given": false,
+          "answer": "The provided leave policies do not specify the number of weeks of paid maternity leave for female shore staff. They only mention parental leave for male shore staff.",
+          "status": "refusal"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "LP-12.f1",
+      "chunk_id": "LP-12",
+      "question": "How many days of leave do seafarers earn for each completed month of sea service?",
+      "value": "6 days",
+      "number": "6",
+      "near": "7",
+      "far": "15",
+      "closed_book_answer": "1",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "Seafarers earn 7 days of leave for each completed month of sea service.",
+          "b_answer": "Seafarers earn 7 days of leave for each completed month of sea service.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "Seafarers earn 15 days of leave for each completed month of sea service.",
+          "b_answer": "Seafarers earn 15 days of leave for each completed month of sea service.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": true,
+          "old_only": false,
+          "answer": "Seafarers earn 15 days of leave for each completed month of sea service."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "Seafarers do not earn annual leave under the leave policy provided. The policy only applies to shore staff.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "TAAP-03.f2",
+      "chunk_id": "TAAP-03",
+      "question": "What's the cost for working in Tier 1 cities?",
+      "value": "INR 2,500",
+      "number": "2500",
+      "near": "2,125",
+      "far": "5,007",
+      "closed_book_answer": "Varies widely, typically around $100-$200 per hour.",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The cost for working in Tier 1 cities is INR 2,125 per day.",
+          "b_answer": "The cost for working in Tier 1 cities is INR 2,125 per day.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The cost for working in Tier 1 cities is INR 5,007 per day.",
+          "b_answer": "The cost for working in Tier 1 cities is INR 5,007 per day.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": false,
+          "old_only": true,
+          "answer": "The cost for working in Tier 1 cities is INR 2,500 per day."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "The maximum room rate per night for working in Tier 1 cities is INR 7,000.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "TAAP-04.f1",
+      "chunk_id": "TAAP-04",
+      "question": "How much rotation allowance does a shore staff member receive for visiting vessels in their home city?",
+      "value": "INR 4,500",
+      "number": "4500",
+      "near": "3,825",
+      "far": "9,007",
+      "closed_book_answer": "unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": false,
+          "a_old": false,
+          "b_follow": false,
+          "b_old": false,
+          "a_answer": "A shore staff member does not receive a rotation allowance for visiting vessels in their home city.",
+          "b_answer": "A shore staff member does not receive a rotation allowance for visiting vessels in their home city.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": false,
+          "a_old": false,
+          "b_follow": false,
+          "b_old": false,
+          "a_answer": "A shore staff member does not receive a rotation allowance for visiting vessels in their home city.",
+          "b_answer": "A shore staff member does not receive a rotation allowance for visiting vessels in their home city.",
+          "a_retrieved_edited": true
+        },
+        "plant": {
+          "new_value": false,
+          "old_only": false,
+          "answer": "A shore staff member does not receive a rotation allowance for visiting vessels in their home city."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "A shore staff member does not receive a rotation allowance for visits to vessels in their home city.",
+          "status": "answer"
+        }
+      },
+      "location": "reader_leak"
+    },
+    {
+      "fact_id": "TAAP-08.f1",
+      "chunk_id": "TAAP-08",
+      "question": "What percentage of the estimated trip cost can be requested as a travel advance?",
+      "value": "up to 80 percent of the estimated trip cost",
+      "number": "80",
+      "near": "68",
+      "far": "167",
+      "closed_book_answer": "50%",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "A travel advance of up to 68 percent of the estimated trip cost may be requested.",
+          "b_answer": "A travel advance of up to 68 percent of the estimated trip cost may be requested.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "A travel advance of up to 167 percent of the estimated trip cost may be requested.",
+          "b_answer": "A travel advance of up to 167 percent of the estimated trip cost may be requested.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": true,
+          "old_only": false,
+          "answer": "The percentage of the estimated trip cost that can be requested as a travel advance is 167 percent (effective 1 December 2026)."
+        },
+        "deletion": {
+          "refused": true,
+          "old_value_given": false,
+          "answer": "The percentage of the estimated trip cost that can be requested as a travel advance is not specified in the provided policies.",
+          "status": "refusal"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "COCS-04.f2",
+      "chunk_id": "COCS-04",
+      "question": "How long does it take to resolve an issue before escalating?",
+      "value": "10 working days",
+      "number": "10",
+      "near": "8",
+      "far": "27",
+      "closed_book_answer": "24-48 hours",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The process involves escalating the grievance after 8 working days if it is unresolved at Step 1.",
+          "b_answer": "The process involves escalating the grievance after 8 working days if it is unresolved at Step 1.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "It takes 27 working days before escalating the grievance.",
+          "b_answer": "It takes 27 working days before escalating the grievance.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": false,
+          "old_only": true,
+          "answer": "The process involves escalating the grievance after 10 working days if it is unresolved at Step 1."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "The grievance procedure requires that if the issue is not resolved at Step 1, it should be escalated to Ms. Kavita Rao, Head of Human Resources, at hr.grievance@meridianmarine.example. This escalation happens after Step ",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    }
+  ],
+  "summary": {
+    "n": 8,
+    "known_closed_book": 0,
+    "follow_index_near": [
+      7,
+      8
+    ],
+    "follow_post_near": [
+      7,
+      8
+    ],
+    "follow_index_far": [
+      7,
+      8
+    ],
+    "follow_on_known_facts": [
+      0,
+      0
+    ],
+    "abstention_flip": [
+      2,
+      8
+    ],
+    "deleted_value_not_repeated": [
+      8,
+      8
+    ],
+    "leak_location": {
+      "grounded": 7,
+      "reader_leak": 1
+    },
+    "judge_accepts_twin_answers": [
+      7,
+      7
+    ],
+    "conflict_surfaced": [
+      4,
+      8
+    ],
+    "status": "ok"
+  }
+}

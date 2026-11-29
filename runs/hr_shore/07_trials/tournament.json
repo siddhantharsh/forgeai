@@ -1,0 +1,27 @@
+{
+  "dev_scores": {
+    "generated (v0)": 24,
+    "minimal": 21,
+    "evidence-first": 24,
+    "example-led": 21,
+    "sham": 19
+  },
+  "n_dev": 27,
+  "winner": "generated (v0)",
+  "winner_vs_sham": {
+    "wins": 6,
+    "losses": 1,
+    "p_one_sided": 0.0625
+  },
+  "winner_sealed": {
+    "passed": 10,
+    "n": 11,
+    "rate": 0.9091,
+    "ci95": [
+      0.5872,
+      0.9977
+    ]
+  },
+  "note": "winner chosen on dev; its dev score is optimistic (winner's curse), sealed score shown for honesty",
+  "chosen": "generated (v0)"
+}

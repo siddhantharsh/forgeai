@@ -1,1 +1,0 @@
-Build an assistant for students and staff of Northgate University Library that explains borrowing rules, loan periods, renewals and fines. It should also renew books on the member's account and tell them which of their books are overdue.

@@ -41,7 +41,32 @@ model set or eval set change.
 
 ## What a run produces
 
-<!-- filled from the committed demo runs -->
+Every run folder keeps the whole trail: the document audit, the fact ledger, `requirements.md`, `groundability.md`, the
+agent definition (`agent.yaml`), the eval set with its generation funnel, every iteration's results and patches, one
+report per trial, token and latency metering, and the **Class Certificate** (`certificate.md`).
+
+Both committed demos were built unattended on a laptop (GTX 1650, 4 GB) with the answering model running locally.
+
+| Measure (HR demo, `runs/hr_shore/`) | Result |
+|---|---|
+| Sealed-split score (never optimised on) | **10/11** (91%, 95% CI 59–100%) |
+| Dev-split score | 24/27 (89%, 95% CI 71–98%) |
+| Doc-view minus user-view score (inflation gap) | 14 points |
+| Leak Trap: agent follows a swapped fact | 7/8 |
+| Ghost Documents: removed value not recited | 11/12 |
+| Saboteurs caught by the eval set and checks | 13/15 (survivors: "Yes-man", "Bluffer") |
+| Mirror pairs consistent | 3/6 |
+| Open-Water: confirmed failures found by a hostile examiner | 4 in 24 attacks |
+| Prompt tournament | generated prompt kept; beat the sham contestant 6–1 |
+| Optimizer | 3 patches proposed, **all rejected** at the gate; v0 shipped |
+| Wall time | 45 minutes (standard profile) |
+
+**What a default factory would have claimed.** The Sister Ship (same documents and tools, generic prompt, no guards,
+graded the usual way by an LLM on its own document questions) reports 13/15. Under the controlled eval it handles 5 of 9
+refusal cases against ForgeAI's 7 of 9, and 26 of its citations point to passages that were never retrieved (ForgeAI:
+none, enforced at run time).
+
+The sample sizes are small, so read the intervals, not just the percentages.
 
 ## Pipeline (requirements R1–R9)
 
@@ -92,25 +117,27 @@ model set or eval set change.
 - **Human baseline:** `forge compare runs/<run> --human my_agent.yaml` scores a hand-written agent on the same sealed
   set and trials.
 - **Brief Fleet:** `forge fleet` builds agents for six unrelated domains (library, SaaS billing, lab safety, permits,
-  helpdesk, clinic; PDF/DOCX/XLSX/CSV mixed) to show nothing is tuned to the two demos. A lint test bans demo words
-  from the factory's code and prompts.
+  helpdesk, clinic; mixed file formats) and checks factory invariants. No fleet results from the current models are
+  committed. A lint test bans demo words from the factory's code and prompts.
 - **UI:** `forge ui` (Gradio): certificate and trial replay, chat with citations and guard decisions, live builds.
 
 ## Models
 
-All stages use small open-weight models through an OpenAI-compatible gateway with automatic fallback, pacing, JSON
-validation with one repair turn, and an on-disk cache (re-runs and demos cost nothing):
+Every stage uses a small open-weight model, and everything is free to run.
 
-| Role | Default | Fallbacks |
-|---|---|---|
-| agent / builder | Llama-3.1-8B-Instruct (Meta) | gpt-oss-20b, local Qwen3-4B via Ollama |
-| critic (third family) | Qwen3.8-27B (Alibaba) | Qwen3-14B, Llama-3.1-8B |
-| judge (different family) | Gemma-4-26B-A4B (Google) | Qwen3.8-27B, local Gemma3-4B |
+| Role | Default | Where it runs | Fallbacks |
+|---|---|---|---|
+| agent and builder (most of the calls) | Qwen2.5-3B-Instruct, Q4 | **your machine** (llama.cpp) | gpt-oss-20b on Groq |
+| planner (reads the brief, writes the document-blind user questions) | gpt-oss-20b | Groq free tier | local Qwen |
+| judge (different family from the agent) | gpt-oss-20b | Groq free tier | gpt-oss-120b (same family, if the daily limit runs out), Gemma-4-26B |
+| critic (third family) | Gemma-4-31B | Google AI Studio free tier | Gemma-4-26B, local Qwen |
 
-Three model families on purpose: the agent, the model that patches it and the model that grades it never share a
-family, so a family-wide blind spot can't pass through all three unnoticed.
+Three families on purpose: the agent, the model that grades it and the model that patches it do not share one, so a
+family-wide blind spot cannot pass through all three unnoticed. The models that actually answered are listed on every
+certificate. The local server returns grammar-constrained JSON, so the small model cannot produce malformed output.
 
-Edit `forgeai/models.yaml`; `forge ping` shows what is reachable.
+Qwen2.5-3B is released under the Qwen research licence; swap it in `forgeai/models.yaml` before any commercial use. Any
+OpenAI-compatible endpoint works. `forge ping` shows what is reachable.
 
 ## Related work, and what is new here
 
@@ -140,10 +167,24 @@ beat a control before it can drive a decision.
 
 ```
 uv venv --python 3.12 && uv pip install -e ".[dev,ui]"
-cp .env.example .env    # add GROQ_API_KEY, OPENROUTER_API_KEY, GOOGLE_API_KEY (any subset works; Ollama works offline)
-forge ping
-pytest -q
+cp .env.example .env          # add GROQ_API_KEY and GOOGLE_API_KEY (both have free tiers)
 ```
+
+Local model (needs about 2 GB of disk and, ideally, a 4 GB GPU):
+
+1. Get a llama.cpp build from <https://github.com/ggml-org/llama.cpp/releases> (on Linux, the `ubuntu-vulkan-x64` one).
+2. Download `Qwen2.5-3B-Instruct-Q4_K_M.gguf` from <https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF>.
+3. Start it in its own terminal:
+
+```
+LLAMA_BIN=/path/to/llama-server MODEL=/path/to/Qwen2.5-3B-Instruct-Q4_K_M.gguf scripts/serve_local.sh --parallel 2
+forge ping && pytest -q
+```
+
+Without the local server, the agent and builder fall back to gpt-oss-20b on Groq. That is enough to chat with a built
+agent, but Groq's free limits are too small for a full build.
+
+OCR of scanned pages needs `pdftoppm` (poppler) and `tesseract` on the system.
 
 ## Limitations (said plainly)
 
@@ -152,3 +193,10 @@ pytest -q
   "rejected") instead of claiming the gain.
 - Saboteurs are easier to catch than real failures, so kill rates are an upper bound on check quality.
 - OCR'd pages and the escalation contact found on them are marked unverified.
+- The factory's fixes were informed by reading failures from earlier HR runs, **including sealed cases**, so the HR
+  sealed score is not a fully blind measurement of the factory. Each fix is general and has a test, but treat the number
+  with that in mind.
+- A 3B answering model is weak at applying thresholds (Mirror Questions) and at refusing questions about groups outside
+  the audience. Both show up in the reports.
+- Policy-as-Oracle only compiles a rule when the model's structured form agrees with the clause; with the 3B builder it
+  often does not, and the rule is then skipped rather than trusted.

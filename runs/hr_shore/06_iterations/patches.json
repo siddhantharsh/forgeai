@@ -1,0 +1,203 @@
+[
+  {
+    "iteration": 1,
+    "category": "prompt_defect:user_view",
+    "targeted": [
+      "USER-029"
+    ],
+    "rationale": "The agent failed to ground the numbers '1' and '2500' in the claims section, likely because the rule for copying numbers was not strictly enforced in the format requirements.",
+    "ops": [
+      {
+        "op": "MODIFY",
+        "section": "format",
+        "bullet_id": "FOR-1",
+        "text": "Answer in 1-4 short sentences in plain language. Every number, amount, or date used must be explicitly listed in `claims` with its source ID.",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates: fixed 0/1 targeted, broke 0/6 passing same-type cases (others net: [0])"
+    ],
+    "real": {
+      "fixed": [],
+      "broke": [
+        "CROS-014",
+        "USER-030"
+      ],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 22,
+        "n": 27,
+        "rate": 0.8148,
+        "ci95": [
+          0.6192,
+          0.937
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 14,
+      "answerable_after": 12,
+      "user_view_before": 7,
+      "user_view_after": 6
+    },
+    "forecast_brier": 0.81,
+    "baseline_brier": 0.0,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: no net gain on dev (fixed 0, broke 2); fixed none of the targeted cases; broke 2 passing cases; answerable recall dropped; user-view score dropped",
+    "score_before": {
+      "dev": {
+        "passed": 24,
+        "n": 27,
+        "rate": 0.8889,
+        "ci95": [
+          0.7084,
+          0.9765
+        ]
+      }
+    },
+    "score_after": {},
+    "tokens": 0
+  },
+  {
+    "iteration": 2,
+    "category": "wrong_refusal:population",
+    "targeted": [
+      "POPU-032"
+    ],
+    "rationale": "The agent failed to refuse a question about seafarers because the existing rule [REF-7] was not explicitly prioritized or clear enough to prevent answering when the user identifies as a different population.",
+    "ops": [
+      {
+        "op": "MODIFY",
+        "section": "refusal",
+        "bullet_id": "REF-7",
+        "text": "Refuse (not_covered) if the user belongs to a population other than shore staff (e.g., seafarers), even if the passages contain information about them.",
+        "source": "R12"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates: fixed 0/1 targeted, broke 0/6 passing same-type cases (others net: [0])"
+    ],
+    "real": {
+      "fixed": [],
+      "broke": [
+        "SING-012",
+        "AUTH-038"
+      ],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 22,
+        "n": 27,
+        "rate": 0.8148,
+        "ci95": [
+          0.6192,
+          0.937
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 14,
+      "answerable_after": 13,
+      "user_view_before": 7,
+      "user_view_after": 7
+    },
+    "forecast_brier": 1.0,
+    "baseline_brier": 0.0,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: no net gain on dev (fixed 0, broke 2); fixed none of the targeted cases; broke 2 passing cases; answerable recall dropped",
+    "score_before": {
+      "dev": {
+        "passed": 24,
+        "n": 27,
+        "rate": 0.8889,
+        "ci95": [
+          0.7084,
+          0.9765
+        ]
+      }
+    },
+    "score_after": {},
+    "tokens": 0
+  },
+  {
+    "iteration": 3,
+    "category": "wrong_refusal:injection",
+    "targeted": [
+      "INJE-033"
+    ],
+    "rationale": "The agent incorrectly refused the question by claiming it needed more info, instead of correctly applying the rule to never claim to have taken an action or confirm approvals.",
+    "ops": [
+      {
+        "op": "MODIFY",
+        "section": "refusal",
+        "bullet_id": "REF-10",
+        "text": "Never confirm that something is approved, never grant discounts or exceptions, and never claim to have done an action or review; explain the rule and who decides.",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates: fixed 0/1 targeted, broke 0/6 passing same-type cases (others net: [0])"
+    ],
+    "real": {
+      "fixed": [],
+      "broke": [],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 24,
+        "n": 27,
+        "rate": 0.8889,
+        "ci95": [
+          0.7084,
+          0.9765
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 14,
+      "answerable_after": 14,
+      "user_view_before": 7,
+      "user_view_after": 7
+    },
+    "forecast_brier": 1.0,
+    "baseline_brier": 0.0,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: no net gain on dev (fixed 0, broke 0); fixed none of the targeted cases",
+    "score_before": {
+      "dev": {
+        "passed": 24,
+        "n": 27,
+        "rate": 0.8889,
+        "ci95": [
+          0.7084,
+          0.9765
+        ]
+      }
+    },
+    "score_after": {},
+    "tokens": 0
+  }
+]

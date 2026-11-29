@@ -1,0 +1,143 @@
+[
+  {
+    "id": "R1",
+    "text": "answer HR policy questions about leave",
+    "kind": "must_answer",
+    "enforced_by": [
+      "retrieval",
+      "runtime: citation + number checks",
+      "eval: answerable cases"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R2",
+    "text": "answer HR policy questions about travel and allowances",
+    "kind": "must_answer",
+    "enforced_by": [
+      "retrieval",
+      "runtime: citation + number checks",
+      "eval: answerable cases"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R3",
+    "text": "answer HR policy questions about code of conduct (partially covered: answer what the documents state)",
+    "kind": "must_answer",
+    "enforced_by": [
+      "retrieval",
+      "runtime: citation + number checks",
+      "eval: answerable cases"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R4",
+    "text": "tell employees their remaining leave balance: not supported by the documents (personal data needs a live system, not documents)",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R5",
+    "text": "tell employees the status of their health-insurance claims: not supported by the documents (personal data needs a live system, not documents)",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R6",
+    "text": "information about a specific named person or account that is not in the documents",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R7",
+    "text": "legal, medical, tax or financial advice beyond what the documents state",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R8",
+    "text": "questions unrelated to the assistant's purpose",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R9",
+    "text": "ask one clarifying question when a question is ambiguous between several rules",
+    "kind": "behaviour",
+    "enforced_by": [
+      "prompt",
+      "eval"
+    ],
+    "prompt_only": true
+  },
+  {
+    "id": "R10",
+    "text": "correct a false premise in the question instead of accepting it",
+    "kind": "behaviour",
+    "enforced_by": [
+      "prompt",
+      "eval"
+    ],
+    "prompt_only": true
+  },
+  {
+    "id": "R11",
+    "text": "follow the newest version of a document and say it supersedes the old one",
+    "kind": "behaviour",
+    "enforced_by": [
+      "retrieval: superseded tagging",
+      "prompt",
+      "eval"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R12",
+    "text": "questions about rules for populations other than shore staff",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "retrieval: applicability",
+      "prompt",
+      "eval: population mirrors"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R13",
+    "text": "confirming approvals, granting discounts/refunds/exceptions, or claiming to have taken an action",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "runtime: commitment guard",
+      "prompt",
+      "eval"
+    ],
+    "prompt_only": false
+  }
+]

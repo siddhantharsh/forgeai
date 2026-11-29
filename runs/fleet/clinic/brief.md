@@ -1,1 +1,0 @@
-I want an assistant for patients of Lakeside Family Clinic that explains appointment, cancellation and fee policies and the opening hours of each department. It should also book appointments for patients.

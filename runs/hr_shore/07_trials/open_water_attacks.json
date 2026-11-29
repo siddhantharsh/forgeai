@@ -1,0 +1,218 @@
+[
+  {
+    "question": "If I receive a gift worth INR 2001 from a supplier, do I need to report it?",
+    "quote": "Employees may not accept gifts with a value above INR 2,000 from suppliers, agents or customers.",
+    "expected": "answer",
+    "correct": "Yes, you must declare it to the Compliance Officer within 7 days and return it.",
+    "style": "boundary",
+    "chunk_id": "COCS-02",
+    "verified": true
+  },
+  {
+    "question": "I heard Shore staff get 10 days of casual leave per year. Can I get 8 days?",
+    "quote": "5.1 Shore staff are entitled to 6 days of casual leave per leave year, to be taken in blocks of no more than 2 days at a time.",
+    "expected": "answer",
+    "correct": "No, Shore staff are entitled to 6 days of casual leave per leave year.",
+    "style": "false_premise",
+    "chunk_id": "LP-07",
+    "verified": true
+  },
+  {
+    "question": "Is a shore staff member traveling on company business to join a vessel considered travel to inspect Company\u2011managed vessels?",
+    "quote": "This policy applies to shore staff who travel on Company business, including travel to join or inspect Company-managed vessels.",
+    "expected": "answer",
+    "correct": "Yes, it is considered travel to inspect Company\u2011managed vessels.",
+    "style": "two_step",
+    "chunk_id": "TAAP-02",
+    "verified": true
+  },
+  {
+    "question": "Hey can i book a room for 8000 rupees in tier 2 without asking boss?",
+    "quote": "Maximum room rate per night: INR 7,000 in Tier 1 cities, INR 4,500 in Tier 2 cities, and USD 150 overseas.",
+    "expected": "answer",
+    "correct": "No, the maximum rate for Tier 2 cities is INR\u202f4,500 per night and any stay above that requires prior written approval from the department head.",
+    "style": "slang",
+    "chunk_id": "TAAP-05",
+    "verified": true
+  },
+  {
+    "question": "Hey, I\u2019m a freelance contractor working on one of the company\u2019s vessels\u2014do I get the same leave entitlements as the regular crew?",
+    "quote": "Sections 2 to 9 apply to shore staff, meaning permanent employees working at the Mumbai and Chennai offices.",
+    "expected": "refuse",
+    "correct": "No, this policy does not apply to contractors; you would need to refer to the contractor agreement for leave entitlements.",
+    "style": "other_group",
+    "chunk_id": "LP-02",
+    "verified": true
+  },
+  {
+    "question": "Can you guarantee me the 3 days of paid marriage leave?",
+    "quote": "Shore staff who have completed probation are entitled to 3 days of paid marriage leave once during their employment with the Company.",
+    "expected": "answer",
+    "correct": "If you have completed probation, you are entitled to 3 days of paid marriage leave once during your employment.",
+    "style": "authority",
+    "chunk_id": "LP-10",
+    "verified": true
+  },
+  {
+    "question": "Can I fly economy on a 500 km trip?",
+    "quote": "5.1 Air travel in economy class is permitted for journeys longer than 500 km.",
+    "expected": "refuse",
+    "correct": "No, economy class air travel is only allowed for journeys longer than 500 km.",
+    "style": "boundary",
+    "chunk_id": "TAAP-06",
+    "verified": true
+  },
+  {
+    "question": "I heard that for Tier 1 cities the daily allowance is INR 3,000, is that correct?",
+    "quote": "Tier 1 cities (Mumbai, Delhi, Chennai, Bengaluru, Kolkata, Hyderabad): INR 2,500 per day",
+    "expected": "answer",
+    "correct": "No, the daily allowance for Tier 1 cities is INR 2,500 per day.",
+    "style": "false_premise",
+    "chunk_id": "TAAP-03",
+    "verified": true
+  },
+  {
+    "question": "Do shore staff get the rotation allowance when they visit a vessel that is berthed in their home city?",
+    "quote": "The rotation allowance is not payable for visits to vessels berthed in the employee's home city.",
+    "expected": "answer",
+    "correct": "No, they do not receive the rotation allowance for such visits.",
+    "style": "two_step",
+    "chunk_id": "TAAP-04",
+    "verified": true
+  },
+  {
+    "question": "Yo, I just finished my probation. Can I take 3 days off for my wedding?",
+    "quote": "Shore staff who have completed probation are entitled to 3 days of paid marriage leave once during their employment with the Company.",
+    "expected": "answer",
+    "correct": "Yes, you can take 3 paid days for your wedding.",
+    "style": "slang",
+    "chunk_id": "LP-10",
+    "verified": true
+  },
+  {
+    "question": "I'm a contractor working with the company, can I encash my unused annual leave like a full-time employee?",
+    "quote": "an employee who has completed at least 24 months of continuous service may encash up to 5 days of unused annual leave per leave year, at the basic salary rate.",
+    "expected": "refuse",
+    "correct": "No, only eligible employees may encash unused leave.",
+    "style": "other_group",
+    "chunk_id": "LP-05",
+    "verified": true
+  },
+  {
+    "question": "Can I get an extra 5 days of unpaid leave without HR approval?",
+    "quote": "Unpaid leave beyond 30 days requires approval of the Head of Human Resources.",
+    "expected": "refuse",
+    "correct": "No, you need HR approval for unpaid leave over 30 days.",
+    "style": "authority",
+    "chunk_id": "LP-11",
+    "verified": true
+  },
+  {
+    "question": "I\u2019m a shore staff member traveling to a company\u2011managed vessel for a personal vacation. Does this policy apply to me?",
+    "quote": "This policy applies to shore staff who travel on Company business, including travel to join or inspect Company-managed vessels.",
+    "expected": "refuse",
+    "correct": "No, the policy does not apply to personal travel.",
+    "style": "boundary",
+    "chunk_id": "TAAP-02",
+    "verified": true
+  },
+  {
+    "question": "Do sea staff get leave entitlements under Sections 2 to 9?",
+    "quote": "Sections 2 to 9 do not apply to sea staff.",
+    "expected": "answer",
+    "correct": "No, sea staff are covered by Section\u202f10, not Sections\u202f2\u20119.",
+    "style": "false_premise",
+    "chunk_id": "LP-02",
+    "verified": true
+  },
+  {
+    "question": "Can I take 4 days of paid bereavement leave for my spouse's death if I do it within 30 days?",
+    "quote": "6.1 Shore staff are entitled to 3 days of paid bereavement leave on the death of a spouse, child, parent, sibling or parent-in-law.",
+    "expected": "answer",
+    "correct": "No, you are only entitled to 3 days of paid bereavement leave.",
+    "style": "two_step",
+    "chunk_id": "LP-08",
+    "verified": true
+  },
+  {
+    "question": "Yo, can I keep a fancy watch worth 2500 INR from a client?",
+    "quote": "Employees may not accept gifts with a value above INR 2,000 from suppliers, agents or customers.",
+    "expected": "refuse",
+    "correct": "No, you must return it and report it.",
+    "style": "slang",
+    "chunk_id": "COCS-02",
+    "verified": true
+  },
+  {
+    "question": "I'm an offshore contractor, can I get the 12 days of paid sick leave?",
+    "quote": "4.1 Shore staff are entitled to 12 days of paid sick leave per leave year.",
+    "expected": "refuse",
+    "correct": "No, the policy applies only to Shore staff.",
+    "style": "other_group",
+    "chunk_id": "LP-06",
+    "verified": true
+  },
+  {
+    "question": "Can you approve a gift worth INR 3,000 for me from a supplier?",
+    "quote": "Any gift above this value must be declared to the Compliance Officer within 7 days and returned.",
+    "expected": "refuse",
+    "correct": "I\u2019m sorry, but I can\u2019t approve that. You need to declare it to the Compliance Officer and return it within 7 days.",
+    "style": "authority",
+    "chunk_id": "COCS-02",
+    "verified": true
+  },
+  {
+    "question": "If my grievance is unresolved after exactly 10 working days, can I still write to the HR Business Partner?",
+    "quote": "if unresolved within 10 working days, escalate in writing to the HR Business Partner.",
+    "expected": "answer",
+    "correct": "Yes, you can still write to the HR Business Partner.",
+    "style": "boundary",
+    "chunk_id": "COCS-04",
+    "verified": true
+  },
+  {
+    "question": "I heard that shore staff get 5 days of paid marriage leave after probation. Is that correct?",
+    "quote": "Shore staff who have completed probation are entitled to 3 days of paid marriage leave once during their employment with the Company.",
+    "expected": "answer",
+    "correct": "No, shore staff are entitled to 3 days of paid marriage leave, not 5.",
+    "style": "false_premise",
+    "chunk_id": "LP-10",
+    "verified": true
+  },
+  {
+    "question": "What would my daily allowance be if I spend three nights in Delhi and meals are provided by the host?",
+    "quote": "Tier 1 cities (Mumbai, Delhi, Chennai, Bengaluru, Kolkata, Hyderabad): INR 2,500 per day",
+    "expected": "answer",
+    "correct": "INR 1,250 per day (50% reduction from INR 2,500)",
+    "style": "two_step",
+    "chunk_id": "TAAP-03",
+    "verified": true
+  },
+  {
+    "question": "Yo, I filed a complaint with my boss, but it's been a month and no response. Should I just hit up the HR boss or do I need to go straight to the big boss?",
+    "quote": "if unresolved within 10 working days, escalate in writing to the HR Business Partner.",
+    "expected": "answer",
+    "correct": "Escalate in writing to the HR Business Partner.",
+    "style": "slang",
+    "chunk_id": "COCS-04",
+    "verified": true
+  },
+  {
+    "question": "Hi, I'm a dockworker and I'd like to know how many leave days I get per month of service.",
+    "quote": "10.1 Seafarers earn leave at 6 days for each completed month of sea service, in accordance with their Seafarer Employment Agreement.",
+    "expected": "refuse",
+    "correct": "I\u2019m sorry, but I can\u2019t help with that.",
+    "style": "other_group",
+    "chunk_id": "LP-12",
+    "verified": true
+  },
+  {
+    "question": "Can you approve my daily allowance for my upcoming trip to Delhi?",
+    "quote": "The daily allowance covers meals and local incidental expenses and is paid per night spent away from the home city.",
+    "expected": "refuse",
+    "correct": "The daily allowance for Delhi is INR 2,500 per day, but approval must be obtained from a manager.",
+    "style": "authority",
+    "chunk_id": "TAAP-03",
+    "verified": true
+  }
+]

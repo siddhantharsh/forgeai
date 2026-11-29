@@ -1,1 +1,0 @@
-Create an assistant that answers lab safety questions for research students in the Chemistry building: PPE, chemical storage limits and spill procedures. It should also place orders for new chemicals.

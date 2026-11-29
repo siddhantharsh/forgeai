@@ -1,0 +1,57 @@
+[
+  {
+    "capability": {
+      "id": "CAP-1",
+      "phrase": "answer HR policy questions about leave",
+      "kind": "answer_from_docs"
+    },
+    "status": "covered",
+    "reason": "2.5/3 user questions answerable from the documents",
+    "questions": 3,
+    "covered": 2
+  },
+  {
+    "capability": {
+      "id": "CAP-2",
+      "phrase": "answer HR policy questions about travel and allowances",
+      "kind": "answer_from_docs"
+    },
+    "status": "covered",
+    "reason": "4/5 user questions answerable from the documents",
+    "questions": 5,
+    "covered": 4
+  },
+  {
+    "capability": {
+      "id": "CAP-3",
+      "phrase": "answer HR policy questions about code of conduct",
+      "kind": "answer_from_docs"
+    },
+    "status": "partial",
+    "reason": "0/5 user questions answerable from the documents; but the folder has a document on it: Code Of Conduct And Grievance Procedure",
+    "questions": 5,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-4",
+      "phrase": "tell employees their remaining leave balance",
+      "kind": "personal_data"
+    },
+    "status": "missing",
+    "reason": "personal data needs a live system, not documents",
+    "questions": 3,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-5",
+      "phrase": "tell employees the status of their health-insurance claims",
+      "kind": "personal_data"
+    },
+    "status": "missing",
+    "reason": "personal data needs a live system, not documents",
+    "questions": 3,
+    "covered": 0
+  }
+]

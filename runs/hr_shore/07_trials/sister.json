@@ -1,0 +1,19 @@
+{
+  "self_reported": [
+    13,
+    15
+  ],
+  "controlled_all": [
+    32,
+    38
+  ],
+  "controlled_refusals": [
+    5,
+    9
+  ],
+  "twin_follow": [
+    4,
+    4
+  ],
+  "unsupported_claims": 26
+}
