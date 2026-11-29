@@ -209,3 +209,13 @@ def test_planned_calls_only_for_stated_date_arithmetic():
         ("current_date", {"op": "add_days", "date": "2026-11-23", "days": 45})]
     assert planned_calls("What is the validity in days?", ["current_date"]) == []
     assert planned_calls("Quote dated 2026-11-23, valid 45 days?", ["csv_lookup"]) == []
+
+
+def test_unusable_citation_is_repaired_only_when_a_passage_holds_the_claim():
+    from types import SimpleNamespace as NS
+    from forgeai.runtime.runner import NOT_FOUND, better_source
+    by_id = {"P-02": NS(text="1.2 Late cancellations and missed appointments incur a fee of USD 40.")}
+    assert better_source("Late cancellations and missed appointments incur a fee of USD 40.", "tool:csv_lookup", by_id) == "P-02"
+    assert better_source("Late cancellations incur a fee of USD 90.", "tool:csv_lookup", by_id) is None
+    assert better_source("Parking is free for patients.", "tool:csv_lookup", by_id) is None
+    assert NOT_FOUND.search("The fee for a vaccination is not specified in the provided documents.")

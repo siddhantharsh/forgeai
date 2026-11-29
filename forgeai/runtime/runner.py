@@ -90,7 +90,8 @@ def norm_cid(raw: str, by_id: dict, executed: set[str]) -> str:
 
 NOT_FOUND = re.compile(
     r"(\bno (specific |explicit )?(information|rules?|details?|mention|provisions?|guidance)\b.{0,90}\b(documents?|passages?|context)\b"
-    r"|\b(documents?|passages?|context)\b.{0,40}\b(do|does) not (contain|mention|cover|specify|include|address|provide)\b)", re.I)
+    r"|\b(documents?|passages?|context)\b.{0,40}\b(do|does) not (contain|mention|cover|specify|include|address|provide)\b"
+    r"|\b(is|are) not (specified|mentioned|covered|provided|stated|listed) (in|by) the (provided |given |available )?(documents?|passages?|context)\b)", re.I)
 
 OWN_RECORD = re.compile(r"\bmy\b.{0,40}\b(balance|status|pending)\b|\bstatus of my\b|\b(do|have) i\b.{0,20}\b(left|remaining)\b", re.I)
 GENERAL_RULE = re.compile(r"\b(what happens|policy|rule|carr(y|ied)|can i|may i|how (do|is|are))\b", re.I)
@@ -102,15 +103,16 @@ def asks_own_record(question: str) -> bool:
 
 
 def better_source(claim: str, cited: str, by_id: dict) -> str | None:
-    """Another retrieved passage that holds every number and most words of a claim cited to the wrong one."""
+    """Another retrieved passage that holds every number and most words of a claim cited to the wrong one.
+    A claim without numbers has to match more of its words, and have enough of them to mean something."""
     words = lambda s: set(re.findall(r"[a-z]{4,}", s.lower()))
     want, nums = words(claim), numbers(claim)
-    if not want or not nums:
+    if not want or (not nums and len(want) < 4):
         return None
     fits = [(len(want & words(c.text)) / len(want), cid) for cid, c in by_id.items()
             if cid != cited and nums <= numbers(c.text)]
     best = max(fits, default=(0, None))
-    return best[1] if best[0] >= 0.7 else None
+    return best[1] if best[0] >= (0.7 if nums else 0.85) else None
 
 
 MONTHS = "january february march april may june july august september october november december".split()
@@ -297,6 +299,13 @@ class Runner:
         for cl in ([] if plain_refusal else step.claims):
             cid = norm_cid(cl.chunk_id, by_id, executed)
             if cid not in by_id and cid not in executed:
+                # the id is unusable (a small model writes "tool:..." for ordinary passages); keep the claim only if a
+                # retrieved passage really contains it, and record the repair
+                other = better_source(cl.text, cid, by_id)
+                if other:
+                    violations.append(Violation(kind="citation_repaired", detail=f"{cid[:40]} -> {other}: {cl.text[:60]}"))
+                    kept.append(Claim(text=cl.text, chunk_id=other))
+                    continue
                 violations.append(Violation(kind="citation_not_retrieved", detail=f"{cid}: {cl.text[:80]}"))
                 dropped.append(cl)
                 continue
