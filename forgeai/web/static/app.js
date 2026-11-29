@@ -256,6 +256,7 @@ async function results() {
   for (const r of runs) { const b = el("button", "", r.label); b.type = "button"; b.dataset.name = r.name; b.onclick = () => show(r.name); picker.append(b); }
   const want = decodeURIComponent(location.hash.slice(1));
   show(runs.some(r => r.name === want) ? want : runs[0].name);
+  addEventListener("hashchange", () => { const next = decodeURIComponent(location.hash.slice(1)); if (runs.some(r => r.name === next)) show(next); });
 }
 
 /* ---------------------------------------------------------------- chat */

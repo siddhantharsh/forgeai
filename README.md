@@ -12,8 +12,9 @@ forge resurvey runs/<run> --docs ./docs_v2         # documents changed: what bro
 forge ui                                           # web app: results, chat, build, install guide  (http://127.0.0.1:7860)
 ```
 
-A silent walkthrough video is at [`forgeai/web/static/media/demo.mp4`](forgeai/web/static/media/demo.mp4); the web app's
-landing page plays it.
+A narrated walkthrough video (about 7 minutes) is at [`forgeai/web/static/media/demo.mp4`](forgeai/web/static/media/demo.mp4); the web app's
+landing page plays it. Its screens were retimed to the narration; the stretch of the live build marked "2x speed" runs
+at twice real time.
 
 ## The idea
 
