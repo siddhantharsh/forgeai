@@ -1,6 +1,7 @@
 # Requirements
 
 **Purpose:** Build an IT helpdesk assistant
+**Scope:** Build an IT helpdesk assistant Audience: Employees of Brightwave Analytics.
 **Audience:** Employees of Brightwave Analytics
 **Tone:** clear, polite, concise
 **Escalation contact:** the service desk at servicedesk@brightwave.example or extension 2200

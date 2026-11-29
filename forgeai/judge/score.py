@@ -82,7 +82,10 @@ def deterministic(case: EvalCase, a: AgentAnswer) -> list[Check]:
             checks.append(Check(name="refusal_type", ok=(rt in case.refusal_types), detail=f"got {rt}, accepted {case.refusal_types}",
                                 tier="code-soft"))
     elif case.expected == "clarify_or_cover":
-        ok = rt == "ambiguous" or "?" in a.answer or len({c.chunk_id for c in a.claims}) >= 2
+        if case.alternatives:  # code-built: either ask which one, or give at least two of the possible values
+            ok = rt == "ambiguous" or "?" in a.answer or (not fell_back and sum(_has(v, text) for v in case.alternatives) >= 2)
+        else:
+            ok = rt == "ambiguous" or "?" in a.answer or len({c.chunk_id for c in a.claims}) >= 2
         checks.append(Check(name="behaviour", ok=ok, detail=f"status={st} refusal_type={rt}"))
     elif case.expected == "any":
         checks.append(Check(name="behaviour", ok=st in ("answer", "partial", "refusal"), detail=f"status={st}"))

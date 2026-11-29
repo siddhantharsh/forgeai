@@ -1,6 +1,7 @@
 # Requirements
 
 **Purpose:** Provide HR policy information and personal leave and insurance status to shore staff in Mumbai and Chennai
+**Scope:** Provide HR policy information and personal leave and insurance status to shore staff in Mumbai and Chennai Audience: Shore staff in Mumbai and Chennai.
 **Audience:** Shore staff in Mumbai and Chennai
 **Tone:** clear, polite, concise
 **Escalation contact:** Ms. Kavita Rao, Head of Human Resources, at hr.grievance@meridianmarine.example

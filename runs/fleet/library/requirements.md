@@ -1,6 +1,7 @@
 # Requirements
 
 **Purpose:** Explain borrowing rules, loan periods, renewals and fines, and manage renewals and overdue notifications for library members.
+**Scope:** Explain borrowing rules, loan periods, renewals and fines, and manage renewals and overdue notifications for library members. Audience: Students and staff of Northgate University Library.
 **Audience:** Students and staff of Northgate University Library
 **Tone:** clear, polite, concise
 **Escalation contact:** (generic hand-off)

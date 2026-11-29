@@ -43,6 +43,41 @@ can't certify anything, up to I3 intervention with a control) and its *defeaters
 each either eliminated by a named trial or printed as **OPEN**. The certificate expires (`SURVEY-DUE`) when the documents,
 model set or eval set change.
 
+## Assignment map
+
+| Requirement | Where to look | Evidence in the demo runs |
+|---|---|---|
+| R1 intake, at most 5 questions | `forgeai/intake.py`; interactive unless `--unattended` | `requirements.md`: scope, audience, tone, must-answer, must-refuse, questions and assumptions |
+| R2 groundability guard | `forgeai/intake.py` (coverage), `trials/canary.py` | `groundability.md`, `coverage_card.md` |
+| R3 agent generator | `forgeai/generate/agent.py` | `agent.yaml`: prompt, chunking and retrieval, tools, output contract |
+| R4 eval generator (20+ cases) | `forgeai/evals/`, prompts in `prompts/evalgen/` | `05_evals/cases.jsonl` (38 per demo); ambiguity cases below |
+| R5 judge | `forgeai/judge/score.py` | code checks first, a different model family for the rest |
+| R6 critic and optimizer, max 3 | `forgeai/optimize/loop.py` | `06_iterations/`: diagnoses, patches (what, why, which cases, before and after) |
+| R7 honest report | `forgeai/certificate.py` | `certificate.md`: version scorecard, what still fails and why |
+| R8 runnable chat | `forge chat`, `forge ui` | any `agent.yaml` |
+| R9 two demos | `demos/`, `runs/hr_shore/`, `runs/ship_spares/` | committed in full; synthesis prompts in `prompts/synth/` |
+| Prompt tournament | `forgeai/generate/tournament.py` | `tournament.md` |
+| Budget | `--budget-tokens`, `--budget-minutes` | `meter.json`; the demos ran without a budget |
+| Human checkpoint | `--checkpoint` | logged in `build.log` when used |
+| Factory vs human | `forge compare` | `runs/hr_shore/compare_human.md` |
+| Regression mode | `forge resurvey` | `runs/ship_spares/resurvey/` |
+| UI | `forge ui` (web app), `forge ui --classic` (Gradio) | demo video |
+| Hosting | **not done**: the app runs locally | |
+
+**Ambiguous phrasing.** The demo eval sets ended up with no ambiguous cases: every model-written one failed the
+ambiguity check. The factory now also builds them in code, from places where the documents give several values. They
+were run afterwards on the committed agents as a separate set (`05_evals/ambiguity_results.md`, hosted model): HR 2/2,
+ship-spares 3/4. They are not part of the certificate scores.
+
+## At the review: an unseen brief and folder
+
+```
+forge build --brief brief.md --docs ./docs --unattended --profile light \
+      --provider cerebras --model qwen-3.8-27b --grader qwen-3.8-27b      # a few minutes with a key in .env
+forge build --brief brief.md --docs ./docs                                # local model, interactive, much slower
+forge chat runs/<run>/agent.yaml
+```
+
 ## What a run produces
 
 Every run folder keeps the whole trail: the document audit, the fact ledger, `requirements.md`, `groundability.md`, the
@@ -135,7 +170,8 @@ The sample sizes are small, so read the intervals, not just the percentages.
   as REGRESSION, STALE_GOLD (the test is outdated, not the agent) or ORPHANED.
 - **Human checkpoint:** `--checkpoint` pauses for the requester to approve or edit the requirements; edits are validated,
   diffed and logged.
-- **Budget:** per-stage token, latency and cache metering; quick and standard profiles.
+- **Budget:** `--budget-tokens` and `--budget-minutes`. No new fix round starts past the budget, or after a round that
+  gained no test cases. Tokens, latency and cache hits are metered per stage; `--profile light|quick|standard`.
 - **Prompt tournament:** in the standard profile, alternative prompt styles compete on the dev set, with a sham
   contestant that has to be beaten before any winner counts.
 - **Manual baseline:** `forge compare runs/<run> --human my_agent.yaml`. For the HR demo

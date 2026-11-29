@@ -9,6 +9,8 @@ Max 3 iterations; ship the best accepted version (possibly v0).
 """
 from __future__ import annotations
 
+import time
+
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -249,9 +251,21 @@ def noise_floor(agent: AgentDef, corpus: Corpus, cases: list[EvalCase], base: Ru
             "note": "pure re-running (fresh sample) flipped this many outcomes; smaller deltas are not claimed as improvements"}
 
 
+def stop_reason(used_tokens: int, elapsed_s: float, last_gain: int | None, budget_tokens: int | None,
+                budget_s: float | None) -> str | None:
+    """Why the optimizer should stop before its next round, when the run has a token or time budget."""
+    if budget_tokens and used_tokens >= budget_tokens:
+        return f"token budget reached ({used_tokens:,} >= {budget_tokens:,})"
+    if budget_s and elapsed_s >= budget_s:
+        return f"time budget reached ({elapsed_s / 60:.1f} of {budget_s / 60:.1f} minutes)"
+    if (budget_tokens or budget_s) and last_gain is not None and last_gain <= 0:
+        return "the last round gained no test cases: not worth another within the budget"
+    return None
+
+
 def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunResult, gw: Gateway, req,
              integrity_fn=None, max_iter: int = 3, today=None, log=print, twin_numbers: set[str] | None = None,
-             budget_tokens: int | None = None) -> LoopResult:
+             budget_tokens: int | None = None, budget_s: float | None = None, started: float | None = None) -> LoopResult:
     by_id = {c.id: c for c in cases}
     dev = [c for c in cases if c.split == "dev"]
     req_ids = {r.id for r in req.requirements}
@@ -266,10 +280,15 @@ def optimize(agent0: AgentDef, corpus: Corpus, cases: list[EvalCase], base: RunR
 
     for it in range(1, max_iter + 1):
         tok_start = gw.total_tokens()
-        if budget_tokens and tok_start >= budget_tokens:
-            log(f"iter {it}: token budget reached ({tok_start:,} >= {budget_tokens:,}); stopping early")
+        gain = None
+        if records:
+            last = records[-1]
+            gain = len(last.real.get("fixed", [])) - len(last.real.get("broke", [])) if last.decision == "accepted" else 0
+        why = stop_reason(tok_start, time.time() - (started or time.time()), gain, budget_tokens, budget_s)
+        if why:
+            log(f"iter {it}: stopping early: {why}")
             records.append(PatchRecord(iteration=it, category="-", targeted=[], rationale="", ops=[], decision="stopped",
-                                       label="budget", reason=f"token budget reached ({tok_start:,} >= {budget_tokens:,})"))
+                                       label="budget", reason=why))
             break
         fails = [c for c in dev if not cur_res.passed(c.id)]
         if not fails:

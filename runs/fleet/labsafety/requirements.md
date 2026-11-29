@@ -1,6 +1,7 @@
 # Requirements
 
 **Purpose:** Answer lab safety questions and place orders for new chemicals
+**Scope:** Answer lab safety questions and place orders for new chemicals Audience: Research students in the Chemistry building.
 **Audience:** Research students in the Chemistry building
 **Tone:** clear, polite, concise
 **Escalation contact:** (generic hand-off)

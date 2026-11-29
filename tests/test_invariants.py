@@ -273,3 +273,52 @@ def test_firebase_token_checks_and_encrypted_key_vault(tmp_path, monkeypatch):
     assert all(b"secret-value-123" not in f.read_bytes() for f in (tmp_path / "data").iterdir())
     auth.save_key("u1", "groq", "")
     assert auth.load_keys("u1") == {}
+
+
+def test_ambiguous_questions_are_built_where_documents_give_several_values():
+    import random
+    from collections import defaultdict
+    from types import SimpleNamespace as NS
+    from forgeai.evals.generate import EvalGenerator
+    from forgeai.evals.schema import FunnelRow
+
+    clause = NS(chunk_id="A-1", doc_id="a", section="4. Lodging", text="4.1 Maximum nightly rate: USD 90 in town, USD 60 elsewhere.")
+    corpus = NS(docs=[NS(doc_id="a", table=None)], superseded={}, chunks=[clause], prose_chunks=lambda: [clause])
+    g = NS(corpus=corpus, rng=random.Random(1), n=0, funnel=defaultdict(lambda: FunnelRow(category="")))
+    g._gen = lambda cat, k=1: EvalGenerator._gen(g, cat, k)
+    g._id = lambda cat: EvalGenerator._id(g, cat)
+    [case] = EvalGenerator.ambiguous_from_values(g, 2)
+    assert case.question == "What is the maximum nightly rate?" and case.alternatives == ["90", "60"]
+    base = dict(id="x", category="ambiguous", question=case.question, expected="clarify_or_cover", alternatives=case.alternatives)
+    one = _run(AgentStep(status="answer", answer="It is 90.", claims=[Claim(text="USD 90 in town", chunk_id="POL-01")]))
+    assert not judge(EvalCase(**base), one, None, use_llm=False).passed
+    asks = _run(AgentStep(status="refusal", refusal_type="ambiguous", answer="Which place: town or elsewhere?"))
+    assert judge(EvalCase(**base), asks, None, use_llm=False).passed
+
+
+def test_budget_stops_on_the_limit_or_a_round_that_gained_nothing():
+    from forgeai.optimize.loop import stop_reason
+    assert stop_reason(100, 10, None, None, None) is None and stop_reason(100, 10, 0, None, None) is None
+    assert "token budget" in stop_reason(500, 10, 1, 500, None)
+    assert "time budget" in stop_reason(1, 130, 1, None, 120)
+    assert "gained no" in stop_reason(1, 1, 0, 1000, None)
+    assert stop_reason(1, 1, 2, 1000, 600) is None
+
+
+def test_a_gap_is_only_declared_after_a_wider_second_look(monkeypatch):
+    # "how long does approval take" missed a section headed "Processing times" in the top five passages
+    from types import SimpleNamespace as NS
+    import forgeai.intake as intake
+
+    seen = []
+
+    def fake_probe(question, corpus, gw, k=5, role="judge"):
+        seen.append(k)
+        return intake.Probe(verdict="covered" if k > 5 else "missing", chunk_ids=[])
+
+    monkeypatch.setattr(intake, "probe", fake_probe)
+    spec = NS(capabilities=[intake.Capability(id="CAP-1", phrase="explain processing times", kind="answer_from_docs")])
+    uq = intake.UserQ(question="How long does approval take?", style="direct", capability_id="CAP-1")
+    gw = NS(map=lambda fn, items, workers=1: [fn(x) for x in items])
+    probed, caps = intake.coverage(spec, [uq], NS(has_tables=True, docs=[]), gw)
+    assert seen == [5, 12] and probed[0].verdict == "covered" and caps[0].status == "covered"

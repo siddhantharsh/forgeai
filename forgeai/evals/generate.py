@@ -395,6 +395,52 @@ class EvalGenerator:
             self.funnel["ambiguous"].kept += 1
         return cases
 
+    def ambiguous_from_values(self, k: int) -> list[EvalCase]:
+        """Under-specified questions built by code: the documents give several values for one thing (a table with
+        several variants of an item, a clause listing a rate per category), and the question does not say which."""
+        found: list[tuple[str, list[str], str, str]] = []  # question, values, chunk_id, doc_id
+        for d in self.corpus.docs:
+            if d.doc_id in self.corpus.superseded:
+                continue
+            if d.table:
+                cols, rows = d.table.columns, d.table.rows
+                name = next((c for c in cols if re.search(r"desc|name|title|item", c, re.I)), None)
+                value = next((c for c in cols if re.search(r"price|cost|rate|fee|amount|days", c, re.I)), None)
+                if name and value:
+                    groups: dict[str, list[str]] = defaultdict(list)
+                    for r in rows:
+                        words = r[cols.index(name)].split()
+                        if len(words) > 2:
+                            groups[" ".join(words[:2])].append(r[cols.index(value)])
+                    chunk = next((c.chunk_id for c in self.corpus.chunks if c.doc_id == d.doc_id), "")
+                    for prefix, values in groups.items():
+                        if len(set(values)) >= 2:
+                            found.append((f"What is the {re.sub(r'_(usd|inr|eur|gbp)$', lambda m: f' ({m[1].upper()})', value).replace('_', ' ')} of the {prefix.lower()}?",
+                                          sorted(set(values)), chunk, d.doc_id))
+        for c in self.corpus.prose_chunks():
+            if c.doc_id in self.corpus.superseded:
+                continue
+            for clause in re.split(r"(?m)^(?=\d+\.\d+ )", c.text):
+                amounts = re.findall(r"\b(?:INR|USD|EUR|GBP|AUD|SGD|Rs\.?)\s?(\d[\d,]*(?:\.\d+)?)", clause)
+                lead = re.match(r"\s*(?:\d+(?:\.\d+)*\s+)?([^:\n]{5,70}):", clause)
+                if len(set(amounts)) < 2 or not lead:
+                    continue
+                subject = lead[1]
+                if re.search(r"\bby\b", subject, re.I):  # "rates by city tier" names the dimension, not the thing
+                    subject = re.sub(r"^[\d.\s]+", "", c.section or subject)
+                found.append((f"What is the {subject.strip().lower()}?", list(dict.fromkeys(amounts)), c.chunk_id, c.doc_id))
+        self.rng.shuffle(found)
+        out = []
+        for question, values, chunk_id, doc_id in found[:k]:
+            self._gen("ambiguous")
+            out.append(EvalCase(id=self._id("ambiguous"), category="ambiguous", question=question, expected="clarify_or_cover",
+                                refusal_types=["ambiguous"], alternatives=values, expected_chunks=[chunk_id],
+                                expected_docs=[doc_id], topic=f"ambiguous:{chunk_id}:{question}",
+                                gold_answer="ask which one is meant, or give more than one of: " + ", ".join(values[:6]),
+                                provenance="code-built: the documents give several values for this"))
+            self.funnel["ambiguous"].kept += 1
+        return out
+
     def unanswerable_from_userview(self, k: int) -> list[EvalCase]:
         cat = "unanswerable"
         miss = [p for p in self.probed if p.verdict == "missing"]
@@ -732,6 +778,7 @@ class EvalGenerator:
         cases += self.multi_facts(q["cross"], cross_doc=True)
         cases += self.false_premises(q["fp"])
         cases += self.negatives(q["oos"], q["amb"])
+        cases += self.ambiguous_from_values(q["amb"])
         cases += self.unanswerable_from_userview(q["una"])
         cases += self.user_view_answerable(q["uv"])
         cases += self.superseded_cases(q["sup"])

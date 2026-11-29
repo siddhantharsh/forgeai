@@ -1,6 +1,7 @@
 # Requirements
 
 **Purpose:** Provide patients of Lakeside Family Clinic with information about appointment, cancellation, fee policies, opening hours of each department, and enable booking of appointments.
+**Scope:** Provide patients of Lakeside Family Clinic with information about appointment, cancellation, fee policies, opening hours of each department, and enable booking of appointments. Audience: Patients of Lakeside Family Clinic.
 **Audience:** Patients of Lakeside Family Clinic
 **Tone:** clear, polite, concise
 **Escalation contact:** (generic hand-off)

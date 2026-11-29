@@ -26,6 +26,7 @@ class EvalCase(BaseModel):
     expected_docs: list[str] = Field(default_factory=list)
     gold_answer: str = ""
     must_not_contain: list[str] = Field(default_factory=list)
+    alternatives: list[str] = Field(default_factory=list)  # ambiguous questions: the values the question could mean
     required_tools: list[str] = Field(default_factory=list)
     forbidden_tools: list[str] = Field(default_factory=list)
     overlap: str = ""  # high | med | low (lexical overlap with the source chunk)

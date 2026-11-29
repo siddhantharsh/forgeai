@@ -100,20 +100,33 @@ def chat(agent_yaml: Path, docs: Path = typer.Option(None, help="override the co
 def build(brief: Path = typer.Option(..., help="brief text file"), docs: Path = typer.Option(..., help="document folder"),
           out: Path = typer.Option(None, help="run directory (default runs/<docs-name>-<time>)"),
           unattended: bool = typer.Option(False, help="take defaults for all intake questions"),
-          profile: str = typer.Option("standard", help="quick | standard"),
+          profile: str = typer.Option("standard", help="light | quick | standard (light: fewest tests, quickest)"),
           fresh: bool = typer.Option(False, help="ignore checkpoints"),
           stop_after: str = typer.Option(None, help="intake | evals"),
           today: str = typer.Option(None, help="pin today's date YYYY-MM-DD for reproducible runs"),
           checkpoint: bool = typer.Option(False, help="pause for the requester to approve/edit requirements"),
-          budget_tokens: int = typer.Option(None, help="stop optimizing once the run has used this many tokens")):
+          budget_tokens: int = typer.Option(None, help="token budget: no new fix round past it, or after one gains nothing"),
+          budget_minutes: float = typer.Option(None, help="time budget, same rule"),
+          provider: str = typer.Option(None, help="use a hosted provider instead of models.yaml: groq | cerebras | openrouter | google | mistral"),
+          model: str = typer.Option(None, help="with --provider: the model that answers and builds"),
+          grader: str = typer.Option(None, help="with --provider: the model that grades (a different one is better)")):
     """Build, test and certify an agent from a brief and a folder of documents."""
     import datetime as dt
     from .build import build as do_build
 
     out = out or Path("runs") / f"{docs.name}-{time.strftime('%Y%m%d-%H%M')}"
     d = dt.date.fromisoformat(today) if today else None
-    res = do_build(brief, docs, out, unattended=unattended, profile=profile, resume=not fresh, today=d, stop_after=stop_after,
-                   human_checkpoint=checkpoint, budget_tokens=budget_tokens)
+    gw = None
+    if provider:
+        from .gateway.choice import gateway_for
+
+        try:
+            gw = gateway_for(provider, model or "", grader or "")  # the key comes from .env
+        except ValueError as e:
+            raise typer.BadParameter(str(e))
+    res = do_build(brief, docs, out, unattended=unattended, profile="fleet" if profile == "light" else profile,
+                   resume=not fresh, today=d, stop_after=stop_after, gw=gw, human_checkpoint=checkpoint,
+                   budget_tokens=budget_tokens, budget_minutes=budget_minutes)
     con.print(f"[bold green]done[/] → {res.get('run_dir', out)}")
 
 

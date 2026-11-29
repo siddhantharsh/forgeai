@@ -206,6 +206,10 @@ def probe(question: str, corpus: Corpus, gw: Gateway, k: int = 5, role: str = "j
 def coverage(spec: BriefSpec, uqs: list[UserQ], corpus: Corpus, gw: Gateway) -> tuple[list[ProbedQ], list[CapCoverage]]:
     def one(q: UserQ):
         p = probe(q.question, corpus, gw)
+        if p.verdict == "missing":  # before calling something a gap, look wider: the user's words may not be the document's
+            wider = probe(q.question, corpus, gw, k=12)
+            if wider.verdict != "missing":
+                p = wider
         return ProbedQ(question=q.question, style=q.style, capability_id=q.capability_id, verdict=p.verdict,
                        chunk_ids=p.chunk_ids, answer=p.answer, missing_info=p.missing_info)
 
@@ -467,7 +471,8 @@ def coverage_card(caps: list[CapCoverage], probed: list[ProbedQ], corpus: Corpus
 
 
 def requirements_md(req: Requirements) -> str:
-    L = [f"# Requirements", "", f"**Purpose:** {req.purpose}", f"**Audience:** {req.audience}", f"**Tone:** {req.tone}",
+    L = [f"# Requirements", "", f"**Purpose:** {req.purpose}", f"**Scope:** {req.scope or req.purpose}",
+         f"**Audience:** {req.audience}", f"**Tone:** {req.tone}",
          f"**Escalation contact:** {req.escalation_contact or '(generic hand-off)'}",
          f"**Version precedence:** {req.precedence}",
          f"**Population served:** {req.population or '(not restricted)'} · others: {req.other_population_policy}",

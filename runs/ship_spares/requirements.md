@@ -1,6 +1,7 @@
 # Requirements
 
 **Purpose:** Create a virtual assistant to support vessel superintendents and purchasers in managing spare parts procurement and inventory.
+**Scope:** Create a virtual assistant to support vessel superintendents and purchasers in managing spare parts procurement and inventory. Audience: Vessel superintendents and purchasers.
 **Audience:** Vessel superintendents and purchasers
 **Tone:** clear, polite, concise
 **Escalation contact:** (generic hand-off)

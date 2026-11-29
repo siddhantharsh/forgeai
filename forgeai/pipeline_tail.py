@@ -64,7 +64,7 @@ def results_json(res: RunResult, cases: list[EvalCase]) -> list[dict]:
 
 
 def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent: AgentDef, cases: list[EvalCase], funnel,
-         profile: str = "standard", today=None, budget_tokens: int | None = None) -> dict:
+         profile: str = "standard", today=None, budget_tokens: int | None = None, budget_s: float | None = None) -> dict:
     light = profile == "fleet"
     quick = profile in ("quick", "fleet")
     log = run.log
@@ -270,6 +270,7 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
     # ------------------------------------------------------------- controlled optimizer
     twin_nums = {n for t in leak.tracers for n in numbers(t.near + " " + t.far)}
     loop = optimize(agent, corpus, cases, base, gw, req, integrity_fn=integrity, max_iter=1 if light else 3, today=today, log=log, budget_tokens=budget_tokens,
+                    budget_s=budget_s, started=run.t0,
                     twin_numbers=twin_nums)
     for v in loop.versions:
         v.save(run.p(f"04_agent/agent_v{v.version}.yaml"))
