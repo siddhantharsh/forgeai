@@ -201,3 +201,14 @@ def test_stray_claims_on_a_refusal_are_not_violations():
                      claims=[Claim(text="7 rules apply", chunk_id="QUESTION")])
     a = r._enforce("Can I bring a pet?", step, [], [], {}, [], "", "m")
     assert a.status == "refusal" and not a.violations and not a.claims
+
+
+def test_planned_calls_only_for_exact_ids_and_stated_date_arithmetic():
+    from forgeai.runtime.runner import planned_calls
+    tables = {"cat": (["part_code", "price", "qty"], [["330101", "42.00", "5"], ["330102", "268.00", "5"]])}
+    tools = ["csv_lookup", "current_date"]
+    assert planned_calls("What does 330102 cost?", tools, tables) == [("csv_lookup", {"code": "330102"})]
+    assert planned_calls("What costs 268.00, quantity 5?", tools, tables) == []
+    assert planned_calls("Quote dated 23 November 2026, valid 45 days: last date?", tools, tables) == [
+        ("current_date", {"op": "add_days", "date": "2026-11-23", "days": 45})]
+    assert planned_calls("What does 330102 cost?", ["calculator"], tables) == []

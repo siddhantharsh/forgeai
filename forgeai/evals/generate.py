@@ -153,6 +153,16 @@ class EvalGenerator:
         return all(any(norm(v) in ans or (numbers(v) and numbers(v) <= numbers(rt.answer)) for v in kf.variants)
                    for kf in key_facts)
 
+    def _name_source(self, question: str, doc_id: str) -> str:
+        """If an item code in the question also appears in another current document (a second price list, say), the
+        question has two right answers unless it says which source it means."""
+        codes = re.findall(r"\b[A-Z]{0,4}-?\d{5,}\b", question)
+        if codes and any(c.doc_id != doc_id and c.doc_id not in self.corpus.superseded and any(x in c.text for x in codes)
+                         for c in self.corpus.chunks):
+            title = next((d.title for d in self.corpus.docs if d.doc_id == doc_id), doc_id)
+            return f"{question.rstrip()} (According to: {title})"
+        return question
+
     # ------------------------------------------------------------- generators
     def _other_population(self, f: Fact) -> bool:
         from ..ledger import canonical_group
@@ -211,6 +221,7 @@ class EvalGenerator:
                 hyb = [h.chunk.chunk_id for h in self.corpus.index.search(qp.rewrite, k=8)]
                 if r1 > r0 and f.chunk_id in hyb:
                     q = qp.rewrite
+            q = self._name_source(q, f.doc_id)
             if not self._roundtrip(q, [f.chunk_id], kf):
                 self._drop(cat, "roundtrip_disagrees")
                 continue

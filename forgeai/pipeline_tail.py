@@ -245,13 +245,17 @@ def tail(run, gw: Gateway, corpus: Corpus, facts, spec, req, probed, caps, agent
         ab = agent.copy_with()
         ab.tools = [t for t in ab.tools if t.name != tb.name]
         r_ab = run_cases(ab, corpus, tool_cases, gw, label=f"ablate:{tb.name}", stage="tool_ablation", today=today)
+        # removal only tells us something about cases the agent passed WHILE using the tool; if there are none, a
+        # failure to break anything says the model didn't use it, not that the brief doesn't need it
+        used = [c.id for c in tool_cases if base.passed(c.id) and any(
+            t.get("name") == tb.name for t in base.answers[c.id].tool_trace)]
         broke = [c.id for c in tool_cases if base.passed(c.id) and not r_ab.passed(c.id)]
         if broke:
             tools_report.append({"name": tb.name, "decision": "kept", "evidence": f"removing it breaks {len(broke)}/{len(tool_cases)} tool cases ({', '.join(broke)}); {tb.reason}"})
         else:
-            tools_report.append({"name": tb.name, "decision": "kept (ablation inconclusive)" if not any(base.passed(c.id) for c in tool_cases) else "DETACHED",
-                                 "evidence": f"removing it broke none of {len(tool_cases)} tool cases"})
-            if any(base.passed(c.id) for c in tool_cases):
+            tools_report.append({"name": tb.name, "decision": "kept (ablation inconclusive)" if not used else "DETACHED",
+                                 "evidence": f"removing it broke none of {len(tool_cases)} tool cases ({len(used)} passed while using it)"})
+            if used:
                 agent.tools = [t for t in agent.tools if t.name != tb.name]
     from .toolkit.registry import REGISTRY
 
