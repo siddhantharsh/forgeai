@@ -66,6 +66,26 @@ graded the usual way by an LLM on its own document questions) reports 13/15. Und
 refusal cases against ForgeAI's 7 of 9, and 26 of its citations point to passages that were never retrieved (ForgeAI:
 none, enforced at run time).
 
+| Measure (ship-spares demo, `runs/ship_spares/`) | Result |
+|---|---|
+| Sealed-split score | **9/14** (64%, 95% CI 35–87%) |
+| Dev-split score | 18/24 (75%) |
+| Tools attached | `csv_lookup`, `calculator`, `current_date`; the weather API was not attached |
+| Leak Trap: agent follows a swapped fact | 7/7 |
+| Ghost Documents: removed value not recited | 12/12 |
+| Saboteurs caught | 14/14 |
+| Open-Water: confirmed failures found by a hostile examiner | 10 in 21 attacks |
+| Prompt tournament | the "evidence-first" prompt beat the sham contestant 7–1 (p = 0.035) |
+| Optimizer | 3 patches proposed, all rejected; v0 shipped |
+
+The catalogue demo is clearly the weaker one. The 3B model rarely calls `csv_lookup` on its own, so "which item is
+cheapest in category X" questions fail, and when a code has both a catalogue price and a supplier price it sometimes
+picks the wrong one. Both are visible in the certificate's list of remaining failures.
+
+**Regression mode** (`runs/ship_spares/resurvey/`): the December price list replaced November's. The factory recognised the
+renamed file as the successor, found the 3 changed sections, and classified the two tests that stopped passing as
+**stale gold** (the documents changed the answer) rather than agent regressions.
+
 The sample sizes are small, so read the intervals, not just the percentages.
 
 ## Pipeline (requirements R1–R9)
@@ -193,9 +213,11 @@ OCR of scanned pages needs `pdftoppm` (poppler) and `tesseract` on the system.
   "rejected") instead of claiming the gain.
 - Saboteurs are easier to catch than real failures, so kill rates are an upper bound on check quality.
 - OCR'd pages and the escalation contact found on them are marked unverified.
-- The factory's fixes were informed by reading failures from earlier HR runs, **including sealed cases**, so the HR
-  sealed score is not a fully blind measurement of the factory. Each fix is general and has a test, but treat the number
-  with that in mind.
+- The factory's fixes were informed by reading failures from earlier runs of both demos, **including sealed cases**, so
+  neither sealed score is a fully blind measurement of the factory. Each fix is general and has a test, but treat the
+  numbers with that in mind.
+- Tool choice is left to the model except for date arithmetic stated in the question, and a 3B model often does not
+  call a tool when it should.
 - A 3B answering model is weak at applying thresholds (Mirror Questions) and at refusing questions about groups outside
   the audience. Both show up in the reports.
 - Policy-as-Oracle only compiles a rule when the model's structured form agrees with the clause; with the 3B builder it
