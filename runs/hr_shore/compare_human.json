@@ -1,21 +1,21 @@
 {
   "cases": 38,
   "factory": {
+    "passed": 32,
+    "n": 38,
+    "rate": 0.8421,
+    "ci95": [
+      0.6875,
+      0.9398
+    ]
+  },
+  "human": {
     "passed": 31,
     "n": 38,
     "rate": 0.8158,
     "ci95": [
       0.6567,
       0.9226
-    ]
-  },
-  "human": {
-    "passed": 33,
-    "n": 38,
-    "rate": 0.8684,
-    "ci95": [
-      0.7191,
-      0.9559
     ]
   },
   "sealed": {
@@ -29,12 +29,12 @@
       ]
     },
     "human": {
-      "passed": 10,
+      "passed": 9,
       "n": 11,
-      "rate": 0.9091,
+      "rate": 0.8182,
       "ci95": [
-        0.5872,
-        0.9977
+        0.4822,
+        0.9772
       ]
     }
   },
@@ -103,12 +103,12 @@
     "population": {
       "n": 1,
       "factory": 1,
-      "human": 1
+      "human": 0
     },
     "single_fact": {
       "n": 12,
-      "factory": 9,
-      "human": 10
+      "factory": 10,
+      "human": 9
     },
     "superseded": {
       "n": 1,
@@ -131,13 +131,19 @@
       "human": 5
     }
   },
-  "factory_only": [],
-  "human_only": [
+  "factory_only": [
     [
-      "SING-005",
+      "SING-011",
       "single_fact",
-      "What is the minimum distance for economy class air travel?"
+      "How many days of unpaid leave can an employee receive?"
     ],
+    [
+      "POPU-032",
+      "population",
+      "I'm one of the seafarers. How many days of leave do seafarers earn for each completed month of sea service?"
+    ]
+  ],
+  "human_only": [
     [
       "USER-030",
       "user_view",
@@ -146,7 +152,7 @@
   ],
   "prompt_chars": {
     "factory": 2500,
-    "human": 1326
+    "human": 1654
   },
-  "models": "answering cerebras:qwen-3.8-27b, grading cerebras:qwen-3.8-27b"
+  "models": "answering groq:qwen/qwen3.8-27b, grading groq:openai/gpt-oss-20b"
 }

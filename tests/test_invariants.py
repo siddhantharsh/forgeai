@@ -322,3 +322,13 @@ def test_a_gap_is_only_declared_after_a_wider_second_look(monkeypatch):
     gw = NS(map=lambda fn, items, workers=1: [fn(x) for x in items])
     probed, caps = intake.coverage(spec, [uq], NS(has_tables=True, docs=[]), gw)
     assert seen == [5, 12] and probed[0].verdict == "covered" and caps[0].status == "covered"
+
+
+def test_naming_the_source_is_not_an_unsupported_figure():
+    from types import SimpleNamespace as NS
+    from forgeai.runtime.runner import figures_only
+    from forgeai.textutil import numbers
+    passage = NS(title="Lodging Policy - Version 3", section="5. Rooms", effective_date="1 April 2025")
+    said = ("The cap is 90 dollars, per Section 5.1 and 5.2 of the Lodging Policy - Version 3, effective 1 April 2025. "
+            "Late claims get 45 days.")
+    assert numbers(figures_only(said, [passage])) == numbers("90 45")  # real figures are still checked

@@ -135,6 +135,22 @@ def planned_calls(question: str, tools: list[str]) -> list[tuple[str, dict]]:
     return []
 
 
+# "Section 5.1", "clauses 6.1 and 6.2", "Version 3": naming a source is not stating a figure
+REFERENCE = re.compile(r"(?:\b(?:sections?|clauses?|paragraphs?|version|edition)\b|§)\s*\.?\s*\d+(?:\.\d+)*"
+                       r"(?:\s*(?:,|and|&|to|-)\s*\d+(?:\.\d+)*)*", re.I)
+
+
+def figures_only(text: str, passages) -> str:
+    """The text without its source references: numbered references, and the retrieved passages' own titles, section
+    headings and effective dates. What is left must be backed by the evidence."""
+    text = REFERENCE.sub(" ", text)
+    for p in passages:
+        for phrase in (p.title, p.section, p.effective_date):
+            if phrase and len(phrase) >= 8:
+                text = re.sub(re.escape(phrase), " ", text, flags=re.I)
+    return text
+
+
 class Violation(BaseModel):
     kind: str
     detail: str
@@ -310,7 +326,7 @@ class Runner:
                 dropped.append(cl)
                 continue
             evidence = by_id[cid].text if cid in by_id else tool_text
-            missing = numbers(cl.text) - numbers(evidence) - q_nums - numbers(tool_text)
+            missing = numbers(figures_only(cl.text, by_id.values())) - numbers(evidence) - q_nums - numbers(tool_text)
             if missing:
                 other = better_source(cl.text, cid, by_id)
                 if other:
@@ -335,7 +351,7 @@ class Runner:
         support = set().union(*[numbers(by_id[c.chunk_id].text) if c.chunk_id in by_id else set() for c in kept]) \
             if kept else set()
         support |= numbers(tool_text) | q_nums | set().union(*[numbers(c.text) for c in kept]) if kept else numbers(tool_text) | q_nums
-        loose = numbers(answer) - support
+        loose = numbers(figures_only(answer, by_id.values())) - support
         if status == "answer" and loose:
             violations.append(Violation(kind="unsupported_number_in_answer", detail=str(sorted(loose))[:120]))
 

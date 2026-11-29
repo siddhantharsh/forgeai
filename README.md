@@ -72,11 +72,14 @@ ship-spares 3/4. They are not part of the certificate scores.
 ## At the review: an unseen brief and folder
 
 ```
-forge build --brief brief.md --docs ./docs --unattended --profile light \
-      --provider cerebras --model qwen-3.8-27b --grader qwen-3.8-27b      # a few minutes with a key in .env
-forge build --brief brief.md --docs ./docs                                # local model, interactive, much slower
+scripts/serve_local.sh --parallel 2                                       # its own terminal (see Setup)
+forge build --brief brief.md --docs ./docs --unattended --profile light   # local model: about 12 to 30 minutes
 forge chat runs/<run>/agent.yaml
 ```
+
+Drop `--unattended` to answer the intake questions. With a hosted key that has enough credit, add
+`--provider <name> --model <model> --grader <model>`: a light build then takes a few minutes. Free hosted tiers are
+too small for a build.
 
 ## What a run produces
 
@@ -174,10 +177,12 @@ The sample sizes are small, so read the intervals, not just the percentages.
   gained no test cases. Tokens, latency and cache hits are metered per stage; `--profile light|quick|standard`.
 - **Prompt tournament:** in the standard profile, alternative prompt styles compete on the dev set, with a sham
   contestant that has to be beaten before any winner counts.
-- **Manual baseline:** `forge compare runs/<run> --human my_agent.yaml`. For the HR demo
-  (`runs/hr_shore/compare_human.md`) a hand-written agent scored **33/38 against the factory's 31/38** (sealed 10/11
-  each; both followed 5/8 swapped facts), with a prompt half as long. The baseline was written by hand with an AI coding
-  assistant, and both agents ran on a hosted Qwen model, not the one behind the certificate.
+- **Factory vs hand-written:** `forge compare runs/<run> --human my_agent.yaml`. For the HR demo I hand-wrote the
+  instructions in `demos/hr_shore/hand_written_agent.yaml` and scored both agents on the same tests
+  (`runs/hr_shore/compare_human.md`): **factory 32/38, mine 31/38** (sealed 10/11 and 9/11; both followed 5/8 swapped
+  facts; 4/6 threshold pairs each). The factory did better on the question about another staff group and one unpaid-leave
+  question; mine did better on travel for training abroad. With this few cases the two are not distinguishable.
+  Both ran on a hosted Qwen model, not the one behind the certificate.
 - **Brief Fleet:** `forge fleet` builds agents for six unrelated domains (library, SaaS billing, lab safety, permits,
   helpdesk, clinic; mixed file formats) and checks factory invariants. Results for four of the six
   domains are in `runs/fleet/report.md` (all 24 factory checks held; sealed scores 5/10 to 9/10). A lint test bans demo words from the factory's code and prompts.
