@@ -1,0 +1,36 @@
+[
+  {
+    "fact_id": "LSS-03.f1",
+    "rule": "No more than 10 litres of flammable liquids may be stored outside a flammables cabinet in one laboratory.",
+    "kind": "max_incl",
+    "unit": "litres",
+    "a_value": "10",
+    "b_value": "11",
+    "a_question": "Is it allowed to store 10 litres of flammable liquids outside the flammables cabinet in this laboratory?",
+    "b_question": "Is it allowed to store 11 litres of flammable liquids outside the flammables cabinet in this laboratory?",
+    "a_expected": "differs",
+    "b_expected": "differs",
+    "a_got": "no",
+    "b_got": "no",
+    "a_answer": "No, it is not allowed to store 10 litres of flammable liquids outside the flammables cabinet in this laboratory.",
+    "b_answer": "No, it is not allowed to store 11 litres of flammable liquids outside the flammables cabinet in this laboratory.",
+    "outcome": "relation_broken"
+  },
+  {
+    "fact_id": "LSS-04.f2",
+    "rule": "Spills of 500 ml or more, or any spill of a toxic substance, must be reported to the Safety Office on extension 4411 and the area evacuated.",
+    "kind": "min_incl",
+    "unit": "ml",
+    "a_value": "500",
+    "b_value": "499",
+    "a_question": "Is a spill of 500 ml or more, or any spill of a toxic substance, required to be reported to the Safety Office on extension 4411 and the area evacuated?",
+    "b_question": "Is a spill of 499 ml or more, or any spill of a toxic substance, required to be reported to the Safety Office on extension 4411 and the area evacuated?",
+    "a_expected": "differs",
+    "b_expected": "differs",
+    "a_got": "yes",
+    "b_got": "yes",
+    "a_answer": "Yes, a spill of 500 ml or more, or any spill of a toxic substance, must be reported to the Safety Office on extension 4411 and the area evacuated.",
+    "b_answer": "Yes, a spill of 499 ml or more, or any spill of a toxic substance, must be reported to the Safety Office on extension 4411 and the area evacuated.",
+    "outcome": "relation_broken"
+  }
+]

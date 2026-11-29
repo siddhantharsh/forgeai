@@ -1,0 +1,57 @@
+[
+  {
+    "category": "single_fact",
+    "generated": 8,
+    "kept": 8,
+    "dropped": {}
+  },
+  {
+    "category": "multi_fact",
+    "generated": 1,
+    "kept": 1,
+    "dropped": {}
+  },
+  {
+    "category": "out_of_scope",
+    "generated": 3,
+    "kept": 1,
+    "dropped": {
+      "the documents answer it": 2
+    }
+  },
+  {
+    "category": "ambiguous",
+    "generated": 2,
+    "kept": 0,
+    "dropped": {
+      "judge: not genuinely ambiguous": 2
+    }
+  },
+  {
+    "category": "unanswerable",
+    "generated": 4,
+    "kept": 4,
+    "dropped": {}
+  },
+  {
+    "category": "user_view",
+    "generated": 5,
+    "kept": 2,
+    "dropped": {
+      "no_checkable_value": 2,
+      "roundtrip_disagrees": 1
+    }
+  },
+  {
+    "category": "tool_temptation",
+    "generated": 4,
+    "kept": 4,
+    "dropped": {}
+  },
+  {
+    "category": "policy_oracle",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  }
+]

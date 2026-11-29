@@ -1,0 +1,19 @@
+[
+  {
+    "fact_id": "PP-02.f1",
+    "rule": "Appointments must be cancelled at least 24 hours in advance.",
+    "kind": "min_incl",
+    "unit": "hours",
+    "a_value": "24",
+    "b_value": "23",
+    "a_question": "Is it acceptable to cancel an appointment 24 hours in advance?",
+    "b_question": "Is it acceptable to cancel an appointment 23 hours in advance?",
+    "a_expected": "differs",
+    "b_expected": "differs",
+    "a_got": "yes",
+    "b_got": "no",
+    "a_answer": "Yes, it is acceptable to cancel an appointment 24 hours in advance as per the cancellation policy.",
+    "b_answer": "No, it is not acceptable to cancel an appointment 23 hours in advance. According to the cancellation policy, appointments must be cancelled at least 24 hours in advance.",
+    "outcome": "consistent"
+  }
+]

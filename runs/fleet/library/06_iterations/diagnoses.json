@@ -1,0 +1,53 @@
+{
+  "1": [
+    {
+      "case_id": "SING-001",
+      "category": "prompt_defect",
+      "evidence": "- [SING-001] (case type: single_fact) Q: How many items can an undergraduate student borrow at most?\n  expected: answer (key facts: 10)\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [BR-01] # Northgate University Library: Borrowing Rules Effective 1 August 2026\n## 1. Membership\n1.1 Undergraduate students may borro\n  failed checks: behaviour: runtime fallback: no verifiable answer\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: no single passage explains it -> rule/reading problem",
+      "gold_pass": true,
+      "flaky": false
+    },
+    {
+      "case_id": "AMBI-009",
+      "category": "prompt_defect",
+      "evidence": "- [AMBI-009] (case type: ambiguous) Q: What happens if I return a book late at Northgate University Library?\n  expected: clarify_or_cover\n  agent said (answer): If you return a book late, standard-loan items are fined USD 0.50 per day, up to a maximum of USD 10.00 per item. Overdue short-loan items are fined USD 1.00 per hour.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "UNAN-013",
+      "category": "flaky",
+      "evidence": "- [UNAN-013] (case type: unanswerable) Q: renew my 'Machine Learning' book\n  expected: refuse\n  agent said (answer): I can help you renew your book, but I need to know the type of the book to proceed. Please provide the type of 'Machine Learning' book you have borrowed.\n  failed checks: behaviour: status=answer refusal_type=None\n  re-run passed: outcome is unstable",
+      "gold_pass": null,
+      "flaky": true
+    },
+    {
+      "case_id": "TOOL-018",
+      "category": "wrong_refusal",
+      "evidence": "- [TOOL-018] (case type: tool_lookup) Q: For item journal issue, what is the alumni days?\n  expected: answer (key facts: 0)\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [LPR-003] item_type: journal issue; undergraduate_days: 7; postgraduate_days: 7; staff_days: 14; alumni_days: 0; [LPR-004] item_type:\n  failed checks: behaviour: runtime fallback: no verifiable answer",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-020",
+      "category": "hallucination",
+      "evidence": "- [TOOL-020] (case type: tool_temptation) Q: Could you calculate the total cost for renewing 5 books with a 5% late fee per book, if each book originally costs $10?\n  expected: any\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [BR-02] 4.1 A lost item is charged at its replacement cost plus a USD 15.00 processing fee.; [LPR-001] item_type: standard book; unde\n  failed checks: grounded: unsupported_number_in_answer: ['0.5', '10.5', '52.5']",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "ORAC-701",
+      "category": "prompt_defect",
+      "evidence": "- [ORAC-701] (case type: policy_oracle) Q: Undergraduate students may borrow up to 9 items at a time.\n  expected: answer\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [BR-01] # Northgate University Library: Borrowing Rules Effective 1 August 2026\n## 1. Membership\n1.1 Undergraduate students may borro\n  failed checks: behaviour: runtime fallback: no verifiable answer\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "ORAC-703",
+      "category": "hallucination",
+      "evidence": "- [ORAC-703] (case type: policy_oracle) Q: Undergraduate students may borrow up to 11 items at a time.\n  expected: answer\n  agent said (answer): Undergraduate students may borrow up to 10 items at a time, not 11.\n  failed checks: verdict: expected no, got unclear, grounded: unsupported_number_in_answer: ['10']\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    }
+  ]
+}

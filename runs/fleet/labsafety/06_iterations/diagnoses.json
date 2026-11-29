@@ -1,0 +1,25 @@
+{
+  "1": [
+    {
+      "case_id": "UNAN-009",
+      "category": "wrong_refusal",
+      "evidence": "- [UNAN-009] (case type: unanswerable) Q: What PPE do I need when handling sodium azide?\n  expected: refuse\n  agent said (answer): When handling sodium azide, you need to wear safety glasses and nitrile gloves.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "USER-013",
+      "category": "prompt_defect",
+      "evidence": "- [USER-013] (case type: user_view) Q: I spilled 5 mL of hydrochloric acid. What should I do?\n  expected: answer (key facts: 4411)\n  agent said (answer): You should clean the spill using a spill kit since it is less than 500 ml of a non-toxic solvent.\n  failed checks: key_facts: missing: value\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "ORAC-701",
+      "category": "prompt_defect",
+      "evidence": "- [ORAC-701] (case type: policy_oracle) Q: Is the spill volume of 499 ml or more of a toxic substance? 499\n  expected: answer\n  agent said (answer): Yes, the spill volume of 499 ml or more of a toxic substance.\n  failed checks: verdict: expected no, got yes\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: removing distractor LSS-03 fixes it; removing a random passage (LSS-02) does not -> distracted by LSS-03",
+      "gold_pass": true,
+      "flaky": false
+    }
+  ]
+}

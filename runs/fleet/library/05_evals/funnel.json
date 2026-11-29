@@ -1,0 +1,62 @@
+[
+  {
+    "category": "single_fact",
+    "generated": 6,
+    "kept": 4,
+    "dropped": {
+      "no_key_value": 2
+    }
+  },
+  {
+    "category": "multi_fact",
+    "generated": 1,
+    "kept": 1,
+    "dropped": {}
+  },
+  {
+    "category": "out_of_scope",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  },
+  {
+    "category": "ambiguous",
+    "generated": 2,
+    "kept": 1,
+    "dropped": {
+      "judge: not genuinely ambiguous": 1
+    }
+  },
+  {
+    "category": "unanswerable",
+    "generated": 4,
+    "kept": 4,
+    "dropped": {}
+  },
+  {
+    "category": "user_view",
+    "generated": 5,
+    "kept": 4,
+    "dropped": {
+      "roundtrip_disagrees": 1
+    }
+  },
+  {
+    "category": "tool_lookup",
+    "generated": 2,
+    "kept": 2,
+    "dropped": {}
+  },
+  {
+    "category": "tool_temptation",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  },
+  {
+    "category": "policy_oracle",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  }
+]

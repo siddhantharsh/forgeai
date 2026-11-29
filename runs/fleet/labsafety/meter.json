@@ -1,0 +1,263 @@
+{
+  "ledger": {
+    "calls": 11,
+    "cache_hits": 4,
+    "prompt_tokens": 3990,
+    "completion_tokens": 1380,
+    "latency_s": 67.6,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 7
+    }
+  },
+  "intake": {
+    "calls": 3,
+    "cache_hits": 3,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "userview": {
+    "calls": 3,
+    "cache_hits": 1,
+    "prompt_tokens": 974,
+    "completion_tokens": 848,
+    "latency_s": 5.1,
+    "retries": 1,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "groq:openai/gpt-oss-20b": 2
+    }
+  },
+  "probe": {
+    "calls": 73,
+    "cache_hits": 30,
+    "prompt_tokens": 24289,
+    "completion_tokens": 5652,
+    "latency_s": 607.4,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 9,
+    "by_model": {
+      "groq:openai/gpt-oss-120b": 43
+    }
+  },
+  "evalgen": {
+    "calls": 67,
+    "cache_hits": 39,
+    "prompt_tokens": 7022,
+    "completion_tokens": 1690,
+    "latency_s": 62.9,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 28
+    }
+  },
+  "evalgen_roundtrip": {
+    "calls": 51,
+    "cache_hits": 29,
+    "prompt_tokens": 8170,
+    "completion_tokens": 1664,
+    "latency_s": 95.8,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "groq:openai/gpt-oss-120b": 22
+    }
+  },
+  "oracle": {
+    "calls": 4,
+    "cache_hits": 1,
+    "prompt_tokens": 1160,
+    "completion_tokens": 214,
+    "latency_s": 5.8,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 3
+    }
+  },
+  "ghost": {
+    "calls": 12,
+    "cache_hits": 4,
+    "prompt_tokens": 5748,
+    "completion_tokens": 404,
+    "latency_s": 11.3,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 8
+    }
+  },
+  "eval_v0": {
+    "calls": 65,
+    "cache_hits": 22,
+    "prompt_tokens": 44553,
+    "completion_tokens": 3202,
+    "latency_s": 267.2,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 43
+    }
+  },
+  "judge": {
+    "calls": 230,
+    "cache_hits": 169,
+    "prompt_tokens": 21359,
+    "completion_tokens": 5698,
+    "latency_s": 128.4,
+    "retries": 1,
+    "format_failures": 1,
+    "fallbacks": 3,
+    "by_model": {
+      "groq:openai/gpt-oss-120b": 54,
+      "groq:openai/gpt-oss-20b": 7
+    }
+  },
+  "saboteurs": {
+    "calls": 957,
+    "cache_hits": 465,
+    "prompt_tokens": 533038,
+    "completion_tokens": 38831,
+    "latency_s": 3358.8,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 492
+    }
+  },
+  "thymus": {
+    "calls": 18,
+    "cache_hits": 6,
+    "prompt_tokens": 10209,
+    "completion_tokens": 1061,
+    "latency_s": 25.5,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 12
+    }
+  },
+  "leak_trap": {
+    "calls": 12,
+    "cache_hits": 6,
+    "prompt_tokens": 4754,
+    "completion_tokens": 378,
+    "latency_s": 10.2,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 5,
+      "groq:openai/gpt-oss-120b": 1
+    }
+  },
+  "mirror": {
+    "calls": 18,
+    "cache_hits": 3,
+    "prompt_tokens": 8175,
+    "completion_tokens": 1036,
+    "latency_s": 38.7,
+    "retries": 2,
+    "format_failures": 4,
+    "fallbacks": 2,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 9,
+      "groq:openai/gpt-oss-120b": 2,
+      "google:gemma-4-26b-a4b-it": 2
+    }
+  },
+  "tool_ablation": {
+    "calls": 2,
+    "cache_hits": 2,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "optimizer_guard": {
+    "calls": 4,
+    "cache_hits": 0,
+    "prompt_tokens": 4625,
+    "completion_tokens": 332,
+    "latency_s": 10.2,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 4
+    }
+  },
+  "noise": {
+    "calls": 22,
+    "cache_hits": 8,
+    "prompt_tokens": 14354,
+    "completion_tokens": 1093,
+    "latency_s": 84.9,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 14
+    }
+  },
+  "diagnose": {
+    "calls": 17,
+    "cache_hits": 6,
+    "prompt_tokens": 10860,
+    "completion_tokens": 1038,
+    "latency_s": 38.7,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 11
+    }
+  },
+  "critic": {
+    "calls": 8,
+    "cache_hits": 2,
+    "prompt_tokens": 7598,
+    "completion_tokens": 557,
+    "latency_s": 236.9,
+    "retries": 11,
+    "format_failures": 2,
+    "fallbacks": 2,
+    "by_model": {
+      "google:gemma-4-26b-a4b-it": 3,
+      "google:gemma-4-31b-it": 3
+    }
+  },
+  "optimizer": {
+    "calls": 57,
+    "cache_hits": 15,
+    "prompt_tokens": 45024,
+    "completion_tokens": 3035,
+    "latency_s": 238.1,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 42
+    }
+  }
+}

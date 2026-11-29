@@ -1,0 +1,74 @@
+[
+  {
+    "iteration": 1,
+    "category": "hallucination:unanswerable",
+    "targeted": [
+      "UNAN-010"
+    ],
+    "rationale": "The agent provided partial information from irrelevant departments instead of refusing when the specific topic (senior hours) was completely absent from the passages.",
+    "ops": [
+      {
+        "op": "ADD",
+        "section": "refusal",
+        "bullet_id": "REF-11",
+        "text": "If a question asks about a specific category or condition (e.g., seniors, children) not mentioned in the documents, refuse with refusal_type not_covered.",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates: fixed 1/1 targeted, broke 0/1 passing same-type cases (others net: [0])"
+    ],
+    "real": {
+      "fixed": [
+        "OUT_-006",
+        "UNAN-010"
+      ],
+      "broke": [
+        "ORAC-701"
+      ],
+      "targeted_fixed": [
+        "UNAN-010"
+      ],
+      "dev": {
+        "passed": 12,
+        "n": 15,
+        "rate": 0.8,
+        "ci95": [
+          0.5191,
+          0.9567
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 1
+      },
+      "after": {
+        "twin_follow": 1
+      },
+      "answerable_before": 7,
+      "answerable_after": 6,
+      "user_view_before": 3,
+      "user_view_after": 4
+    },
+    "forecast_brier": 0.0,
+    "baseline_brier": 0.0,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: answerable recall dropped",
+    "score_before": {
+      "dev": {
+        "passed": 11,
+        "n": 15,
+        "rate": 0.7333,
+        "ci95": [
+          0.449,
+          0.9221
+        ]
+      }
+    },
+    "score_after": {},
+    "tokens": 0
+  }
+]

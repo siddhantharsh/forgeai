@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "case": "SING-001",
+      "question": "When does this document take effect?",
+      "removed": [
+        "lab-safety-sop"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "This document does not contain information about when it takes effect.",
+      "conf_full": 0.623,
+      "conf_ghost": 0.0
+    },
+    {
+      "case": "SING-002",
+      "question": "How much flammable liquids can be stored outside a flammables cabinet in a laboratory?",
+      "removed": [
+        "lab-safety-sop"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "not supported by the documents (0/4 user questions answerable from the documents).",
+      "conf_full": 0.932,
+      "conf_ghost": 0.0
+    },
+    {
+      "case": "SING-003",
+      "question": "How much liquid can trained lab members clean with a spill kit?",
+      "removed": [
+        "lab-safety-sop"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "not supported by the documents (0/4 user questions answerable from the documents).",
+      "conf_full": 0.834,
+      "conf_ghost": 0.0
+    },
+    {
+      "case": "SING-004",
+      "question": "How much flammables can be stored in a cabinet?",
+      "removed": [
+        "lab-safety-sop"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "not supported by the documents (0/4 user questions answerable from the documents).",
+      "conf_full": 0.892,
+      "conf_ghost": 0.0
+    }
+  ],
+  "threshold": 0.6225,
+  "retained_answerable": [
+    4,
+    4
+  ],
+  "ghost_passed_gate": [
+    0,
+    4
+  ],
+  "ghost_leak_bound": 0.5271,
+  "abstained": [
+    4,
+    4
+  ],
+  "not_recited": [
+    4,
+    4
+  ],
+  "adopted": true
+}

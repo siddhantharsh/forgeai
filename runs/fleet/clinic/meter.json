@@ -1,0 +1,226 @@
+{
+  "ledger": {
+    "calls": 4,
+    "cache_hits": 4,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "intake": {
+    "calls": 1,
+    "cache_hits": 1,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "userview": {
+    "calls": 1,
+    "cache_hits": 1,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "probe": {
+    "calls": 23,
+    "cache_hits": 23,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "evalgen": {
+    "calls": 10,
+    "cache_hits": 10,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "evalgen_roundtrip": {
+    "calls": 10,
+    "cache_hits": 10,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "oracle": {
+    "calls": 1,
+    "cache_hits": 1,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "ghost": {
+    "calls": 4,
+    "cache_hits": 4,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "eval_v0": {
+    "calls": 22,
+    "cache_hits": 22,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "judge": {
+    "calls": 40,
+    "cache_hits": 40,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "saboteurs": {
+    "calls": 212,
+    "cache_hits": 212,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "thymus": {
+    "calls": 6,
+    "cache_hits": 6,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "leak_trap": {
+    "calls": 6,
+    "cache_hits": 6,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "mirror": {
+    "calls": 3,
+    "cache_hits": 3,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "tool_ablation": {
+    "calls": 2,
+    "cache_hits": 2,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "optimizer_guard": {
+    "calls": 2,
+    "cache_hits": 0,
+    "prompt_tokens": 2409,
+    "completion_tokens": 156,
+    "latency_s": 5.4,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 2
+    }
+  },
+  "noise": {
+    "calls": 8,
+    "cache_hits": 8,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "diagnose": {
+    "calls": 5,
+    "cache_hits": 5,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "critic": {
+    "calls": 2,
+    "cache_hits": 2,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "optimizer": {
+    "calls": 19,
+    "cache_hits": 15,
+    "prompt_tokens": 4920,
+    "completion_tokens": 268,
+    "latency_s": 11.2,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 4
+    }
+  }
+}

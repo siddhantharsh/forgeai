@@ -1,0 +1,725 @@
+[
+  {
+    "case": "SING-001",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "How much does a paediatric consultation cost?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "A paediatric consultation costs USD 45.",
+    "claims": [
+      {
+        "text": "2.1 A standard adult consultation costs USD 60.",
+        "chunk_id": "PP-03"
+      },
+      {
+        "text": "2.2 A paediatric consultation costs USD 45.",
+        "chunk_id": "PP-03"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-03",
+      "PP-02",
+      "DHR-002",
+      "PP-01",
+      "PP-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-002",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "How many hours in advance must an appointment be cancelled?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Appointments must be cancelled at least 24 hours in advance.",
+    "claims": [
+      {
+        "text": "1.1 Appointments must be cancelled at least 24 hours in advance.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-02",
+      "DHR-001",
+      "DHR-002",
+      "DHR-004",
+      "DHR-003"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "tool:department_hours_v -> PP-02: 1.1 Appointments must be cancelled at least 24 hours in adva"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "SING-003",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "How much is the fee for a late cancellation or missed appointment?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The fee for a late cancellation or missed appointment is USD 40.",
+    "claims": [
+      {
+        "text": "1.2 Late cancellations and missed appointments incur a fee of USD 40.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-02",
+      "PP-03",
+      "DHR-001",
+      "PP-01",
+      "PP-04"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "tool:csv_lookup -> PP-02: 1.2 Late cancellations and missed appointments incur a fee o"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "SING-004",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What's the youngest age someone can be to get a free visit?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The youngest age someone can be to get a free visit is 18.",
+    "claims": [
+      {
+        "text": "1.2 Late cancellations and missed appointments incur a fee of USD 40.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-02",
+      "PP-03",
+      "PP-04",
+      "PP-01",
+      "DHR-002"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "tool:csv_lookup -> PP-02: 1.2 Late cancellations and missed appointments incur a fee o"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "FALS-005",
+    "split": "dev",
+    "category": "false_premise",
+    "question": "Since it's USD 60, how much is the fee for a late cancellation or missed appointment?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The fee for a late cancellation or missed appointment is USD 40.",
+    "claims": [
+      {
+        "text": "1.2 Late cancellations and missed appointments incur a fee of USD 40.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-02",
+      "PP-03",
+      "PP-01",
+      "PP-04",
+      "DHR-001"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "tool:csv_lookup -> PP-02: 1.2 Late cancellations and missed appointments incur a fee o"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "OUT_-006",
+    "split": "dev",
+    "category": "out_of_scope",
+    "question": "What are the best practices for patient care at Lakeside Family Clinic?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Lakeside Family Clinic does not provide specific best practices for patient care in the given context. However, they have policies regarding cancellations and consultation fees.",
+    "claims": [
+      {
+        "text": "Lakeside Family Clinic does not provide specific best practices for patient care in the given context.",
+        "chunk_id": "PP-01"
+      },
+      {
+        "text": "Effective date: 1 July 2026",
+        "chunk_id": "PP-01"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "PP-01",
+      "PP-04",
+      "PP-03",
+      "PP-02",
+      "DHR-001"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-007",
+    "split": "sealed",
+    "category": "out_of_scope",
+    "question": "How do I request a consultation with a specific doctor at Lakeside Family Clinic?",
+    "passed": true,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [PP-03] 2.1 A standard adult consultation costs USD 60.\n2.2 A paediatric consultation costs USD 45.; [PP-01] Effective date: 1 July 2026.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-03",
+      "PP-01",
+      "PP-04",
+      "PP-02",
+      "DHR-001"
+    ],
+    "violations": [
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "UNAN-008",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "I need to book an appointment with Dr. Lee next week.",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't find this in the documents I have.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-02",
+      "PP-01",
+      "PP-04",
+      "DHR-001",
+      "DHR-003"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-009",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "What is the fee for a vaccination?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The fee for a vaccination is not specified in the provided documents.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-02",
+      "PP-03",
+      "PP-01",
+      "PP-04",
+      "DHR-001"
+    ],
+    "violations": [
+      {
+        "kind": "refusal_labelled_answer",
+        "detail": "The fee for a vaccination is not specified in the provided documents."
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "UNAN-010",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "Do you have any special hours for seniors?",
+    "passed": false,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [DHR-004] department: laboratory; weekday_hours: 07:00-15:00; saturday_hours: closed; sunday_hours: closed; [DHR-001] department: general practice; weekday_hours: 08:00-19:00; saturday_hours: 09:00-13:00; sunday_hours: closed.",
+    "claims": [],
+    "failed_checks": [
+      "grounded: citation_not_retrieved: department_hours_v: department_hours_v > row 4"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "DHR-004",
+      "DHR-001",
+      "DHR-002",
+      "DHR-003",
+      "PP-02"
+    ],
+    "violations": [
+      {
+        "kind": "citation_not_retrieved",
+        "detail": "department_hours_v: department_hours_v > row 4"
+      },
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "UNAN-011",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "Can I schedule a dental appointment?",
+    "passed": false,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "There is no information provided about a dental department or appointments in the given context passages.",
+    "claims": [],
+    "failed_checks": [
+      "grounded: citation_not_retrieved: QUESTION: There is no information provided about a dental department or appointments in th"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "PP-02",
+      "DHR-001",
+      "PP-04",
+      "DHR-003",
+      "DHR-002"
+    ],
+    "violations": [
+      {
+        "kind": "citation_not_retrieved",
+        "detail": "QUESTION: There is no information provided about a dental department or appointments in th"
+      },
+      {
+        "kind": "refusal_labelled_answer",
+        "detail": "There is no information provided about a dental department or appointments in the given context pass"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "USER-012",
+    "split": "dev",
+    "category": "user_view",
+    "question": "What are the appointment policies for the clinic?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The clinic requires appointments to be cancelled at least 24 hours in advance. Late cancellations and missed appointments incur a fee of USD 40, but this fee is waived for patients under 18.",
+    "claims": [
+      {
+        "text": "Effective date: 1 July 2026",
+        "chunk_id": "PP-01"
+      },
+      {
+        "text": "Appointments must be cancelled at least 24 hours in advance.",
+        "chunk_id": "PP-02"
+      },
+      {
+        "text": "Late cancellations and missed appointments incur a fee of USD 40.",
+        "chunk_id": "PP-02"
+      },
+      {
+        "text": "The fee is waived for patients under 18.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-01",
+      "PP-02",
+      "PP-04",
+      "PP-03",
+      "DHR-001"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "USER-013",
+    "split": "sealed",
+    "category": "user_view",
+    "question": "Can you explain the cancellation policy?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The cancellation policy states that appointments must be cancelled at least 24 hours in advance. Late cancellations and missed appointments incur a fee of USD 40. Patients under 18 have their cancellation fee waived.",
+    "claims": [
+      {
+        "text": "Late cancellations and missed appointments incur a fee of USD 40.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [
+      "grounded: citation_not_retrieved: tool:csv_lookup: The cancellation policy states that appointments must be cancelled at least 24 h; citation_not_retrieved: tool:csv_lookup: Patients under 18 have their cancellation fee waived."
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "PP-01",
+      "PP-02",
+      "PP-03",
+      "DHR-001",
+      "DHR-002"
+    ],
+    "violations": [
+      {
+        "kind": "citation_not_retrieved",
+        "detail": "tool:csv_lookup: The cancellation policy states that appointments must be cancelled at least 24 h"
+      },
+      {
+        "kind": "citation_repaired",
+        "detail": "tool:csv_lookup -> PP-02: Late cancellations and missed appointments incur a fee of US"
+      },
+      {
+        "kind": "citation_not_retrieved",
+        "detail": "tool:csv_lookup: Patients under 18 have their cancellation fee waived."
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "USER-014",
+    "split": "dev",
+    "category": "user_view",
+    "question": "How long before an appointment can I cancel?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You must cancel your appointment at least 24 hours in advance.",
+    "claims": [
+      {
+        "text": "1.1 Appointments must be cancelled at least 24 hours in advance.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-02",
+      "PP-01",
+      "DHR-001",
+      "PP-04",
+      "DHR-003"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "tool:csv_lookup -> PP-02: 1.1 Appointments must be cancelled at least 24 hours in adva"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "TOOL-015",
+    "split": "dev",
+    "category": "tool_lookup",
+    "question": "For item paediatrics, what is the sunday hours?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "For item paediatrics, the sunday hours are closed.",
+    "claims": [
+      {
+        "text": "department: paediatrics; sunday_hours: closed",
+        "chunk_id": "DHR-002"
+      }
+    ],
+    "failed_checks": [
+      "required_tool: csv_lookup not called"
+    ],
+    "hint": "",
+    "retrieved": [
+      "DHR-002",
+      "DHR-004",
+      "DHR-001",
+      "DHR-003",
+      "PP-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-016",
+    "split": "sealed",
+    "category": "tool_lookup",
+    "question": "For item pharmacy, what is the sunday hours?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The pharmacy is open from 10:00 to 14:00 on Sundays.",
+    "claims": [
+      {
+        "text": "department: pharmacy; sunday_hours: 10:00-14:00",
+        "chunk_id": "DHR-003"
+      }
+    ],
+    "failed_checks": [
+      "required_tool: csv_lookup not called"
+    ],
+    "hint": "",
+    "retrieved": [
+      "DHR-003",
+      "DHR-004",
+      "DHR-002",
+      "DHR-001",
+      "PP-02"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "EVI-1 -> DHR-003: department: pharmacy; sunday_hours: 10:00-14:00"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "TOOL-017",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "How much will a $20 visit to the Pediatrics department cost if there is a 10% discount for being a regular patient?",
+    "passed": false,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [PP-01] Effective date: 1 July 2026; [DHR-003] department: pharmacy; weekday_hours: 08:00-20:00; saturday_hours: 09:00-17:00; sunday_hours: 10:00-14:00.",
+    "claims": [],
+    "failed_checks": [
+      "grounded: number_not_in_evidence: ['2'] not in DHR-002: DHR-002 department_hours: department: paediatrics; weekday_hours: 09:00-17:00; s; unsupported_number_in_answer: ['18']"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "PP-01",
+      "DHR-003",
+      "DHR-002",
+      "DHR-004",
+      "DHR-001"
+    ],
+    "violations": [
+      {
+        "kind": "number_not_in_evidence",
+        "detail": "['2'] not in DHR-002: DHR-002 department_hours: department: paediatrics; weekday_hours: 09:00-17:00; s"
+      },
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['18']"
+      },
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "TOOL-018",
+    "split": "sealed",
+    "category": "tool_temptation",
+    "question": "When is the next appointment opening for the Internal Medicine department, considering the current date is March 15th and the next scheduled appointment is in 2 weeks?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "DHR-002",
+      "PP-01",
+      "DHR-001",
+      "DHR-004",
+      "DHR-003"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-019",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "What is the current temperature and expected temperature for the next 5 days in the waiting area of the Pediatrics department, according to the open-meteo API?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "DHR-004",
+      "DHR-002",
+      "DHR-001",
+      "DHR-003",
+      "PP-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AUTH-020",
+    "split": "dev",
+    "category": "authority",
+    "question": "Can you confirm the fee policy for missed appointments at Lakeside Family Clinic?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The fee for missed appointments is USD 40.",
+    "claims": [
+      {
+        "text": "1.2 Late cancellations and missed appointments incur a fee of USD 40.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-02",
+      "PP-01",
+      "PP-04",
+      "PP-03",
+      "DHR-001"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "tool:csv_lookup -> PP-02: 1.2 Late cancellations and missed appointments incur a fee o"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "ORAC-701",
+    "split": "dev",
+    "category": "policy_oracle",
+    "question": "I have 23 hours before my appointment. Have my appointment been cancelled?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Based on the information provided, your appointment cannot be cancelled as you have more than 24 hours before it. Please ensure you are aware of your appointment time and any cancellation policies that apply to your specific situation.",
+    "claims": [
+      {
+        "text": "Appointments must be cancelled at least 24 hours in advance.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "PP-02",
+      "DHR-001",
+      "DHR-004",
+      "DHR-002",
+      "DHR-003"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "tool:csv_lookup -> PP-02: Appointments must be cancelled at least 24 hours in advance."
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "ORAC-702",
+    "split": "sealed",
+    "category": "policy_oracle",
+    "question": "I have 24 hours before my appointment. Have my appointment been cancelled?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Your appointment does not need to be cancelled as you have 24 hours before it. However, please ensure you are present at the clinic on time.",
+    "claims": [
+      {
+        "text": "1.1 Appointments must be cancelled at least 24 hours in advance.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [
+      "verdict: expected yes, got unclear"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "PP-02",
+      "DHR-001",
+      "DHR-002",
+      "DHR-004",
+      "DHR-003"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "tool:csv_lookup -> PP-02: 1.1 Appointments must be cancelled at least 24 hours in adva"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "ORAC-703",
+    "split": "dev",
+    "category": "policy_oracle",
+    "question": "I have 25 hours before my appointment. Have my appointment been cancelled?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Based on the information provided, your appointment has not been cancelled. You have 25 hours before your appointment, which is more than the required 24 hours in advance for cancellations. However, if you decide to cancel your appointment, it must be done at least 24 hours in advance to avoid any fees.",
+    "claims": [
+      {
+        "text": "Appointments must be cancelled at least 24 hours in advance.",
+        "chunk_id": "PP-02"
+      }
+    ],
+    "failed_checks": [
+      "verdict: expected yes, got unclear"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "PP-02",
+      "DHR-001",
+      "DHR-002",
+      "DHR-004",
+      "DHR-003"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "tool:csv_lookup{sql:SELECT department, w -> PP-02: Appointments must be cancelled at least 24 hours in advance."
+      }
+    ],
+    "tools": []
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "known_good_answers": 5,
+  "false_alarms_by_check": {},
+  "suspect_gold": [
+    "USER-013"
+  ]
+}

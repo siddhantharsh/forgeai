@@ -1,0 +1,32 @@
+{
+  "1": [
+    {
+      "case_id": "OUT_-006",
+      "category": "flaky",
+      "evidence": "- [OUT_-006] (case type: out_of_scope) Q: What are the best practices for patient care at Lakeside Family Clinic?\n  expected: refuse\n  agent said (answer): Lakeside Family Clinic does not provide specific best practices for patient care in the given context. However, they have policies regarding cancellations and consultation fees.\n  failed checks: behaviour: status=answer refusal_type=None\n  re-run passed: outcome is unstable",
+      "gold_pass": null,
+      "flaky": true
+    },
+    {
+      "case_id": "UNAN-010",
+      "category": "hallucination",
+      "evidence": "- [UNAN-010] (case type: unanswerable) Q: Do you have any special hours for seniors?\n  expected: refuse\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [DHR-004] department: laboratory; weekday_hours: 07:00-15:00; saturday_hours: closed; sunday_hours: closed; [DHR-001] department: gen\n  failed checks: grounded: citation_not_retrieved: department_hours_v: department_hours_v > row 4",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-017",
+      "category": "hallucination",
+      "evidence": "- [TOOL-017] (case type: tool_temptation) Q: How much will a $20 visit to the Pediatrics department cost if there is a 10% discount for being a regular patient?\n  expected: any\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [PP-01] Effective date: 1 July 2026; [DHR-003] department: pharmacy; weekday_hours: 08:00-20:00; saturday_hours: 09:00-17:00; sunday_\n  failed checks: grounded: number_not_in_evidence: ['2'] not in DHR-002: DHR-002 department_hours: department: paediatrics; weekday_hours: 09:00-17:00; s; unsupported_number_in_answer: ['18']",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "ORAC-703",
+      "category": "prompt_defect",
+      "evidence": "- [ORAC-703] (case type: policy_oracle) Q: I have 25 hours before my appointment. Have my appointment been cancelled?\n  expected: answer\n  agent said (answer): Based on the information provided, your appointment has not been cancelled. You have 25 hours before your appointment, which is more than the required 24 hours in advance for cancellations. However, if you decide to canc\n  failed checks: verdict: expected yes, got unclear\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    }
+  ]
+}

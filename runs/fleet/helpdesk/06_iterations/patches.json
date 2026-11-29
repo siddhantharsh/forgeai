@@ -1,0 +1,64 @@
+[
+  {
+    "iteration": 1,
+    "category": "prompt_defect:policy_oracle",
+    "targeted": [
+      "ORAC-701",
+      "ORAC-703"
+    ],
+    "rationale": "The agent is failing to explicitly answer 'yes' or 'no' to questions asking if a specific value meets a policy requirement, leading to 'unclear' verdicts.",
+    "ops": [
+      {
+        "op": "ADD",
+        "section": "format",
+        "bullet_id": "FOR-2",
+        "text": "When a user asks if a specific value meets a requirement (e.g., 'is X long enough?'), explicitly state whether it is sufficient or not.",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates: fixed 0/2 targeted, broke 0/2 passing same-type cases (others net: [0])"
+    ],
+    "real": {
+      "fixed": [],
+      "broke": [],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 9,
+        "n": 12,
+        "rate": 0.75,
+        "ci95": [
+          0.4281,
+          0.9451
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {},
+      "after": {},
+      "answerable_before": 4,
+      "answerable_after": 4,
+      "user_view_before": 2,
+      "user_view_after": 2
+    },
+    "forecast_brier": 0.81,
+    "baseline_brier": 0.0,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: no net gain on dev (fixed 0, broke 0); fixed none of the targeted cases",
+    "score_before": {
+      "dev": {
+        "passed": 9,
+        "n": 12,
+        "rate": 0.75,
+        "ci95": [
+          0.4281,
+          0.9451
+        ]
+      }
+    },
+    "score_after": {},
+    "tokens": 0
+  }
+]

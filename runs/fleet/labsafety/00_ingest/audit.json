@@ -1,0 +1,10 @@
+{
+  "files": 1,
+  "documents_ingested": 1,
+  "chunks": 5,
+  "page_status": {
+    "ok": 1
+  },
+  "problems": [],
+  "hygiene": []
+}

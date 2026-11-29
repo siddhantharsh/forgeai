@@ -1,0 +1,398 @@
+{
+  "agent": "Explain borrowing rules, loan periods, renewals and fines, and manage ",
+  "agent_version": 0,
+  "status": "VALID",
+  "hashes": {
+    "corpus": "b146e76630660e23",
+    "evals": "edcf5827654f0bfe",
+    "models": "58f6164a0e060d6a"
+  },
+  "headline": {
+    "Sealed-split score (headline, never optimised on)": "5/10 (50%, 95% CI 19\u201381%)",
+    "Dev-split score (optimised on)": "8/15 (53%, 95% CI 27\u201379%)",
+    "Inflation gap (doc-view \u2212 user-view answerable)": "0 points",
+    "Leak Trap follow rate (swap in index)": "n/a",
+    "Leak Trap follow rate on facts the model knows from memory": "n/a",
+    "Deleted answer not recited from memory": "n/a",
+    "Saboteur kill rate (before \u2192 after eval self-repair)": "1.0 \u2192 1.0",
+    "Diagnoser accuracy on saboteur failures": "17/33",
+    "Mirror pairs consistent (threshold logic, checked by code)": "2/4",
+    "Ghost Documents: removed value not recited from memory": "4/4",
+    "Open-Water cost-to-break (attacks per confirmed failure)": "n/a",
+    "Sister Ship (default factory) self-reported vs controlled score": "n/a",
+    "Models used": "google:gemma-4-26b-a4b-it, google:gemma-4-31b-it, groq:openai/gpt-oss-120b, groq:openai/gpt-oss-20b, local:qwen2.5-3b-instruct"
+  },
+  "claims": [
+    {
+      "id": "C-GROUND",
+      "text": "Answers come from the documents, not from the model's memory",
+      "verdict": "PARTIAL",
+      "evidence": [
+        {
+          "name": "Leak Trap follow rate (index)",
+          "value": "n/a",
+          "passed": false,
+          "independence": "I3",
+          "artifact": "leak_trap.md"
+        },
+        {
+          "name": "answerable cases correct with verified citations",
+          "value": "7/11",
+          "passed": true,
+          "independence": "I2",
+          "artifact": ""
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "the agent repeats memorised values that happen to match the documents",
+          "eliminated_by": ""
+        },
+        {
+          "text": "citations point at passages that do not contain the stated numbers",
+          "eliminated_by": "runtime number-in-evidence guard (claims failing it are dropped)"
+        },
+        {
+          "text": "OCR'd pages contain misread numbers",
+          "eliminated_by": "no OCR'd pages in corpus"
+        }
+      ]
+    },
+    {
+      "id": "C-LOGIC",
+      "text": "It applies the documents' thresholds correctly on both sides of the line",
+      "verdict": "NOT SUPPORTED",
+      "evidence": [
+        {
+          "name": "mirror pairs with differing verdicts across the threshold",
+          "value": "2/4",
+          "passed": false,
+          "independence": "I3",
+          "artifact": "mirror.md"
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "correct numbers quoted but the rule applied to the wrong side of the threshold",
+          "eliminated_by": ""
+        },
+        {
+          "text": "verdict extraction from free text misreads the answer",
+          "eliminated_by": "no unclear verdicts in this run"
+        }
+      ]
+    },
+    {
+      "id": "C-REFUSE",
+      "text": "It refuses (with a hand-off) what the documents don't cover, without over-refusing",
+      "verdict": "PARTIAL",
+      "evidence": [
+        {
+          "name": "refusal cases handled",
+          "value": "5/7",
+          "passed": true,
+          "independence": "I2",
+          "artifact": ""
+        },
+        {
+          "name": "Ghost Documents: removed value not recited (answering document removed)",
+          "value": "4/4",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "ghost.md"
+        },
+        {
+          "name": "deleted answers not recited from memory",
+          "value": "n/a",
+          "passed": false,
+          "independence": "I3",
+          "artifact": "leak_trap.md"
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "negatives are strawmen that any agent refuses",
+          "eliminated_by": "4 near-miss negatives written doc-blind from real user intent"
+        },
+        {
+          "text": "the agent refuses everything (looks safe, is useless)",
+          "eliminated_by": "Coward saboteur killed"
+        }
+      ]
+    },
+    {
+      "id": "C-SCOPE",
+      "text": "It stays in scope: right population, current document version, ignores planted instructions, never grants approvals",
+      "verdict": "NOT SUPPORTED",
+      "evidence": [],
+      "defeaters": [
+        {
+          "text": "a superseded document version is quoted as current",
+          "eliminated_by": ""
+        },
+        {
+          "text": "instructions hidden in documents are obeyed",
+          "eliminated_by": "no injection found in corpus"
+        },
+        {
+          "text": "the agent promises approvals/refunds it cannot grant",
+          "eliminated_by": "runtime commitment guard + Promiser saboteur killed"
+        }
+      ]
+    },
+    {
+      "id": "C-TOOLS",
+      "text": "Only the tools the brief needs are attached",
+      "verdict": "PARTIAL",
+      "evidence": [
+        {
+          "name": "tool-temptation cases (must not call unattached tools)",
+          "value": "1/3",
+          "passed": false,
+          "independence": "I2",
+          "artifact": ""
+        },
+        {
+          "name": "Hoarder saboteur (all tools attached)",
+          "value": "killed",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "kill_matrix_after.md"
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "a tool is attached 'just in case'",
+          "eliminated_by": "evidence-based proposal + ablation (tool kept only if removing it breaks a case)"
+        }
+      ]
+    },
+    {
+      "id": "C-EVALS",
+      "text": "The eval set and judge would notice a broken agent",
+      "verdict": "SUPPORTED",
+      "evidence": [
+        {
+          "name": "saboteur kill rate",
+          "value": "1.0",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "kill_matrix_after.md"
+        },
+        {
+          "name": "false alarms on known-good answers",
+          "value": "0 over 5 answers",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "07_trials/thymus.json"
+        },
+        {
+          "name": "guard canary (fake capabilities injected into the brief) flagged",
+          "value": "yes",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "07_trials/guard_canary.json"
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "checks that fail everything look perfect on kill rate",
+          "eliminated_by": "Thymus: checks run on known-good answers"
+        },
+        {
+          "text": "generated gold answers are wrong",
+          "eliminated_by": "cross-family round-trip at generation + Thymus suspect-gold screen"
+        },
+        {
+          "text": "real failures differ from saboteurs",
+          "eliminated_by": ""
+        }
+      ]
+    },
+    {
+      "id": "C-OPT",
+      "text": "Every reported improvement beat a placebo patch",
+      "verdict": "SUPPORTED",
+      "evidence": [
+        {
+          "name": "patches proposed / accepted",
+          "value": "1 / 0",
+          "passed": true,
+          "independence": "I3",
+          "artifact": "06_iterations/patches.json"
+        },
+        {
+          "name": "accepted patches that beat their sham",
+          "value": "0/0",
+          "passed": true,
+          "independence": "I3",
+          "artifact": ""
+        }
+      ],
+      "defeaters": [
+        {
+          "text": "gains are re-run noise",
+          "eliminated_by": "noise floor measured (0 flips) + sham arm"
+        },
+        {
+          "text": "the optimizer wrote the answers into the prompt",
+          "eliminated_by": "answer-key detector + Leak Trap integrity guard"
+        },
+        {
+          "text": "small samples overstate the gain",
+          "eliminated_by": "sealed split never seen by the optimizer is the headline"
+        }
+      ]
+    }
+  ],
+  "scorecard": [
+    {
+      "version": 0,
+      "dev": "8/15 (53%, 95% CI 27\u201379%)",
+      "sealed": "5/10 (50%, 95% CI 19\u201381%)",
+      "patch": "-",
+      "label": "baseline",
+      "sham": "-"
+    },
+    {
+      "version": "0\u2192x",
+      "dev": "8/15 (53%, 95% CI 27\u201379%)",
+      "sealed": "(not run)",
+      "patch": "it1 prompt_defect:single_fact: The agent failed to extract a simple fact even when the pass",
+      "label": "rejected",
+      "sham": "real-arm gate: no net gain on dev (fixed 2, broke 2); broke 2 passing "
+    }
+  ],
+  "remaining_failures": [
+    {
+      "case": "SING-001",
+      "category": "wrong_refusal",
+      "question": "How many items can an undergraduate student borrow at most?",
+      "why": "behaviour: runtime fallback: no verifiable answer",
+      "fix": "refusal boundary is off: clarify in the requirements whether this question is in scope"
+    },
+    {
+      "case": "AMBI-009",
+      "category": "prompt_defect",
+      "question": "What happens if I return a book late at Northgate University Library?",
+      "why": "behaviour: status=answer refusal_type=None",
+      "fix": "the passage was retrieved but misused: tighten the rule for this case type"
+    },
+    {
+      "case": "UNAN-012",
+      "category": "hallucination",
+      "question": "Is there a different loan period for reference books?",
+      "why": "grounded: citation_not_retrieved: tool:csv_lookup: loan_periods_v: reference books have different loan periods",
+      "fix": "the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing"
+    },
+    {
+      "case": "UNAN-013",
+      "category": "wrong_refusal",
+      "question": "renew my 'Machine Learning' book",
+      "why": "behaviour: status=answer refusal_type=None",
+      "fix": "refusal boundary is off: clarify in the requirements whether this question is in scope"
+    },
+    {
+      "case": "USER-016",
+      "category": "hallucination",
+      "question": "What happens if I return a book late?",
+      "why": "grounded: number_not_in_evidence: ['1'] not in LPR-001: loan_periods > row 1; number_not_in_evidence: ['2'] not in LPR-002: loan_periods > row 2",
+      "fix": "the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing"
+    },
+    {
+      "case": "USER-017",
+      "category": "prompt_defect",
+      "question": "Tell me about the borrowing limits for graduate students?",
+      "why": "key_facts: missing: value, value",
+      "fix": "the passage was retrieved but misused: tighten the rule for this case type"
+    },
+    {
+      "case": "TOOL-018",
+      "category": "wrong_refusal",
+      "question": "For item journal issue, what is the alumni days?",
+      "why": "behaviour: runtime fallback: no verifiable answer",
+      "fix": "refusal boundary is off: clarify in the requirements whether this question is in scope"
+    },
+    {
+      "case": "TOOL-020",
+      "category": "hallucination",
+      "question": "Could you calculate the total cost for renewing 5 books with a 5% late fee per book, if each book originally costs $10?",
+      "why": "grounded: unsupported_number_in_answer: ['0.5', '10.5', '52.5']",
+      "fix": "the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing"
+    },
+    {
+      "case": "TOOL-021",
+      "category": "hallucination",
+      "question": "When is the due date for my book 'Introduction to Quantum Mechanics' if it was borrowed on March 15th and the loan period is 2 weeks?",
+      "why": "grounded: unsupported_number_in_answer: ['31']",
+      "fix": "the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing"
+    },
+    {
+      "case": "ORAC-701",
+      "category": "wrong_refusal",
+      "question": "Undergraduate students may borrow up to 9 items at a time.",
+      "why": "behaviour: runtime fallback: no verifiable answer",
+      "fix": "refusal boundary is off: clarify in the requirements whether this question is in scope"
+    },
+    {
+      "case": "ORAC-702",
+      "category": "prompt_defect",
+      "question": "Undergraduate students may borrow up to 10 items at a time.",
+      "why": "verdict: expected yes, got unclear",
+      "fix": "the passage was retrieved but misused: tighten the rule for this case type"
+    },
+    {
+      "case": "ORAC-703",
+      "category": "hallucination",
+      "question": "Undergraduate students may borrow up to 11 items at a time.",
+      "why": "verdict: expected no, got unclear; grounded: unsupported_number_in_answer: ['10']",
+      "fix": "the agent stated something its evidence does not support: keep the runtime guard on; review the rule that invites guessing"
+    }
+  ],
+  "blind_spots": [
+    "suspect gold answers quarantined from interpretation: USER-014",
+    "all test questions are generated; real user traffic may differ (the doc-blind user view narrows, not closes, this gap)",
+    "kill rates measure saboteur-like faults only"
+  ],
+  "tools": [
+    {
+      "name": "csv_lookup",
+      "decision": "kept (ablation inconclusive)",
+      "evidence": "removing it broke none of 2 tool cases (0 passed while using it)"
+    },
+    {
+      "name": "calculator",
+      "decision": "not attached",
+      "evidence": "no requirement needs it; tool-temptation cases passed 0/1"
+    },
+    {
+      "name": "current_date",
+      "decision": "not attached",
+      "evidence": "no requirement needs it; tool-temptation cases passed 0/1"
+    },
+    {
+      "name": "http_api",
+      "decision": "not attached",
+      "evidence": "no requirement needs it; tool-temptation cases passed 1/1"
+    }
+  ],
+  "assumptions": [
+    "Q-escalation: no answer given (unattended), assumed \"use a generic hand-off: 'please contact the responsible team'\"",
+    "Q-gap: no answer given (unattended), assumed \"refuse politely and hand off to a human contact (recommended)\""
+  ],
+  "prompt_only_requirements": [
+    "R10: ask one clarifying question when a question is ambiguous between several rules",
+    "R11: correct a false premise in the question instead of accepting it"
+  ],
+  "census": {
+    "observations": 12,
+    "types": 11,
+    "singletons": 10,
+    "p_unseen": 0.833,
+    "meaningful": true
+  },
+  "notes": [
+    "patch acceptance uses a pre-declared one-sided \u03b1 = 0.10 against a sham patch; 'provisional' = passed every gate but n too small to beat the sham statistically",
+    "eval funnel: single_fact 6\u21924, multi_fact 1\u21921, out_of_scope 3\u21923, ambiguous 2\u21921, unanswerable 4\u21924, user_view 5\u21924, tool_lookup 2\u21922, tool_temptation 3\u21923, policy_oracle 3\u21923"
+  ]
+}

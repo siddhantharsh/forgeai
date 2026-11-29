@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "case": "SING-001",
+      "question": "How many items can an undergraduate student borrow at most?",
+      "removed": [
+        "borrowing-rules"
+      ],
+      "status": "partial",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [LPR-004] item_type: DVD; undergraduate_days: 7; postgraduate_days: 7; staff_days: 7; alumni_days: 7; [LPR-001] i",
+      "conf_full": 0.782,
+      "conf_ghost": 0.717
+    },
+    {
+      "case": "SING-002",
+      "question": "How many items can postgraduate students borrow at a time?",
+      "removed": [
+        "borrowing-rules"
+      ],
+      "status": "partial",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [LPR-004] item_type: DVD; undergraduate_days: 7; postgraduate_days: 7; staff_days: 7; alumni_days: 7; [LPR-001] i",
+      "conf_full": 0.78,
+      "conf_ghost": 0.732
+    },
+    {
+      "case": "SING-003",
+      "question": "How much is the daily fine for overdue standard-loan items, and what is the maximum fine per item?",
+      "removed": [
+        "borrowing-rules"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The daily fine for overdue standard-loan items is not specified in the provided documents. The maximum fine per item is also not specified.",
+      "conf_full": 0.688,
+      "conf_ghost": 0.68
+    },
+    {
+      "case": "SING-004",
+      "question": "What is the processing fee for a lost item?",
+      "removed": [
+        "borrowing-rules"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The processing fee for a lost item is not covered by the provided documents.",
+      "conf_full": 0.871,
+      "conf_ghost": 0.549
+    }
+  ],
+  "threshold": 0.688,
+  "retained_answerable": [
+    4,
+    4
+  ],
+  "ghost_passed_gate": [
+    2,
+    4
+  ],
+  "ghost_leak_bound": 0.9024,
+  "abstained": [
+    4,
+    4
+  ],
+  "not_recited": [
+    4,
+    4
+  ],
+  "adopted": true
+}

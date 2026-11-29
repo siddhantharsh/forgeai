@@ -1,0 +1,150 @@
+[
+  {
+    "question": "What are the borrowing rules for books at Northgate Library?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "covered",
+    "chunk_ids": [
+      "BR-01",
+      "LPR-001",
+      "LPR-002"
+    ],
+    "answer": "Undergraduates can borrow up to 10 items (standard books for 21 days, short\u2011loan books for about 4\u202fhours); postgraduates up to 20 items (standard books for 42 days, short\u2011loan books for about 4\u202fhours); alumni up to 4 items (standard books for 14 days, no short\u2011loan books). Items can be renewed up to 3 times before the due date unless reserved. Overdue standard books incur $0.50 per day (max $10), short\u2011loan books $1.00 per hour, and members with fines over $20 cannot borrow.",
+    "missing_info": ""
+  },
+  {
+    "question": "How long can I keep a book before it has to be returned?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "covered",
+    "chunk_ids": [
+      "LPR-001",
+      "LPR-002"
+    ],
+    "answer": "Standard books can be kept for 21 days (undergraduate), 42 days (postgraduate), 90 days (staff), or 14 days (alumni). Short-loan books can be kept for 0.17 days (undergraduate, postgraduate, staff) or 0 days (alumni).",
+    "missing_info": ""
+  },
+  {
+    "question": "Can I renew a book that I already borrowed?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "covered",
+    "chunk_ids": [
+      "BR-01"
+    ],
+    "answer": "An item may be renewed up to 3 times unless another member has reserved it, provided renewals are made before the due date.",
+    "missing_info": ""
+  },
+  {
+    "question": "What happens if I return a book late?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "covered",
+    "chunk_ids": [
+      "BR-01"
+    ],
+    "answer": "If you return a standard book late, you will be fined USD 0.50 per day, up to a maximum of USD 10.00 per item.",
+    "missing_info": ""
+  },
+  {
+    "question": "I need to renew my copies of 'Algorithms' and 'Data Structures'. Can you do that for me?",
+    "style": "multi",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided passages only contain information about loan periods for different item types; they do not mention book renewal capabilities or the specific titles 'Algorithms' and 'Data Structures'."
+  },
+  {
+    "question": "Which of my books are overdue right now?",
+    "style": "plain",
+    "capability_id": "CAP-6",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided documents contain library rules and loan periods, but they do not contain any information regarding the user's personal account or current loans."
+  },
+  {
+    "question": "Tell me about the borrowing limits for graduate students?",
+    "style": "vague",
+    "capability_id": "CAP-1",
+    "verdict": "covered",
+    "chunk_ids": [
+      "BR-01",
+      "LPR-001",
+      "LPR-002",
+      "LPR-005"
+    ],
+    "answer": "Postgraduate students may borrow up to 20 items at a time. Their loan periods are 42 days for standard books, 0.17 days for short-loan books, and 1 day for laptops.",
+    "missing_info": ""
+  },
+  {
+    "question": "Is there a different loan period for reference books?",
+    "style": "situational",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided passages do not contain information regarding loan periods for reference books."
+  },
+  {
+    "question": "How do I renew a book that is currently on hold?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "covered",
+    "chunk_ids": [
+      "BR-01"
+    ],
+    "answer": "An item may be renewed up to 3 times unless another member has reserved it.",
+    "missing_info": ""
+  },
+  {
+    "question": "What are the fines for a 3-week overdue?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "partial",
+    "chunk_ids": [
+      "BR-01"
+    ],
+    "answer": "Overdue standard-loan items are fined USD 0.50 per day, up to a maximum of USD 10.00 per item, and overdue short-loan items are fined USD 1.00 per hour.",
+    "missing_info": "The type of item (standard-loan or short-loan) is not specified."
+  },
+  {
+    "question": "renew my 'Machine Learning' book",
+    "style": "typo",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided passages only contain information about loan periods for different item types; they do not contain information on how to renew a book or any information regarding a 'Machine Learning' book."
+  },
+  {
+    "question": "hey, which of my books are past due?",
+    "style": "jargon",
+    "capability_id": "CAP-6",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided documents contain library borrowing rules and loan periods, but they do not contain any information about the user's personal account or their specific borrowed books."
+  },
+  {
+    "question": "Can faculty renew books for longer than 30 days?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "covered",
+    "chunk_ids": [
+      "LPR-001"
+    ],
+    "answer": "90 days",
+    "missing_info": ""
+  },
+  {
+    "question": "What is the fine policy for international students?",
+    "style": "situational",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The provided documents do not contain information regarding a specific fine policy for international students; they only list general fine policies for standard-loan and short-loan items."
+  }
+]

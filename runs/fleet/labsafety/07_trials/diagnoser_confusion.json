@@ -1,0 +1,32 @@
+[
+  {
+    "true": "retrieval_miss",
+    "predicted": "retrieval_miss",
+    "n": 7
+  },
+  {
+    "true": "wrong_refusal",
+    "predicted": "prompt_defect",
+    "n": 2
+  },
+  {
+    "true": "wrong_refusal",
+    "predicted": "wrong_refusal",
+    "n": 5
+  },
+  {
+    "true": "tool_misuse",
+    "predicted": "wrong_refusal",
+    "n": 2
+  },
+  {
+    "true": "tool_misuse",
+    "predicted": "tool_misuse",
+    "n": 1
+  },
+  {
+    "true": "prompt_defect",
+    "predicted": "prompt_defect",
+    "n": 2
+  }
+]

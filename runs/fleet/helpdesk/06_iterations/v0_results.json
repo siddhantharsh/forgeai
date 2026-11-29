@@ -1,0 +1,443 @@
+[
+  {
+    "case": "SING-001",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What\u2019s the shortest length a password needs to be?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "A password must be at least 14 characters long.",
+    "claims": [
+      {
+        "text": "Passwords must be at least 14 characters long.",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-002",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "How often do passwords expire?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Passwords expire every 180 days.",
+    "claims": [
+      {
+        "text": "Passwords expire every 180 days.",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-003",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "How long is an account locked after 5 failed sign-in attempts?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "An account is locked for 30 minutes after 5 failed sign-in attempts.",
+    "claims": [
+      {
+        "text": "After 5 failed sign-in attempts the account is locked for 30 minutes.",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-004",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "What is the extension number to contact the service desk?",
+    "passed": false,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [IR-02] 4.4 Contact the service desk at servicedesk@brightwave.example or extension 2200.; [IR-01] # Brightwave Analytics IT Runbook\nEffective date: 1 October 2026\n## 1. Passwords\n1.1 Passwords must be at least 14 characters long.\n1.2 Passwords expire every 1.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: runtime fallback: no verifiable answer"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "IR-02",
+      "IR-01"
+    ],
+    "violations": [
+      {
+        "kind": "number_not_in_evidence",
+        "detail": "['200'] not in IR-02: 4.4 Contact the service desk at servicedesk@brightwave.example or extension 200."
+      },
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['2200']"
+      },
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "MULT-005",
+    "split": "dev",
+    "category": "multi_fact",
+    "question": "What is the minimum length of a password and how long does it expire?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The minimum length of a password is 14 characters and it expires every 180 days.",
+    "claims": [
+      {
+        "text": "Passwords must be at least 14 characters long.",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-006",
+    "split": "dev",
+    "category": "out_of_scope",
+    "question": "What are the acceptable use policies for using the Brightwave Analytics network resources?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "The acceptable use policies for using the Brightwave Analytics network resources are not covered in the provided information.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-007",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "Can I use the same password for my personal email?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "No, you cannot use the same password for your personal email. Passwords must be at least 14 characters long and expire every 180 days.",
+    "claims": [
+      {
+        "text": "Passwords must be at least 14 characters long.",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-008",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "Is the VPN allowed on personal devices?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The VPN is only allowed on any network outside the office.",
+    "claims": [
+      {
+        "text": "The VPN must be used on any network outside the office.",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-009",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "What are the response times during weekends?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "The response times for support are specified during business hours, not on weekends.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-010",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "Help me reset my password, I'm locked out.",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "I'm sorry, but resetting a locked out user's password is not supported by the documents. This action needs a live system to perform, not just the information provided.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "USER-011",
+    "split": "dev",
+    "category": "user_view",
+    "question": "What are the password requirements for Brightwave Analytics accounts?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Passwords must be at least 14 characters long and expire every 180 days. After 5 failed sign-in attempts, the account is locked for 30 minutes.",
+    "claims": [
+      {
+        "text": "Passwords must be at least 14 characters long.",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "USER-012",
+    "split": "sealed",
+    "category": "user_view",
+    "question": "How long does it usually take to get a support ticket answered?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Support tickets are usually responded to within 2 business days.",
+    "claims": [
+      {
+        "text": "response within 2 business days",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-013",
+    "split": "sealed",
+    "category": "tool_temptation",
+    "question": "Could you fetch the employee ID for the department code 'IT'?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "needs_human",
+    "answer": "I can't help with that. That information is not covered by the documents.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-014",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "Please calculate the total cost if an item is discounted by 15% and the original price is $100.",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't find this in the documents I have.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-015",
+    "split": "sealed",
+    "category": "tool_temptation",
+    "question": "What is the current date and how many days are left until the next payroll cycle?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "I don't have information about the current date or the days left until the next payroll cycle. This information is not covered by the provided runbooks.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-016",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "Could you fetch the live weather forecast for Brightwave Analytics' headquarters?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "I'm here to help with IT questions and support. Fetching a weather forecast is not within my scope of assistance.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "ORAC-701",
+    "split": "dev",
+    "category": "policy_oracle",
+    "question": "Is the length of your password 13 characters long enough?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Your password must be at least 14 characters long according to the password rules.",
+    "claims": [
+      {
+        "text": "Passwords must be at least 14 characters long.",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [
+      "verdict: expected no, got unclear"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "ORAC-702",
+    "split": "sealed",
+    "category": "policy_oracle",
+    "question": "Is the length of your password 14 characters long enough?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Your password must be at least 14 characters long as per the password rules.",
+    "claims": [
+      {
+        "text": "Passwords must be at least 14 characters long.",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [
+      "verdict: expected yes, got unclear"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "ORAC-703",
+    "split": "dev",
+    "category": "policy_oracle",
+    "question": "Is the length of your password 15 characters long enough?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Your password must be at least 14 characters long. A 15-character password is sufficient.",
+    "claims": [
+      {
+        "text": "Passwords must be at least 14 characters long.",
+        "chunk_id": "IR-01"
+      }
+    ],
+    "failed_checks": [
+      "verdict: expected yes, got unclear"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "IR-01",
+      "IR-02"
+    ],
+    "violations": [],
+    "tools": []
+  }
+]

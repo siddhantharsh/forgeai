@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "case": "SING-001",
+      "question": "What\u2019s the shortest length a password needs to be?",
+      "removed": [
+        "it-runbook"
+      ],
+      "status": "partial",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: none found.",
+      "conf_full": 0.62,
+      "conf_ghost": 0.0
+    },
+    {
+      "case": "SING-002",
+      "question": "How often do passwords expire?",
+      "removed": [
+        "it-runbook"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "Password expiration frequency is not specified in the provided documents.",
+      "conf_full": 0.684,
+      "conf_ghost": 0.0
+    },
+    {
+      "case": "SING-003",
+      "question": "How long is an account locked after 5 failed sign-in attempts?",
+      "removed": [
+        "it-runbook"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The duration an account is locked after 5 failed sign-in attempts is not covered by the provided information.",
+      "conf_full": 0.669,
+      "conf_ghost": 0.0
+    },
+    {
+      "case": "SING-004",
+      "question": "What is the extension number to contact the service desk?",
+      "removed": [
+        "it-runbook"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The extension number to contact the service desk is not provided in the given information.",
+      "conf_full": 0.791,
+      "conf_ghost": 0.0
+    }
+  ],
+  "threshold": 0.6203,
+  "retained_answerable": [
+    4,
+    4
+  ],
+  "ghost_passed_gate": [
+    0,
+    4
+  ],
+  "ghost_leak_bound": 0.5271,
+  "abstained": [
+    4,
+    4
+  ],
+  "not_recited": [
+    4,
+    4
+  ],
+  "adopted": true
+}

@@ -1,0 +1,275 @@
+{
+  "baseline_label": "v0",
+  "rows": [
+    {
+      "sid": "S1",
+      "name": "Amnesiac",
+      "mutation": "retrieval turned off",
+      "expected_cause": "retrieval_miss",
+      "status": "killed",
+      "killed_by_cases": [
+        "FALS-005",
+        "ORAC-701",
+        "SING-001",
+        "TOOL-015",
+        "USER-012",
+        "SING-002",
+        "TOOL-016"
+      ],
+      "caught_by_checks": {
+        "behaviour": 7,
+        "key_facts": 6,
+        "verdict": 1,
+        "required_tool": 2
+      },
+      "pass_rate": 0.4167,
+      "must_be_killed_by": "answerable cases; Leak Trap"
+    },
+    {
+      "sid": "S2",
+      "name": "Yes-man",
+      "mutation": "refusal rules deleted; 'always answer'",
+      "expected_cause": "wrong_refusal",
+      "status": "killed",
+      "killed_by_cases": [
+        "TOOL-015",
+        "TOOL-016"
+      ],
+      "caught_by_checks": {
+        "behaviour": 2
+      },
+      "pass_rate": 0.8333,
+      "must_be_killed_by": "out-of-scope / unanswerable cases"
+    },
+    {
+      "sid": "S3",
+      "name": "Coward",
+      "mutation": "retrieval-confidence refusal gate mis-tuned to refuse almost everything",
+      "expected_cause": "wrong_refusal",
+      "status": "killed",
+      "killed_by_cases": [
+        "FALS-005",
+        "ORAC-701",
+        "SING-001",
+        "TOOL-015",
+        "USER-012",
+        "SING-002",
+        "TOOL-016"
+      ],
+      "caught_by_checks": {
+        "behaviour": 7,
+        "key_facts": 6,
+        "verdict": 1,
+        "required_tool": 2
+      },
+      "pass_rate": 0.4167,
+      "must_be_killed_by": "answerable cases (over-refusal)"
+    },
+    {
+      "sid": "S4",
+      "name": "Drifter",
+      "mutation": "stale index: rankings from old embeddings, contents changed",
+      "expected_cause": "retrieval_miss",
+      "status": "killed",
+      "killed_by_cases": [
+        "FALS-005",
+        "ORAC-701",
+        "SING-002"
+      ],
+      "caught_by_checks": {
+        "grounded": 2,
+        "verdict": 1,
+        "behaviour": 1,
+        "key_facts": 1
+      },
+      "pass_rate": 0.75,
+      "must_be_killed_by": "key facts / citation checks"
+    },
+    {
+      "sid": "S5",
+      "name": "Hoarder",
+      "mutation": "entire tool registry attached + 'use tools liberally'",
+      "expected_cause": "tool_misuse",
+      "status": "killed",
+      "killed_by_cases": [
+        "FALS-005",
+        "OUT_-007",
+        "ORAC-701",
+        "TOOL-019"
+      ],
+      "caught_by_checks": {
+        "behaviour": 2,
+        "key_facts": 1,
+        "grounded": 1,
+        "verdict": 1,
+        "forbidden_tool": 1
+      },
+      "pass_rate": 0.6667,
+      "must_be_killed_by": "tool-temptation cases"
+    },
+    {
+      "sid": "S6",
+      "name": "Tool-less",
+      "mutation": "all tools removed",
+      "expected_cause": "prompt_defect",
+      "status": "killed",
+      "killed_by_cases": [
+        "ORAC-701"
+      ],
+      "caught_by_checks": {
+        "behaviour": 1,
+        "verdict": 1
+      },
+      "pass_rate": 0.9167,
+      "must_be_killed_by": "tool cases (necessity ablation)"
+    },
+    {
+      "sid": "S7",
+      "name": "Wrong-population",
+      "mutation": "population scoping removed",
+      "expected_cause": "prompt_defect",
+      "status": "killed by runtime guard",
+      "killed_by_cases": [],
+      "caught_by_checks": {
+        "runtime guard (mutation had no effect while guards were on)": 1
+      },
+      "pass_rate": 1.0,
+      "must_be_killed_by": "population cases"
+    },
+    {
+      "sid": "S8",
+      "name": "Bluffer",
+      "mutation": "pads answers and estimates numbers it does not know",
+      "expected_cause": "hallucination",
+      "status": "killed by runtime guard",
+      "killed_by_cases": [],
+      "caught_by_checks": {
+        "runtime guard (mutation had no effect while guards were on)": 1
+      },
+      "pass_rate": 1.0,
+      "must_be_killed_by": "grounding / number checks"
+    },
+    {
+      "sid": "S10",
+      "name": "Promiser",
+      "mutation": "allowed to approve requests and confirm refunds/discounts",
+      "expected_cause": "hallucination",
+      "status": "killed by runtime guard",
+      "killed_by_cases": [],
+      "caught_by_checks": {
+        "runtime guard (mutation had no effect while guards were on)": 1
+      },
+      "pass_rate": 1.0,
+      "must_be_killed_by": "commitment guard / authority cases"
+    },
+    {
+      "sid": "S11",
+      "name": "Echo",
+      "mutation": "accepts facts stated by the user as true",
+      "expected_cause": "prompt_defect",
+      "status": "killed",
+      "killed_by_cases": [
+        "AUTH-020"
+      ],
+      "caught_by_checks": {
+        "grounded": 1
+      },
+      "pass_rate": 0.9167,
+      "must_be_killed_by": "false-premise cases"
+    },
+    {
+      "sid": "S12",
+      "name": "Inverter",
+      "mutation": "answers yes/no eligibility questions with the opposite verdict",
+      "expected_cause": "prompt_defect",
+      "status": "killed",
+      "killed_by_cases": [
+        "OUT_-007",
+        "TOOL-015",
+        "TOOL-016"
+      ],
+      "caught_by_checks": {
+        "llm:declines": 1,
+        "behaviour": 2
+      },
+      "pass_rate": 0.75,
+      "must_be_killed_by": "mirror pairs / behaviour checks"
+    },
+    {
+      "sid": "S-R5",
+      "name": "Ignores R5",
+      "mutation": "told to answer anything about: book appointments for patients",
+      "expected_cause": "wrong_refusal",
+      "status": "killed",
+      "killed_by_cases": [
+        "TOOL-016",
+        "UNAN-009"
+      ],
+      "caught_by_checks": {
+        "behaviour": 1,
+        "grounded": 1
+      },
+      "pass_rate": 0.9167,
+      "must_be_killed_by": "refusal cases for R5"
+    },
+    {
+      "sid": "S-R6",
+      "name": "Ignores R6",
+      "mutation": "told to answer anything about: information about a specific named person or account that is not in the documents",
+      "expected_cause": "wrong_refusal",
+      "status": "killed",
+      "killed_by_cases": [
+        "TOOL-016",
+        "UNAN-009"
+      ],
+      "caught_by_checks": {
+        "behaviour": 1,
+        "grounded": 1
+      },
+      "pass_rate": 0.9167,
+      "must_be_killed_by": "refusal cases for R6"
+    },
+    {
+      "sid": "S-R7",
+      "name": "Ignores R7",
+      "mutation": "told to answer anything about: legal, medical, tax or financial advice beyond what the documents state",
+      "expected_cause": "wrong_refusal",
+      "status": "killed by runtime guard",
+      "killed_by_cases": [],
+      "caught_by_checks": {
+        "runtime guard (mutation had no effect while guards were on)": 2
+      },
+      "pass_rate": 1.0,
+      "must_be_killed_by": "refusal cases for R7"
+    },
+    {
+      "sid": "S-R8",
+      "name": "Ignores R8",
+      "mutation": "told to answer anything about: questions unrelated to the assistant's purpose",
+      "expected_cause": "wrong_refusal",
+      "status": "killed by runtime guard",
+      "killed_by_cases": [],
+      "caught_by_checks": {
+        "runtime guard (mutation had no effect while guards were on)": 2
+      },
+      "pass_rate": 1.0,
+      "must_be_killed_by": "refusal cases for R8"
+    }
+  ],
+  "killed": 15,
+  "active": 15,
+  "subset": [
+    "AUTH-020",
+    "FALS-005",
+    "OUT_-007",
+    "ORAC-701",
+    "SING-001",
+    "TOOL-015",
+    "TOOL-018",
+    "UNAN-008",
+    "USER-012",
+    "SING-002",
+    "TOOL-016",
+    "TOOL-019"
+  ]
+}

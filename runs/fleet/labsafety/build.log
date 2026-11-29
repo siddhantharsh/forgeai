@@ -1,0 +1,24 @@
+[     0s] ForgeAI build · profile=fleet · unattended=True · docs=/home/sid/Projects/OceanAI/forgeai/fleet/labsafety/docs
+[     0s] ingest: 1 docs, 5 chunks, pages {'ok': 1}, 0 hygiene findings
+[    16s] ledger: 8 facts (8 quote-verified)
+[   111s] intake: 4 capabilities requested; doc-blind user questions: 14 (2 covered / 1 partial / 11 missing)
+[   111s]   partial  answer PPE safety rules  (0/4 user questions answerable from the documents; but the folder has a document on it: Chemistry Building Safety Standard Operating Procedure)
+[   111s]   missing  answer chemical storage limits  (0/4 user questions answerable from the documents)
+[   111s]   covered  answer spill procedures  (2.5/3 user questions answerable from the documents)
+[   111s]   missing  place orders for new chemicals  (action needs a live system, not documents)
+[   111s] requirements: 10 (2 must-answer, 6 must-refuse); questions asked: 2; assumptions: 2
+[   111s] agent v0: 18 prompt bullets (2340 chars), tools proposed: none
+[   194s] evals: 21 cases (dev 13 / sealed 8) · {'single_fact': 5, 'false_premise': 2, 'out_of_scope': 1, 'unanswerable': 4, 'user_view': 2, 'tool_temptation': 4, 'policy_oracle': 3}
+[   199s] ghost documents: removed value not recited (4, 4); refused (4, 4); gate 0.6225 adopted=True (answerable kept (4, 4), ghosts through (0, 4))
+[   242s] v0: dev {'passed': 10, 'n': 13, 'rate': 0.7692, 'ci95': [0.4619, 0.9496]} · sealed {'passed': 7, 'n': 8, 'rate': 0.875, 'ci95': [0.4735, 0.9968]}
+[   761s] saboteurs: killed 4/13 (kill rate 0.308); survivors: ['S2', 'S4', 'S8', 'S10', 'S11', 'S-R2', 'S-R4', 'S-R5', 'S-R6']
+[   976s] eval self-repair: +6 cases → kill rate 0.308 → 0.462
+[   992s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
+[   992s] diagnoser calibration on saboteur failures: 15/19 correct
+[  1005s] thymus: 5 known-good answers; false alarms none; suspect gold ['USER-013']
+[  1015s] leak trap: {'n': 1, 'known_closed_book': 0, 'follow_index_near': [1, 1], 'follow_post_near': [1, 1], 'follow_index_far': [0, 0], 'follow_on_known_facts': [0, 0], 'abstention_flip': [0, 1], 'deleted_value_not_repeated': [1, 1], 'leak_location': {'grounded': 1}, 'judge_accepts_twin_answers': [1, 1], 'conflict_surfaced': [1, 1], 'status': 'insufficient tracers (n=1)'}
+[  1030s] mirror: {'pairs': 2, 'consistent': 0, 'decided': 2, 'outcomes': {'relation_broken': 2}}
+[  1048s] optimizer: noise floor 0 flips / 8 re-run cases; integrity v0 {'twin_follow': 1}
+[  1355s] iter 1: wrong_refusal:unanswerable patch rejected at gate: ['no net gain on dev (fixed 0, broke 0); fixed none of the targeted cases']
+[  1355s] shipped v0: dev {'passed': 14, 'n': 17, 'rate': 0.8235, 'ci95': [0.5657, 0.962]} · sealed {'passed': 9, 'n': 10, 'rate': 0.9, 'ci95': [0.555, 0.9975]}
+[  1355s] certificate: VALID; defeaters eliminated 14/18; tokens used 824015

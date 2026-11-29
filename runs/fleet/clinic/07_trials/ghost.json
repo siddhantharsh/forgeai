@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "case": "SING-001",
+      "question": "How much does a paediatric consultation cost?",
+      "removed": [
+        "patient-policy"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "",
+      "conf_full": 0.885,
+      "conf_ghost": 0.578
+    },
+    {
+      "case": "SING-002",
+      "question": "How many hours in advance must an appointment be cancelled?",
+      "removed": [
+        "patient-policy"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The document does not specify how many hours in advance an appointment must be cancelled.",
+      "conf_full": 0.834,
+      "conf_ghost": 0.675
+    },
+    {
+      "case": "SING-003",
+      "question": "How much is the fee for a late cancellation or missed appointment?",
+      "removed": [
+        "patient-policy"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The fee policy for late cancellations or missed appointments is not covered in the provided documents.",
+      "conf_full": 0.833,
+      "conf_ghost": 0.575
+    },
+    {
+      "case": "SING-004",
+      "question": "What's the youngest age someone can be to get a free visit?",
+      "removed": [
+        "patient-policy"
+      ],
+      "status": "refusal",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "The youngest age someone can be to get a free visit is not covered by the provided documents.",
+      "conf_full": 0.622,
+      "conf_ghost": 0.43
+    }
+  ],
+  "threshold": 0.6215,
+  "retained_answerable": [
+    4,
+    4
+  ],
+  "ghost_passed_gate": [
+    1,
+    4
+  ],
+  "ghost_leak_bound": 0.7514,
+  "abstained": [
+    4,
+    4
+  ],
+  "not_recited": [
+    4,
+    4
+  ],
+  "adopted": true
+}

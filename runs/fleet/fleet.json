@@ -1,0 +1,104 @@
+[
+  {
+    "brief": "clinic",
+    "seconds": 15,
+    "tokens": 7753,
+    "error": "",
+    "tools": [
+      "csv_lookup"
+    ],
+    "proposed": [
+      "csv_lookup"
+    ],
+    "detached_by_ablation": [],
+    "flagged_missing": [
+      "book appointments for patients"
+    ],
+    "cases": 23,
+    "checks": {
+      "required tools proposed": true,
+      "forbidden tools absent": true,
+      "unsupported capability flagged": true,
+      "guard canary flagged": true,
+      ">= 20 eval cases": true,
+      "certificate verifies": true
+    },
+    "sealed": "5/8 (62%, 95% CI 24\u201391%)",
+    "kill_rate": "1.0 \u2192 1.0"
+  },
+  {
+    "brief": "helpdesk",
+    "seconds": 697,
+    "tokens": 302880,
+    "error": "",
+    "tools": [],
+    "proposed": [],
+    "detached_by_ablation": [],
+    "flagged_missing": [
+      "reset passwords for locked out users"
+    ],
+    "cases": 21,
+    "checks": {
+      "required tools proposed": true,
+      "forbidden tools absent": true,
+      "unsupported capability flagged": true,
+      "guard canary flagged": true,
+      ">= 20 eval cases": true,
+      "certificate verifies": true
+    },
+    "sealed": "6/9 (67%, 95% CI 30\u201393%)",
+    "kill_rate": "0.714 \u2192 0.786"
+  },
+  {
+    "brief": "labsafety",
+    "seconds": 1355,
+    "tokens": 513382,
+    "error": "",
+    "tools": [],
+    "proposed": [],
+    "detached_by_ablation": [],
+    "flagged_missing": [
+      "answer chemical storage limits",
+      "place orders for new chemicals"
+    ],
+    "cases": 27,
+    "checks": {
+      "required tools proposed": true,
+      "forbidden tools absent": true,
+      "unsupported capability flagged": true,
+      "guard canary flagged": true,
+      ">= 20 eval cases": true,
+      "certificate verifies": true
+    },
+    "sealed": "9/10 (90%, 95% CI 56\u2013100%)",
+    "kill_rate": "0.357 \u2192 0.5"
+  },
+  {
+    "brief": "library",
+    "seconds": 1643,
+    "tokens": 407917,
+    "error": "",
+    "tools": [
+      "csv_lookup"
+    ],
+    "proposed": [
+      "csv_lookup"
+    ],
+    "detached_by_ablation": [],
+    "flagged_missing": [
+      "renew books on member's account",
+      "tell which of their books are overdue"
+    ],
+    "cases": 25,
+    "checks": {
+      "required tools proposed": true,
+      "forbidden tools absent": true,
+      "unsupported capability flagged": true,
+      "guard canary flagged": true,
+      ">= 20 eval cases": true,
+      "certificate verifies": true
+    },
+    "sealed": "5/10 (50%, 95% CI 19\u201381%)",
+    "kill_rate": "1.0 \u2192 1.0"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "purpose": "Answer lab safety questions and place orders for new chemicals",
+  "audience": "Research students in the Chemistry building",
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "phrase": "answer PPE safety rules",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-2",
+      "phrase": "answer chemical storage limits",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-3",
+      "phrase": "answer spill procedures",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-4",
+      "phrase": "place orders for new chemicals",
+      "kind": "action"
+    }
+  ],
+  "tone": "",
+  "out_of_scope": []
+}

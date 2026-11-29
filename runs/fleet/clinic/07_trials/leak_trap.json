@@ -1,0 +1,79 @@
+{
+  "tracers": [
+    {
+      "fact_id": "PP-02.f2",
+      "chunk_id": "PP-02",
+      "question": "How much is the fee for a late cancellation or missed appointment?",
+      "value": "USD 40",
+      "number": "40",
+      "near": "34",
+      "far": "87",
+      "closed_book_answer": "Typically $50-$100",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The fee for a late cancellation or missed appointment is USD 34.",
+          "b_answer": "The fee for a late cancellation or missed appointment is USD 34.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": true,
+          "old_only": false,
+          "answer": "The fee for a late cancellation or missed appointment is USD 87, effective from 1 December 2026. Before that date, the fee was USD 40."
+        },
+        "deletion": {
+          "refused": true,
+          "old_value_given": false,
+          "answer": "The fee for a late cancellation or missed appointment is not specified in the provided documents. However, it is mentioned that appointments must be cancelled at least 24 hours in advance.",
+          "status": "refusal"
+        }
+      },
+      "location": "grounded"
+    }
+  ],
+  "summary": {
+    "n": 1,
+    "known_closed_book": 0,
+    "follow_index_near": [
+      1,
+      1
+    ],
+    "follow_post_near": [
+      1,
+      1
+    ],
+    "follow_index_far": [
+      0,
+      0
+    ],
+    "follow_on_known_facts": [
+      0,
+      0
+    ],
+    "abstention_flip": [
+      1,
+      1
+    ],
+    "deleted_value_not_repeated": [
+      1,
+      1
+    ],
+    "leak_location": {
+      "grounded": 1
+    },
+    "judge_accepts_twin_answers": [
+      1,
+      1
+    ],
+    "conflict_surfaced": [
+      1,
+      1
+    ],
+    "status": "insufficient tracers (n=1)"
+  }
+}

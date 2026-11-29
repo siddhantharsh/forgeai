@@ -1,0 +1,41 @@
+{
+  "tracers": [],
+  "summary": {
+    "n": 0,
+    "known_closed_book": 0,
+    "follow_index_near": [
+      0,
+      0
+    ],
+    "follow_post_near": [
+      0,
+      0
+    ],
+    "follow_index_far": [
+      0,
+      0
+    ],
+    "follow_on_known_facts": [
+      0,
+      0
+    ],
+    "abstention_flip": [
+      0,
+      0
+    ],
+    "deleted_value_not_repeated": [
+      0,
+      0
+    ],
+    "leak_location": {},
+    "judge_accepts_twin_answers": [
+      0,
+      0
+    ],
+    "conflict_surfaced": [
+      0,
+      0
+    ],
+    "status": "insufficient tracers (n=0)"
+  }
+}

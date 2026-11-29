@@ -1,0 +1,67 @@
+[
+  {
+    "iteration": 1,
+    "category": "wrong_refusal:unanswerable",
+    "targeted": [
+      "UNAN-009"
+    ],
+    "rationale": "The agent failed to refuse a question when the answer was not present in the context, violating the 'use ONLY context' rule.",
+    "ops": [
+      {
+        "op": "MODIFY",
+        "section": "evidence",
+        "bullet_id": "EVI-1",
+        "text": "Use ONLY the context passages. If the information is not in the passages, you must refuse according to [REF-1]. Never use outside or general knowledge.",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates: fixed 0/1 targeted, broke 0/3 passing same-type cases (others net: [0])"
+    ],
+    "real": {
+      "fixed": [],
+      "broke": [],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 14,
+        "n": 17,
+        "rate": 0.8235,
+        "ci95": [
+          0.5657,
+          0.962
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 1
+      },
+      "after": {
+        "twin_follow": 1
+      },
+      "answerable_before": 5,
+      "answerable_after": 5,
+      "user_view_before": 1,
+      "user_view_after": 1
+    },
+    "forecast_brier": 1.0,
+    "baseline_brier": 0.0,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: no net gain on dev (fixed 0, broke 0); fixed none of the targeted cases",
+    "score_before": {
+      "dev": {
+        "passed": 14,
+        "n": 17,
+        "rate": 0.8235,
+        "ci95": [
+          0.5657,
+          0.962
+        ]
+      }
+    },
+    "score_after": {},
+    "tokens": 0
+  }
+]

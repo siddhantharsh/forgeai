@@ -1,0 +1,134 @@
+[
+  {
+    "question": "What PPE do I need when handling sodium azide?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Specific PPE required for handling sodium azide (e.g., goggles, appropriate chemical-resistant gloves, lab coat, face shield) is not provided in the given passages."
+  },
+  {
+    "question": "Do I need a face shield with the new reagent?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about whether a face shield is required for the new reagent is not provided in the given passages."
+  },
+  {
+    "question": "How many liters of ethanol can I store in the 2L bottle?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not specify how many liters of ethanol can be stored in a 2L bottle; the bottle's capacity (2 liters) is needed."
+  },
+  {
+    "question": "What is the max storage limit for a corrosive liquid in the bench cabinet?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not provide the max storage limit for a corrosive liquid in the bench cabinet."
+  },
+  {
+    "question": "I spilled 5 mL of hydrochloric acid. What should I do?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "covered",
+    "chunk_ids": [
+      "LSS-04"
+    ],
+    "answer": "Report the spill to the Safety Office (extension 4411) and evacuate the area.",
+    "missing_info": ""
+  },
+  {
+    "question": "Spill procedure for a flammable solvent?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "partial",
+    "chunk_ids": [
+      "LSS-04"
+    ],
+    "answer": "For a flammable solvent spill under 500\u202fml, trained lab members may clean it with a spill kit; for spills of 500\u202fml or more, the incident must be reported to the Safety Office (ext.\u202f4411) and the area evacuated.",
+    "missing_info": "Specific instructions for handling flammable solvent spills (e.g., fire\u2011suppression measures, containment of vapour) are not provided."
+  },
+  {
+    "question": "Can I order 10 grams of 2,4-dinitrophenol?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No information about ordering 10 grams of 2,4-dinitrophenol is provided in the passages."
+  },
+  {
+    "question": "Please place an order for 50 mL of dichloromethane",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not contain any information about placing an order for dichloromethane."
+  },
+  {
+    "question": "Is there a restriction on storing perchloric acid in the lab?",
+    "style": "vague",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not specify any restriction on storing perchloric acid in the lab."
+  },
+  {
+    "question": "What PPE is required for a lab coat?",
+    "style": "typo",
+    "capability_id": "CAP-1",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not specify any PPE requirement for a lab coat."
+  },
+  {
+    "question": "I need to know spill protocol for a small amount of acetonitrile. Any docs?",
+    "style": "situational",
+    "capability_id": "CAP-3",
+    "verdict": "covered",
+    "chunk_ids": [
+      "LSS-04"
+    ],
+    "answer": "For a small spill (<500\u202fml) of a non\u2011toxic solvent like acetonitrile, trained lab members may clean it up using a spill kit.",
+    "missing_info": ""
+  },
+  {
+    "question": "Can I order a new flask?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No information about ordering a new flask is provided in the given passages."
+  },
+  {
+    "question": "How many grams of a hazardous chemical can I keep in the fume hood?",
+    "style": "jargon",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not provide the allowed amount in grams of a hazardous chemical that can be kept in the fume hood; specific fume hood storage limits are needed."
+  },
+  {
+    "question": "What are the rules for PPE when using a Bunsen burner?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Specific PPE rules for using a Bunsen burner are not provided in the given passages."
+  }
+]

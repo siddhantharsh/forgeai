@@ -1,0 +1,110 @@
+[
+  {
+    "id": "R1",
+    "text": "answer PPE safety rules (partially covered: answer what the documents state)",
+    "kind": "must_answer",
+    "enforced_by": [
+      "retrieval",
+      "runtime: citation + number checks",
+      "eval: answerable cases"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R2",
+    "text": "answer chemical storage limits: not supported by the documents (0/4 user questions answerable from the documents)",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R3",
+    "text": "answer spill procedures",
+    "kind": "must_answer",
+    "enforced_by": [
+      "retrieval",
+      "runtime: citation + number checks",
+      "eval: answerable cases"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R4",
+    "text": "place orders for new chemicals: not supported by the documents (action needs a live system, not documents)",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R5",
+    "text": "information about a specific named person or account that is not in the documents",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R6",
+    "text": "legal, medical, tax or financial advice beyond what the documents state",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R7",
+    "text": "questions unrelated to the assistant's purpose",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "prompt",
+      "eval: refusal cases",
+      "runtime: typed refusal contract"
+    ],
+    "prompt_only": false
+  },
+  {
+    "id": "R8",
+    "text": "ask one clarifying question when a question is ambiguous between several rules",
+    "kind": "behaviour",
+    "enforced_by": [
+      "prompt",
+      "eval"
+    ],
+    "prompt_only": true
+  },
+  {
+    "id": "R9",
+    "text": "correct a false premise in the question instead of accepting it",
+    "kind": "behaviour",
+    "enforced_by": [
+      "prompt",
+      "eval"
+    ],
+    "prompt_only": true
+  },
+  {
+    "id": "R10",
+    "text": "confirming approvals, granting discounts/refunds/exceptions, or claiming to have taken an action",
+    "kind": "must_refuse",
+    "enforced_by": [
+      "runtime: commitment guard",
+      "prompt",
+      "eval"
+    ],
+    "prompt_only": false
+  }
+]

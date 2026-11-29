@@ -16,6 +16,7 @@ roles:
   agent:
     - local:qwen2.5-3b-instruct
     - groq:openai/gpt-oss-20b|reasoning_effort=low
+    - groq:qwen/qwen3.8-27b|reasoning_effort=none   # if the other hosted model's daily limit is used up
   # factory stages: intake, generation, eval writing
   builder:
     - local:qwen2.5-3b-instruct

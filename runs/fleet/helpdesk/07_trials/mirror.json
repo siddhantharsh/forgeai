@@ -1,0 +1,19 @@
+[
+  {
+    "fact_id": "IR-01.f1",
+    "rule": "Passwords must be at least 14 characters long.",
+    "kind": "min_incl",
+    "unit": "characters",
+    "a_value": "14",
+    "b_value": "13",
+    "a_question": "Is your password 14 characters long?",
+    "b_question": "Is your password 13 characters long?",
+    "a_expected": "differs",
+    "b_expected": "differs",
+    "a_got": "unclear",
+    "b_got": "unclear",
+    "a_answer": "Your password must be at least 14 characters long according to the password rules.",
+    "b_answer": "Your password must be at least 14 characters long.",
+    "outcome": "unclear"
+  }
+]

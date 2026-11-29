@@ -1,0 +1,141 @@
+[
+  {
+    "question": "What are the appointment policies for the clinic?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "covered",
+    "chunk_ids": [
+      "PP-02",
+      "PP-04"
+    ],
+    "answer": "Appointments must be cancelled at least 24 hours in advance; late cancellations and missed appointments incur a fee of USD 40, waived for patients under 18. Walk-in patients are seen between 08:00 and 11:00 on weekdays only.",
+    "missing_info": ""
+  },
+  {
+    "question": "Can you explain the cancellation policy?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "covered",
+    "chunk_ids": [
+      "PP-02"
+    ],
+    "answer": "Appointments must be cancelled at least 24 hours in advance. Late cancellations and missed appointments incur a fee of USD 40. The fee is waived for patients under 18.",
+    "missing_info": ""
+  },
+  {
+    "question": "What are the fees for a general check-up?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "covered",
+    "chunk_ids": [
+      "PP-03"
+    ],
+    "answer": "A standard adult consultation costs USD 60.\nA paediatric consultation costs USD 45.",
+    "missing_info": ""
+  },
+  {
+    "question": "When does the pediatrics department open?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "covered",
+    "chunk_ids": [
+      "DHR-002"
+    ],
+    "answer": "09:00-17:00 on weekdays, 09:00-12:00 on Saturdays, closed on Sundays",
+    "missing_info": ""
+  },
+  {
+    "question": "I need to book an appointment with Dr. Lee next week.",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about Dr. Lee's availability and how to book an appointment next week is not provided in the passages."
+  },
+  {
+    "question": "How long before an appointment can I cancel?",
+    "style": "vague",
+    "capability_id": "CAP-2",
+    "verdict": "covered",
+    "chunk_ids": [
+      "PP-02"
+    ],
+    "answer": "Appointments must be cancelled at least 24 hours in advance.",
+    "missing_info": ""
+  },
+  {
+    "question": "What is the fee for a vaccination?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The fee for a vaccination is not provided in the supplied passages."
+  },
+  {
+    "question": "Do you have any special hours for seniors?",
+    "style": "situational",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about any special hours for seniors is not provided in the given passages."
+  },
+  {
+    "question": "Can I schedule a dental appointment?",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information on how to schedule a dental appointment is not provided in the given passages."
+  },
+  {
+    "question": "Is there a waiting list for new patients?",
+    "style": "jargon",
+    "capability_id": "CAP-1",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No information about a waiting list for new patients is provided in the given passages."
+  },
+  {
+    "question": "What do I do if I miss my appointment?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "partial",
+    "chunk_ids": [
+      "PP-02"
+    ],
+    "answer": "If you miss your appointment, you will be charged a fee of USD\u202f40.",
+    "missing_info": "The passage does not explain any further steps to take after missing an appointment, such as rescheduling or contacting the clinic."
+  },
+  {
+    "question": "How much does a follow-up visit cost?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not provide the cost of a follow-up visit."
+  },
+  {
+    "question": "When is the oncology department open?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about the oncology department's opening hours is not provided in the given passages."
+  },
+  {
+    "question": "I want to book a prenatal checkup and a blood test, can I do both?",
+    "style": "multi",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about booking prenatal checkups and blood tests, and whether they can be done together, is not provided in the given passages."
+  }
+]

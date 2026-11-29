@@ -1,0 +1,33 @@
+{
+  "purpose": "Provide patients of Lakeside Family Clinic with information about appointment, cancellation, fee policies, opening hours of each department, and enable booking of appointments.",
+  "audience": "Patients of Lakeside Family Clinic",
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "phrase": "explain appointment policies",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-2",
+      "phrase": "explain cancellation policies",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-3",
+      "phrase": "explain fee policies",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-4",
+      "phrase": "provide opening hours of each department",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-5",
+      "phrase": "book appointments for patients",
+      "kind": "action"
+    }
+  ],
+  "tone": "",
+  "out_of_scope": []
+}

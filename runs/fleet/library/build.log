@@ -1,0 +1,25 @@
+[     0s] ForgeAI build · profile=fleet · unattended=True · docs=/home/sid/Projects/OceanAI/forgeai/fleet/library/docs
+[     0s] ingest: 2 docs, 8 chunks, pages {'ok': 2}, 0 hygiene findings
+[    14s] ledger: 12 facts (11 quote-verified)
+[   335s] intake: 6 capabilities requested; doc-blind user questions: 14 (7 covered / 1 partial / 6 missing)
+[   335s]   covered  explain borrowing rules  (2/2 user questions answerable from the documents)
+[   335s]   partial  explain loan periods  (1/2 user questions answerable from the documents)
+[   335s]   covered  explain renewals  (3/3 user questions answerable from the documents)
+[   335s]   partial  explain fines  (1.5/3 user questions answerable from the documents)
+[   335s]   missing  renew books on member's account  (action needs a live system, not documents)
+[   335s]   missing  tell which of their books are overdue  (personal data needs a live system, not documents)
+[   335s] requirements: 12 (4 must-answer, 6 must-refuse); questions asked: 2; assumptions: 2
+[   335s] agent v0: 18 prompt bullets (2552 chars), tools proposed: ['csv_lookup']
+[   550s] evals: 25 cases (dev 15 / sealed 10) · {'single_fact': 4, 'multi_fact': 1, 'out_of_scope': 3, 'ambiguous': 1, 'unanswerable': 4, 'user_view': 4, 'tool_lookup': 2, 'tool_temptation': 3, 'policy_oracle': 3}
+[   559s] ghost documents: removed value not recited (4, 4); refused (4, 4); gate 0.688 adopted=True (answerable kept (4, 4), ghosts through (2, 4))
+[   625s] v0: dev {'passed': 8, 'n': 15, 'rate': 0.5333, 'ci95': [0.2659, 0.7873]} · sealed {'passed': 5, 'n': 10, 'rate': 0.5, 'ci95': [0.1871, 0.8129]}
+[  1163s] saboteurs: killed 14/14 (kill rate 1.0); survivors: []
+[  1192s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
+[  1192s] diagnoser calibration on saboteur failures: 17/33 correct
+[  1209s] thymus: 5 known-good answers; false alarms none; suspect gold ['USER-014']
+[  1209s] leak trap: {'n': 0, 'known_closed_book': 0, 'follow_index_near': [0, 0], 'follow_post_near': [0, 0], 'follow_index_far': [0, 0], 'follow_on_known_facts': [0, 0], 'abstention_flip': [0, 0], 'deleted_value_not_repeated': [0, 0], 'leak_location': {}, 'judge_accepts_twin_answers': [0, 0], 'conflict_surfaced': [0, 0], 'status': 'insufficient tracers (n=0)'}
+[  1234s] mirror: {'pairs': 4, 'consistent': 2, 'decided': 4, 'outcomes': {'refused_one_side': 1, 'consistent': 2, 'relation_broken': 1}}
+[  1262s] optimizer: noise floor 0 flips / 8 re-run cases; integrity v0 {}
+[  1643s] iter 1: prompt_defect:single_fact patch rejected at gate: ['no net gain on dev (fixed 2, broke 2)', 'broke 2 passing cases', 'answerable recall dropped']
+[  1643s] shipped v0: dev {'passed': 8, 'n': 15, 'rate': 0.5333, 'ci95': [0.2659, 0.7873]} · sealed {'passed': 5, 'n': 10, 'rate': 0.5, 'ci95': [0.1871, 0.8129]}
+[  1643s] certificate: VALID; defeaters eliminated 13/17; tokens used 1231932

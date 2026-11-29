@@ -1,0 +1,134 @@
+[
+  {
+    "question": "What are the password requirements for Brightwave Analytics accounts?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "covered",
+    "chunk_ids": [
+      "IR-01"
+    ],
+    "answer": "Passwords must be at least 14 characters long, expire every 180 days, and after 5 failed sign\u2011in attempts the account is locked for 30 minutes.",
+    "missing_info": ""
+  },
+  {
+    "question": "How do I know if my password is strong enough?",
+    "style": "vague",
+    "capability_id": "CAP-1",
+    "verdict": "partial",
+    "chunk_ids": [
+      "IR-01"
+    ],
+    "answer": "Passwords must be at least 14 characters long.",
+    "missing_info": "Other strength criteria such as character variety, avoidance of common words, and regular updates are not provided."
+  },
+  {
+    "question": "Can I use the same password for my personal email?",
+    "style": "situational",
+    "capability_id": "CAP-1",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not address whether the same password can be used for personal email."
+  },
+  {
+    "question": "What is the MFA policy for accessing the internal portal?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "covered",
+    "chunk_ids": [
+      "IR-01"
+    ],
+    "answer": "MFA is mandatory for all accounts; contractors must use a hardware key and employees may use the authenticator app.",
+    "missing_info": ""
+  },
+  {
+    "question": "Do we need MFA for VPN?",
+    "style": "jargon",
+    "capability_id": "CAP-2",
+    "verdict": "partial",
+    "chunk_ids": [
+      "IR-01"
+    ],
+    "answer": "MFA is mandatory for all accounts.",
+    "missing_info": "The passage does not explicitly state that MFA is required specifically for VPN access."
+  },
+  {
+    "question": "Explain the VPN usage rules for remote workers.",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "covered",
+    "chunk_ids": [
+      "IR-01"
+    ],
+    "answer": "The VPN must be used on any network outside the office.",
+    "missing_info": ""
+  },
+  {
+    "question": "Is the VPN allowed on personal devices?",
+    "style": "typo",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not specify whether VPN is allowed on personal devices."
+  },
+  {
+    "question": "How long does it usually take to get a support ticket answered?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "covered",
+    "chunk_ids": [
+      "IR-01"
+    ],
+    "answer": "It usually takes up to 2 business days for a support ticket (questions) to be answered.",
+    "missing_info": ""
+  },
+  {
+    "question": "What are the response times during weekends?",
+    "style": "vague",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about response times during weekends is not provided in the given passages."
+  },
+  {
+    "question": "I forgot my password and it says I'm locked out. What do I do?",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "covered",
+    "chunk_ids": [
+      "IR-01",
+      "IR-02"
+    ],
+    "answer": "The account is locked for 30 minutes after 5 failed attempts; you can contact the service desk at servicedesk@brightwave.example or extension 2200 for assistance.",
+    "missing_info": ""
+  },
+  {
+    "question": "Help me reset my password, I'm locked out.",
+    "style": "multi",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Instructions for resetting a locked-out password are not provided in the given passages."
+  },
+  {
+    "question": "Can the helpdesk reset passwords for contractors?",
+    "style": "situational",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No information about whether the helpdesk can reset passwords for contractors."
+  },
+  {
+    "question": "What is the policy for VPN usage in the EU region?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "The passages do not provide any EU\u2011specific VPN usage policy."
+  }
+]

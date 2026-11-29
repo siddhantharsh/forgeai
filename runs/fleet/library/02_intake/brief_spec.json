@@ -1,0 +1,38 @@
+{
+  "purpose": "Explain borrowing rules, loan periods, renewals and fines, and manage renewals and overdue notifications for library members.",
+  "audience": "Students and staff of Northgate University Library",
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "phrase": "explain borrowing rules",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-2",
+      "phrase": "explain loan periods",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-3",
+      "phrase": "explain renewals",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-4",
+      "phrase": "explain fines",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-5",
+      "phrase": "renew books on member's account",
+      "kind": "action"
+    },
+    {
+      "id": "CAP-6",
+      "phrase": "tell which of their books are overdue",
+      "kind": "personal_data"
+    }
+  ],
+  "tone": "",
+  "out_of_scope": []
+}

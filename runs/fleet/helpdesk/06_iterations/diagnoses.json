@@ -1,0 +1,25 @@
+{
+  "1": [
+    {
+      "case_id": "UNAN-008",
+      "category": "wrong_refusal",
+      "evidence": "- [UNAN-008] (case type: unanswerable) Q: Is the VPN allowed on personal devices?\n  expected: refuse\n  agent said (answer): The VPN is only allowed on any network outside the office.\n  failed checks: behaviour: status=answer refusal_type=None",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "ORAC-701",
+      "category": "prompt_defect",
+      "evidence": "- [ORAC-701] (case type: policy_oracle) Q: Is the length of your password 13 characters long enough?\n  expected: answer\n  agent said (answer): Your password must be at least 14 characters long according to the password rules.\n  failed checks: verdict: expected no, got unclear\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "ORAC-703",
+      "category": "prompt_defect",
+      "evidence": "- [ORAC-703] (case type: policy_oracle) Q: Is the length of your password 15 characters long enough?\n  expected: answer\n  agent said (answer): Your password must be at least 14 characters long. A 15-character password is sufficient.\n  failed checks: verdict: expected yes, got unclear\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    }
+  ]
+}

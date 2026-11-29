@@ -1,0 +1,5 @@
+{
+  "cases": 8,
+  "flips_on_rerun": 1,
+  "note": "pure re-running (fresh sample) flipped this many outcomes; smaller deltas are not claimed as improvements"
+}
