@@ -20,6 +20,11 @@ roles:
   builder:
     - local:qwen2.5-3b-instruct
     - groq:openai/gpt-oss-20b|reasoning_effort=low
+  # few, high-stakes calls (reading the brief, writing the document-blind user questions): a larger free open model,
+  # because everything downstream inherits their mistakes
+  planner:
+    - groq:openai/gpt-oss-20b|reasoning_effort=low
+    - local:qwen2.5-3b-instruct
   # critic / optimizer: a third family (neither the agent's nor the judge's), so patches can't learn the judge's tastes
   critic:
     - groq:openai/gpt-oss-20b|reasoning_effort=low

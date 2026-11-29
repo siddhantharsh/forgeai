@@ -114,7 +114,7 @@ class Requirements(BaseModel):
 # ---------------------------------------------------------------- stages
 def parse_brief(brief: str, gw: Gateway) -> BriefSpec:
     sys, user = P("intake/parse_brief", brief=brief)
-    spec = gw.json("builder", sys, user, BriefSpec, stage="intake")
+    spec = gw.json("planner", sys, user, BriefSpec, stage="intake")
     return normalise_capabilities(spec)
 
 
@@ -159,7 +159,7 @@ def normalise_capabilities(spec: BriefSpec, has_tables: bool | None = None) -> B
 def user_view_questions(spec: BriefSpec, gw: Gateway, n: int = 18) -> list[UserQ]:
     caps = "\n".join(f"- {c.id}: {c.phrase} ({c.kind})" for c in spec.capabilities)
     sys, user = P("intake/user_questions", purpose=spec.purpose, audience=spec.audience, capabilities=caps, n=n)
-    qs = gw.json("builder", sys, user, UserQs, stage="userview", temperature=0.7, max_tokens=2200).questions
+    qs = gw.json("planner", sys, user, UserQs, stage="userview", temperature=0.7, max_tokens=2200).questions
     valid = {c.id for c in spec.capabilities}
     seen, out = set(), []
     for q in qs:
