@@ -118,20 +118,10 @@ DATE_IN_Q = re.compile(r"\b(\d{4}-\d{2}-\d{2}|\d{1,2} (?:%s) \d{4})\b" % "|".joi
 DAYS_IN_Q = re.compile(r"\b(\d{1,4})[ -]?(?:calendar )?days?\b", re.I)
 
 
-def planned_calls(question: str, tools: list[str], tables: dict) -> list[tuple[str, dict]]:
-    """Calls code can decide on its own, so a small model doesn't have to remember to make them: an exact table
-    identifier named in the question, or a date plus a number of days."""
-    calls: list[tuple[str, dict]] = []
-    if "csv_lookup" in tools:
-        ids: set[str] = set()
-        for cols, rows in tables.values():
-            for i, col in enumerate(cols):
-                values = {str(r[i]).strip() for r in rows}
-                # identifier columns: all values distinct, contain a digit, and are long enough not to be a quantity
-                if len(values) == len(rows) and all(len(v) >= 4 and re.search(r"\d", v) and not re.fullmatch(r"-?\d+\.\d+", v) for v in values):
-                    ids |= values
-        found = [v for v in ids if re.search(rf"(?<![\w.-]){re.escape(v)}(?![\w-])", question, re.I)]
-        calls += [("csv_lookup", {"code": v}) for v in sorted(found, key=question.find)[:3]]
+def planned_calls(question: str, tools: list[str]) -> list[tuple[str, dict]]:
+    """Date arithmetic the question spells out (a date plus a number of days) is done by code, so a small model doesn't
+    have to remember to ask for it. Table lookups are deliberately not pre-run: handing the model a catalogue row up
+    front made it prefer that row over the price list the user asked about, and stop correcting wrong premises."""
     if "current_date" in tools:
         d, n = DATE_IN_Q.search(question), DAYS_IN_Q.search(question)
         if d and n:
@@ -139,8 +129,8 @@ def planned_calls(question: str, tools: list[str], tables: dict) -> list[tuple[s
             if not re.match(r"\d{4}-", raw):
                 day, month, year = raw.split()
                 raw = f"{year}-{MONTHS.index(month.lower()) + 1:02d}-{int(day):02d}"
-            calls.append(("current_date", {"op": "add_days", "date": raw, "days": int(n[1])}))
-    return calls
+            return [("current_date", {"op": "add_days", "date": raw, "days": int(n[1])})]
+    return []
 
 
 class Violation(BaseModel):
@@ -259,7 +249,7 @@ class Runner:
         tool_trace: list[dict] = []
         tool_text = ""
         if self.agent.runtime_guards and self.agent.tools:
-            for name, args in planned_calls(question, self.agent.tool_names, self.ctx.tables):
+            for name, args in planned_calls(question, self.agent.tool_names):
                 tool_trace.append({"name": name, "args": args, "output": run_tool(name, args, self.ctx, self.agent.tool_names)})
             if tool_trace:
                 done = [{"tool": t["name"], "args": t["args"], "result": t["output"]} for t in tool_trace]

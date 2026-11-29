@@ -120,7 +120,6 @@ def generate_agent(spec: BriefSpec, req: Requirements, corpus: Corpus, probed: l
         add("tools", "Use a tool when the answer needs an exact lookup, arithmetic or today's date; never do arithmetic in your head. "
                      "Cite tool results as tool:<name>.", "tools")
         if any(t.name == "csv_lookup" for t in tools):
-            add("tools", "To compare, rank or total many items, first set status tool and call csv_lookup: the passages show only some rows.", "tools")
             add("tools", "For a specific code or item use csv_lookup with {\"code\": ...}; for filters/sorting use one SELECT over the *_v views.", "tools")
     add("format", "Answer in 1-4 short sentences in plain language. Put each fact you rely on in `claims`.", "default")
     add("tone", (req.tone or "Clear, polite and concise.").rstrip(".") + ".", "brief")
