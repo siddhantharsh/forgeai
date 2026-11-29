@@ -34,6 +34,6 @@ roles:
   # judge + eval round-trip: a different model family from the agent, and one dependable family for the whole run
   # (a grader that changes mid-run would confound every before/after comparison)
   judge:
-    - groq:openai/gpt-oss-120b|reasoning_effort=low
     - groq:openai/gpt-oss-20b|reasoning_effort=low
+    - groq:openai/gpt-oss-120b|reasoning_effort=low   # same family; only if the small one's daily limit runs out
     - google:gemma-4-26b-a4b-it
