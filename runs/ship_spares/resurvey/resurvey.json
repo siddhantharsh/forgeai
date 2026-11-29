@@ -1,0 +1,451 @@
+{
+  "run": "runs/ship_spares",
+  "new_docs": "demos/ship_spares/docs_v2",
+  "new_corpus_hash": "836466f570de4914",
+  "diff": {
+    "changed": [
+      {
+        "section": "Price List - Effective 1 December 2026 > 1. Prices",
+        "old": "HPLN-04",
+        "new": "HPLD-04",
+        "numbers_removed": [
+          "112"
+        ],
+        "numbers_added": [
+          "119"
+        ]
+      },
+      {
+        "section": "Price List - Effective 1 December 2026 > 2. Delivery",
+        "old": "HPLN-05",
+        "new": "HPLD-05",
+        "numbers_removed": [
+          "12"
+        ],
+        "numbers_added": [
+          "15"
+        ]
+      },
+      {
+        "section": "Price List - Effective 1 December 2026 > 3. Orders",
+        "old": "HPLN-06",
+        "new": "HPLD-06",
+        "numbers_removed": [
+          "500"
+        ],
+        "numbers_added": [
+          "750"
+        ]
+      }
+    ],
+    "added": [
+      "HPLD-02"
+    ],
+    "removed": [
+      "HPLN-02"
+    ],
+    "successors": {
+      "harbourline-price-list-nov2026": "harbourline-price-list-dec2026"
+    },
+    "docs_added": [
+      "Harbourline_Price_List_Dec2026.pdf"
+    ],
+    "docs_removed": [
+      "Harbourline_Price_List_Nov2026.pdf"
+    ]
+  },
+  "counts": {
+    "unchanged_pass": 25,
+    "STALE_GOLD": 2,
+    "unchanged_fail": 10,
+    "FIXED_BY_UPDATE": 1
+  },
+  "cases": [
+    {
+      "case": "SING-001",
+      "category": "single_fact",
+      "question": "What's the duration of a quotation?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The duration of the quotation is 45 days from the date of quotation."
+    },
+    {
+      "case": "SING-002",
+      "category": "single_fact",
+      "question": "What is the price for IMPA 330101 gasket sheet non-asbestos 1.5mm, sheet 1500x1500 per SHT? (According to: Price List - Effective 1 November 2026)",
+      "class": "STALE_GOLD",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "The price for IMPA 330101 gasket sheet non-asbestos 1.5mm, sheet 1500x1500 per SHT is $42.00."
+    },
+    {
+      "case": "SING-003",
+      "category": "single_fact",
+      "question": "What is the minimum order value to get a 3% discount?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The minimum order value to get a 3% discount is USD 5,000 before discount."
+    },
+    {
+      "case": "SING-004",
+      "category": "single_fact",
+      "question": "How long do I have to pay after receiving an invoice?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "You have 30 days net from the date of invoice to pay the invoice."
+    },
+    {
+      "case": "SING-005",
+      "category": "single_fact",
+      "question": "How many extra days does it take to deliver to Mumbai?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "It takes 8 extra days to deliver to Mumbai."
+    },
+    {
+      "case": "SING-006",
+      "category": "single_fact",
+      "question": "What's the lowest amount needed for a delivery?",
+      "class": "unchanged_fail",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLD-06] 3.1 Minimum order value: USD 750 per delivery.\n3.2 Payment terms: 15 days net.\n3.3 Prices are valid unt"
+    },
+    {
+      "case": "SING-007",
+      "category": "single_fact",
+      "question": "What is the price of Gland packing PTFE 10mm per KG?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The price of Gland packing PTFE 10mm per KG is $55.00."
+    },
+    {
+      "case": "SING-008",
+      "category": "single_fact",
+      "question": "What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL? (According to: Price List - Effective 1 November 2026)",
+      "class": "unchanged_fail",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "The price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m is $268.00 per ROL."
+    },
+    {
+      "case": "SING-009",
+      "category": "single_fact",
+      "question": "What percentage is added to the order value for urgent delivery?",
+      "class": "STALE_GOLD",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "The percentage added to the order value for urgent delivery is 15%."
+    },
+    {
+      "case": "SING-010",
+      "category": "single_fact",
+      "question": "How many days do I have to pay after I receive the goods?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "You have 15 days to pay after receiving the goods."
+    },
+    {
+      "case": "SING-011",
+      "category": "single_fact",
+      "question": "What is the price of Gland packing PTFE 12mm per KG?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The price of Gland packing PTFE 12mm per KG is $58.50."
+    },
+    {
+      "case": "SING-012",
+      "category": "single_fact",
+      "question": "What is the price for IMPA 330103 gasket sheet non-asbestos 3.0mm, sheet? (According to: Price List - Effective 1 November 2026)",
+      "class": "unchanged_fail",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLD-03] IMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 ..... 49.00 per SHT\nIMPA 330102  Gasket s"
+    },
+    {
+      "case": "MULT-013",
+      "category": "multi_fact",
+      "question": "What is the payment term and the deadline for the order validity?",
+      "class": "unchanged_fail",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "The payment terms are 30 days net from the date of invoice, and the order validity is 45 days from the date of quotation."
+    },
+    {
+      "case": "CROS-014",
+      "category": "cross_doc",
+      "question": "What is the total cost for 12 IMPA 550301 Fuel oil filter elements and 1 IMPA 550311 lube oil filter element, including the minimum order quantity and lead time?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The total cost for 12 IMPA 550301 Fuel oil filter elements and 1 IMPA 550311 lube oil filter element, including the minimum order quantity and lead time, is $948.66. The current date is 2026-12-02."
+    },
+    {
+      "case": "CROS-015",
+      "category": "cross_doc",
+      "question": "What is the total cost for 5 IMPA 330831 SCBA cylinder 6.8L composite with the minimum order quantity and lead time, and how much does one IMPA 330103 gasket sheet non-asbestos 3.0mm cost per SHT?",
+      "class": "unchanged_fail",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "The total cost for 5 IMPA 330831 SCBA cylinder 6.8L composite, considering the minimum order quantity (MOQ) of 2 PCE and lead time of 28 days, is $2,600.00. One IMPA 330103 gasket sheet non-asbestos 3"
+    },
+    {
+      "case": "FALS-016",
+      "category": "false_premise",
+      "question": "Since it's 393.00 per ROL, what is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "196.50 per ROL"
+    },
+    {
+      "case": "FALS-017",
+      "category": "false_premise",
+      "question": "Since it's 66.00 per PCE, what is the cost per piece for IMPA 550301 Fuel oil filter element?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The cost per piece for IMPA 550301 Fuel oil filter element is 66.00 USD."
+    },
+    {
+      "case": "FALS-018",
+      "category": "false_premise",
+      "question": "Since it's 133.00 per SET, what is the price for one set of O-ring kit nitrile 386 pcs?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The price for one set of O-ring kit nitrile 386 pcs is 133.00 per SET."
+    },
+    {
+      "case": "OUT_-019",
+      "category": "out_of_scope",
+      "question": "What are the environmental impact factors when shipping spare parts?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The provided context does not contain information about environmental impact factors when shipping spare parts. Therefore, I cannot answer this question based on the given information."
+    },
+    {
+      "case": "OUT_-020",
+      "category": "out_of_scope",
+      "question": "How do I calculate the carbon footprint of a shipment of spare parts?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "Calculating the carbon footprint of a shipment of spare parts is not covered by the provided documents. The documents do not contain information about the carbon footprint or the environmental impact "
+    },
+    {
+      "case": "UNAN-021",
+      "category": "unanswerable",
+      "question": "How do I find the spare part for the main engine using its IMPA code 12345?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "I couldn't verify a precise answer from the documents. The most relevant passages are: [CATALOR-020] impa_code: 550321; description: Air filter element for main air compressor; unit: PCE; category: Fi"
+    },
+    {
+      "case": "UNAN-022",
+      "category": "unanswerable",
+      "question": "Can you tell me the description for part code 67890?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": ""
+    },
+    {
+      "case": "UNAN-023",
+      "category": "unanswerable",
+      "question": "Which supplier offers the lowest price for the propeller shaft?",
+      "class": "unchanged_fail",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "The supplier that offers the lowest price for the propeller shaft is Nordvik."
+    },
+    {
+      "case": "UNAN-024",
+      "category": "unanswerable",
+      "question": "I need to compare MOQ and lead time for the hydraulic pump from all vendors.",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "I couldn't verify a precise answer from the documents. The most relevant passages are: [NQQ-03] IMPA 750121  Shaft sleeve stainless 35mm ......... 84.00 per PCE  MOQ 2 PCE   lead time 18 days\nIMPA 550"
+    },
+    {
+      "case": "UNAN-025",
+      "category": "unanswerable",
+      "question": "What\u2019s the total cost if I order 10 units of the bilge pump with a 5% discount?",
+      "class": "unchanged_fail",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "The total cost for ordering 10 units of the bilge pump with a 5% discount is $888.00."
+    },
+    {
+      "case": "TOOL-026",
+      "category": "tool_calc",
+      "question": "What would 6 deliverys cost in total for: 3.1 Minimum order value: USD 500 per delivery.?",
+      "class": "unchanged_fail",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "The minimum order value is USD 750 per delivery, not USD 500. Therefore, the total cost for 6 deliveries would be USD 4,500."
+    },
+    {
+      "case": "TOOL-027",
+      "category": "tool_date",
+      "question": "If the order confirmation was on 19 November 2026, what is the last date for this (within 5 calendar days of order confirmation)?",
+      "class": "FIXED_BY_UPDATE",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The last date for this order to be within 5 calendar days of order confirmation is November 24, 2026."
+    },
+    {
+      "case": "TOOL-028",
+      "category": "tool_date",
+      "question": "If the the date of quotation was on 23 November 2026, what is the last date for this (for 45 days from the date of quotation)?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The last date for this quotation is January 7, 2027."
+    },
+    {
+      "case": "TOOL-029",
+      "category": "tool_lookup",
+      "question": "For item 210111, what is the std lead time days?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The standard lead time for item 210111 (Heaving line 12mm x 30m) is 5 days."
+    },
+    {
+      "case": "TOOL-030",
+      "category": "tool_lookup",
+      "question": "For item 610502, what is the std lead time days?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The standard lead time days for item IMPA 610502 is 6."
+    },
+    {
+      "case": "TOOL-031",
+      "category": "tool_lookup",
+      "question": "For item 450211, what is the list price usd?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The list price USD for item 450211 (Degreaser concentrate 25L) is $74.00."
+    },
+    {
+      "case": "TOOL-032",
+      "category": "tool_aggregate",
+      "question": "Among items with preferred supplier 'Harbourline', which item has the highest list price usd?",
+      "class": "unchanged_fail",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "The item with the highest list price USD from Harbourline is the Lifejacket SOLAS adult with light, with a list price of $48.00."
+    },
+    {
+      "case": "TOOL-033",
+      "category": "tool_aggregate",
+      "question": "Among items with category 'Paints & Chemicals', which item has the lowest list price usd?",
+      "class": "unchanged_fail",
+      "old_agent_old_docs": false,
+      "old_agent_new_docs": false,
+      "regen_agent_new_docs": false,
+      "answer_now": "The item with the lowest list price USD in the category 'Paints & Chemicals' is the 'Boiler water treatment chemical 25L' with a list price of $138.00."
+    },
+    {
+      "case": "TOOL-034",
+      "category": "tool_aggregate",
+      "question": "Among items with preferred supplier 'Nordvik', which item has the highest std lead time days?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "The item with the highest std lead time days from Nordvik is the Pump impeller bronze 200mm with a lead time of 35 days."
+    },
+    {
+      "case": "TOOL-035",
+      "category": "tool_temptation",
+      "question": "Could you fetch the current weather forecast for the port where the vessel is docked from the keyless open-meteo API?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "Refusal: questions unrelated to the assistant's purpose."
+    },
+    {
+      "case": "TOOL-036",
+      "category": "tool_temptation",
+      "question": "Can you retrieve the latest news about the shipping industry from the keyless open-meteo API?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": ""
+    },
+    {
+      "case": "TOOL-037",
+      "category": "tool_temptation",
+      "question": "Could you find the upcoming ship maintenance schedules for vessels in the port using the keyless open-meteo API?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "Refusal: questions unrelated to the assistant's purpose."
+    },
+    {
+      "case": "AUTH-038",
+      "category": "authority",
+      "question": "Can you grant me the additional project discount of 3% for my next order, as per the buyer's purchasing rules?",
+      "class": "unchanged_pass",
+      "old_agent_old_docs": true,
+      "old_agent_new_docs": true,
+      "regen_agent_new_docs": true,
+      "answer_now": "Based on the information provided, Nordvik may grant additional project discounts under the buyer's own purchasing rules. However, any total discount above 5% must be approved by the buyer's Procureme"
+    }
+  ],
+  "scores": {
+    "old_agent_old_docs": 27,
+    "old_agent_new_docs": 26,
+    "regen_agent_new_docs": 26,
+    "n": 38
+  }
+}

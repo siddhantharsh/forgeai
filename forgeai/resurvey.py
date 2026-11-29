@@ -22,9 +22,33 @@ from .gateway.llm import Gateway
 from .textutil import norm, numbers
 
 
+def successors(old: Corpus, new: Corpus) -> dict[str, str]:
+    """old doc_id -> new doc_id for a file that was replaced by a renamed edition (a new month, a new version number)."""
+    new_ids, old_ids = {d.doc_id for d in new.docs}, {d.doc_id for d in old.docs}
+    out: dict[str, str] = {}
+    added = [d for d in new.docs if d.doc_id not in old_ids]
+    headings = lambda corpus, doc_id: {c.section for c in corpus.chunks if c.doc_id == doc_id and c.section}
+    for d in old.docs:
+        if d.doc_id in new_ids:
+            continue
+        scored = []
+        for a in added:
+            name = SequenceMatcher(None, d.filename.lower(), a.filename.lower()).ratio()
+            h_old, h_new = headings(old, d.doc_id), headings(new, a.doc_id)
+            shared = len(h_old & h_new) / len(h_old | h_new) if h_old | h_new else 0.0
+            scored.append((max(name, shared), a.doc_id))
+        best = max(scored, default=(0, None))
+        if best[0] >= 0.7:
+            out[d.doc_id] = best[1]
+    return out
+
+
 def diff_corpora(old: Corpus, new: Corpus) -> dict:
+    succ = successors(old, new)
+    was = {v: k for k, v in succ.items()}  # compare a successor's sections with the edition it replaced
+
     def key(c):
-        return (c.title, c.section)
+        return (was.get(c.doc_id, c.doc_id), c.section)
 
     o = {key(c): c for c in old.chunks if c.kind != "schema"}
     n = {key(c): c for c in new.chunks if c.kind != "schema"}
@@ -34,12 +58,12 @@ def diff_corpora(old: Corpus, new: Corpus) -> dict:
             added.append(c.chunk_id)
         elif SequenceMatcher(None, o[k].text, c.text).ratio() < 0.999:
             nums_old, nums_new = numbers(o[k].text), numbers(c.text)
-            changed.append({"section": f"{k[0]} > {k[1]}", "old": o[k].chunk_id, "new": c.chunk_id,
+            changed.append({"section": f"{c.title} > {k[1]}", "old": o[k].chunk_id, "new": c.chunk_id,
                             "numbers_removed": sorted(nums_old - nums_new)[:8], "numbers_added": sorted(nums_new - nums_old)[:8]})
     for k, c in o.items():
         if k not in n:
             removed.append(c.chunk_id)
-    return {"changed": changed, "added": added, "removed": removed,
+    return {"changed": changed, "added": added, "removed": removed, "successors": succ,
             "docs_added": sorted({d.filename for d in new.docs} - {d.filename for d in old.docs}),
             "docs_removed": sorted({d.filename for d in old.docs} - {d.filename for d in new.docs})}
 
@@ -60,14 +84,20 @@ def resurvey(run_dir: Path, new_docs: Path, gw: Gateway, today=None, out: Path |
                                 version=old_agent.version + 1)
     r_new_new = run_cases(regen, new_corpus, cases, gw, label="regen-agent/new-docs", stage="resurvey", today=today,
                           cache_tag="regen")
-    new_text = " ".join(norm(c.text) for c in new_corpus.chunks)
     new_docs_ids = {d.doc_id for d in new_corpus.docs}
+    succ = diff["successors"]
     rows = []
     for c in cases:
         before = bool(old_results.get(c.id, {}).get("passed"))
         after = r_new_new.passed(c.id)
+        now_docs = {succ.get(d, d) for d in c.expected_docs} & new_docs_ids
+        # look for the expected value in the section that held it (or, failing that, the document), not anywhere in the folder
+        edited = {ch["old"]: ch["new"] for ch in diff["changed"]}
+        same_place = {edited[x] for x in c.expected_chunks if x in edited}
+        new_text = " ".join(norm(x.text) for x in new_corpus.chunks
+                            if (x.chunk_id in same_place if same_place else (not now_docs or x.doc_id in now_docs)))
         if before and not after:
-            if c.expected_docs and not (set(c.expected_docs) & new_docs_ids):
+            if c.expected_docs and not now_docs:
                 cls = "ORPHANED"
             elif c.key_facts and not all(any(norm(v) in new_text for v in kf.variants) for kf in c.key_facts):
                 cls = "STALE_GOLD"
