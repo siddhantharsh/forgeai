@@ -125,6 +125,9 @@ def build(brief_path: Path, docs: Path, out: Path, *, unattended: bool = False, 
           stop_after: str | None = None, human_checkpoint: bool = False, budget_tokens: int | None = None,
           budget_minutes: float | None = None) -> dict:
     gw = gw or gateway()
+    project = Path(__file__).resolve().parents[1]
+    if Path.cwd().resolve() == project and Path(docs).resolve().is_relative_to(project):
+        docs = Path(docs).resolve().relative_to(project)  # portable: no machine-specific paths in the artifacts
     run = Run(out, resume)
     brief = brief_path.read_text().strip()
     run.write("brief.md", brief)

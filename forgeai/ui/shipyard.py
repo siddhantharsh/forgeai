@@ -108,8 +108,8 @@ def chat_fn(message, history, run):
 _BUILDS: dict[str, dict] = {}
 
 
-def start_build(brief, files, profile, groq, openrouter, google):
-    for k, v in (("GROQ_API_KEY", groq), ("OPENROUTER_API_KEY", openrouter), ("GOOGLE_API_KEY", google)):
+def start_build(brief, files, profile, groq, google):
+    for k, v in (("GROQ_API_KEY", groq), ("GOOGLE_API_KEY", google)):
         if v and v.strip():
             os.environ[k] = v.strip()
     if not brief or not files:
@@ -199,13 +199,12 @@ def app():
                 profile = gr.Radio(["quick", "standard"], value="quick", label="Profile")
             with gr.Accordion("Model API keys (optional if the server already has them)", open=False):
                 groq = gr.Textbox(type="password", label="GROQ_API_KEY")
-                orr = gr.Textbox(type="password", label="OPENROUTER_API_KEY")
                 goo = gr.Textbox(type="password", label="GOOGLE_API_KEY")
             go = gr.Button("Build agent", variant="primary")
             status = gr.Markdown()
             out_dir = gr.State("")
             log = gr.Code(language=None, label="Live build log")
-            go.click(start_build, [brief, files, profile, groq, orr, goo], [status, out_dir])
+            go.click(start_build, [brief, files, profile, groq, goo], [status, out_dir])
             timer = gr.Timer(3.0)
             timer.tick(poll_build, out_dir, [log, run_dd])
     return demo

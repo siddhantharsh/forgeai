@@ -104,7 +104,7 @@ contract:
   require_citations: true
   refuse_own_record: false
 superseded: {}
-corpus_path: /home/sid/Projects/OceanAI/forgeai/fleet/labsafety/docs
+corpus_path: fleet/labsafety/docs
 corpus_hash: db45e496fe6cba40
 model_role: agent
 runtime_guards: true

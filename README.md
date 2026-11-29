@@ -208,29 +208,21 @@ certificate. The local server returns grammar-constrained JSON, so the small mod
 Qwen2.5-3B is released under the Qwen research licence; swap it in `forgeai/models.yaml` before any commercial use. Any
 OpenAI-compatible endpoint works. `forge ping` shows what is reachable.
 
-## Related work, and what is new here
+## Related work
 
-Pieces of this exist separately. ForgeAI's contribution is wiring them into one factory where each measurement must
-beat a control before it can drive a decision.
+Ideas this builds on, and how they are used here.
 
-- **Counterfactual documents.** Swapping facts to test whether a reader follows its context is established
-  (ClashEval; *When Knowledge Changes*). New here: the swaps target facts the agent model already answers correctly
-  **closed-book** (where leaks hide, and which that work filters out), every occurrence is replaced, and the swap is run at two levels (in the index and after retrieval) to
-  *locate* a leak in retrieval or in the reader, and its result gates whether a prompt patch is accepted.
-- **Behavioural test pairs.** Minimum-pair tests come from CheckList. New here: the pairs are extracted automatically
-  from threshold clauses in the user's own documents, scored on whether the *relation* between verdicts holds, and
-  backed by gold verdicts computed in code (Policy-as-Oracle).
-- **Mutation testing of evals.** Mutating the system under test to grade a test suite is classic; muteval applies it to
-  LLM evals, including repairing the eval for each surviving mutant. New here: the saboteurs mutate whole *agent
-  definitions* inside an unattended builder, one fleet grades the evals, the judge and the diagnoser together, and a
-  separate known-good arm (Thymus) measures false alarms.
-- **Placebo-controlled fixes.** PoPE showed in an offline study that a content-stripped placebo patch can beat the
-  real fix, and Pair-ID uses sham controls for offline diagnosis. Reflective optimisers such as GEPA propose prompt
-  edits without such a control. New here: the sham is a runtime policy, so every edit has to beat a length- and
-  position-matched **sham patch** under an exact sign test before it ships, and the critic must forecast which cases
-  its edit will fix (scored with Brier against the base rate).
-- **Grounding checks.** MiniCheck-style claim verification motivates the deterministic number-in-evidence and
-  citation guards; ForgeAI runs them at answer time, not only as an eval.
+- **Counterfactual documents** (ClashEval; *When Knowledge Changes*). Swapped facts check whether the agent follows its
+  context. The swaps aim first at facts the model already answers closed-book, replace every occurrence, are applied both
+  in the index and after retrieval, and feed the rule that accepts or rejects a fix.
+- **Behavioural test pairs** (CheckList). Pairs are taken from threshold clauses in your own documents and scored on
+  whether the two verdicts relate correctly; threshold answers are computed in code.
+- **Mutation testing of evals** (including muteval). Deliberately broken copies of the agent check that the tests and the
+  judge notice; known-good answers check that they do not raise false alarms.
+- **Placebo-controlled fixes** (PoPE; Pair-ID; reflective optimisers such as GEPA). Each prompt edit must beat a
+  meaningless edit of the same length and position under an exact sign test.
+- **Claim-level grounding checks** (MiniCheck). Citations and numbers are checked while the agent answers, not only in
+  evaluation.
 
 ## Setup
 

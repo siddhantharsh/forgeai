@@ -1,4 +1,4 @@
-[     0s] ForgeAI build · profile=fleet · unattended=True · docs=/home/sid/Projects/OceanAI/forgeai/fleet/clinic/docs
+[     0s] ForgeAI build · profile=fleet · unattended=True · docs=fleet/clinic/docs
 [     0s] ingest: 2 docs, 9 chunks, pages {'ok': 2}, 0 hygiene findings
 [     0s] ledger: 11 facts (11 quote-verified)
 [     1s] intake: 5 capabilities requested; doc-blind user questions: 14 (5 covered / 1 partial / 8 missing)

@@ -46,6 +46,8 @@ scripts/serve_local.sh --parallel 2</pre>
     <section id="run"><h2>First build</h2>
 <pre>forge ping                      # which models answer
 forge build --brief demos/hr_shore/brief.md --docs demos/hr_shore/docs
+forge build --brief brief.md --docs ./docs --unattended --profile light \
+      --provider cerebras --model qwen-3.8-27b --grader qwen-3.8-27b   # hosted, a few minutes
 forge chat runs/&lt;run&gt;/agent.yaml
 forge ui                        # this site, on http://127.0.0.1:7860</pre>
     </section>
@@ -53,7 +55,7 @@ forge ui                        # this site, on http://127.0.0.1:7860</pre>
     <section id="commands"><h2>Commands</h2>
       <table><tr><th>forge ping</th><td>check which models are reachable</td></tr>
       <tr><th>forge ingest</th><td>audit a document folder</td></tr>
-      <tr><th>forge build</th><td>build, test and certify. <code>--profile quick|standard</code>, <code>--unattended</code>, <code>--checkpoint</code>, <code>--budget-tokens</code></td></tr>
+      <tr><th>forge build</th><td>build, test and certify. <code>--profile quick|standard</code>, <code>--unattended</code>, <code>--checkpoint</code>, <code>--budget-tokens</code>, <code>--budget-minutes</code>, <code>--provider</code> with <code>--model</code> and <code>--grader</code></td></tr>
       <tr><th>forge chat</th><td>talk to any agent definition</td></tr>
       <tr><th>forge verify</th><td>is a certificate still valid for these documents and models</td></tr>
       <tr><th>forge resurvey</th><td>documents changed: re-run the old tests and classify what broke</td></tr>

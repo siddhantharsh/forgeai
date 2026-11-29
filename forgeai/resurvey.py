@@ -1,5 +1,5 @@
-"""Regression mode (stretch): documents changed -> re-run the old eval set against the regenerated agent and classify
-every break. Expressed as certificate expiry: the old certificate is SURVEY-DUE until the resurvey runs.
+"""Regression mode: after a document update, score the earlier tests again and sort what stopped passing.
+It is expressed as certificate expiry: the old certificate is SURVEY-DUE until this has run.
 
 Three-way scoring: (old agent, old docs) from the original run, (old agent, new docs), (regenerated agent, new docs).
 Each case that passed before and fails now is classified:

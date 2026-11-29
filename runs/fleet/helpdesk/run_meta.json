@@ -1,5 +1,5 @@
 {
-  "docs": "/home/sid/Projects/OceanAI/forgeai/fleet/helpdesk/docs",
+  "docs": "fleet/helpdesk/docs",
   "profile": "fleet",
   "today": "2026-11-28",
   "total_tokens": 310633

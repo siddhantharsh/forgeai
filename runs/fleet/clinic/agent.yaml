@@ -112,7 +112,7 @@ contract:
   require_citations: true
   refuse_own_record: false
 superseded: {}
-corpus_path: /home/sid/Projects/OceanAI/forgeai/fleet/clinic/docs
+corpus_path: fleet/clinic/docs
 corpus_hash: e23e5738fb40d4e2
 model_role: agent
 runtime_guards: true

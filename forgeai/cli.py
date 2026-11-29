@@ -145,7 +145,7 @@ def verify(run_dir: Path):
 @app.command()
 def resurvey(run_dir: Path, docs: Path = typer.Option(..., help="the changed document folder"),
              today: str = typer.Option(None, help="pin today's date YYYY-MM-DD")):
-    """Regression mode: documents changed -> re-run the old eval set against the regenerated agent and classify breaks."""
+    """Regression mode: after a document update, score the earlier tests again and sort what stopped passing."""
     import datetime as dt
     from .gateway.llm import gateway
     from .resurvey import resurvey as do_resurvey
