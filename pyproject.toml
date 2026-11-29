@@ -24,7 +24,7 @@ dependencies = [
 
 [project.optional-dependencies]
 verifier = ["transformers>=4.44", "torch>=2.3", "sentencepiece>=0.2"]
-ui = ["gradio>=4.44"]
+ui = ["gradio>=4.44", "fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9", "markdown-it-py>=3.0"]
 dev = ["pytest>=8.2"]
 
 [project.scripts]

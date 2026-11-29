@@ -1,0 +1,46 @@
+<section class="hero">
+  <canvas id="ascii" aria-hidden="true"></canvas>
+  <a class="note" href="/install">Runs on your laptop with a small local model →</a>
+  <div class="slot" role="img" aria-label="ForgeAI"></div>
+  <h1>A paragraph and a folder in. A tested agent out.</h1>
+  <p>ForgeAI interviews you, builds an assistant that answers from your documents, writes its own tests,
+     tries to break it, and hands it over with a certificate that says what held and what did not.</p>
+  <div class="actions">
+    <a class="btn primary" href="/install">Get started</a>
+    <a class="btn" href="#watch">Watch it work</a>
+    <a class="btn" href="/chat">Talk to an agent</a>
+  </div>
+</section>
+
+<section class="band" id="watch"><div class="wrap">
+  <h2>Watch it work</h2>
+  <p class="lead">A walk through the results, the chat and a build.</p>
+  <div class="video" id="demo">demo video appears here (forgeai/web/static/media/demo.mp4)</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>How a build goes</h2>
+  <div class="grid">
+    <div class="card"><span class="n">01</span><h3>Interview</h3><p>Reads the brief and the documents, asks at most five questions, and flags anything the documents cannot support.</p></div>
+    <div class="card"><span class="n">02</span><h3>Build</h3><p>Writes the prompt, sets retrieval, attaches only the tools the brief needs and fixes the output contract.</p></div>
+    <div class="card"><span class="n">03</span><h3>Test</h3><p>Generates test cases from the documents, judges every answer and runs controlled trials on the results.</p></div>
+    <div class="card"><span class="n">04</span><h3>Fix and certify</h3><p>Tries small targeted fixes, keeps the ones that beat a placebo, and writes the certificate and report.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>From the terminal</h2>
+  <div class="terminal">
+    <div class="bar"><span>forge</span><span>bash</span></div>
+<pre><span class="dim">$</span> forge build --brief brief.md --docs ./docs     <span class="dim"># interview, build, test, certify</span>
+<span class="dim">$</span> forge chat runs/my_run/agent.yaml             <span class="dim"># talk to the agent</span>
+<span class="dim">$</span> forge resurvey runs/my_run --docs ./docs_v2   <span class="dim"># documents changed: what broke</span>
+<span class="dim">$</span> forge ui                                      <span class="dim"># this site</span></pre>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Demo runs</h2>
+  <p class="lead">Built unattended on a laptop. Open one to read its certificate. The samples are small, so read the ranges too.</p>
+  <div class="grid three" id="strip"></div>
+</div></section>

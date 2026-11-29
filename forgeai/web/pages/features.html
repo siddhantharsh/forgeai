@@ -1,0 +1,43 @@
+<div class="wrap">
+  <h1>Features</h1>
+  <p class="lead">What happens between your brief and the finished agent.</p>
+</div>
+<section class="band alt"><div class="wrap">
+  <h2>Building the agent</h2>
+  <div class="grid">
+    <div class="card"><h3>Document audit</h3><p>PDF, DOCX, Markdown, text, HTML, CSV and XLSX. OCR for scanned pages, quarantine for injected instructions and draft blocks, version clashes detected.</p></div>
+    <div class="card"><h3>Intake interview</h3><p>At most five questions, taken from the gaps between the brief and the documents, each with a default.</p></div>
+    <div class="card"><h3>Groundability guard</h3><p>Requests the documents cannot support become refusal rules with a hand-off, and refusal tests.</p></div>
+    <div class="card"><h3>Agent definition</h3><p>A declarative file: sectioned prompt, retrieval settings, tools and output contract.</p></div>
+    <div class="card"><h3>Tool registry</h3><p>CSV lookup, calculator, current date and weather. A tool is attached only when the brief needs it.</p></div>
+    <div class="card"><h3>Runtime guards</h3><p>Citations must point to retrieved passages, numbers must appear in the evidence, and the agent never confirms an approval.</p></div>
+    <div class="card"><h3>Prompt tournament</h3><p>Alternative prompt styles compete on the test set against a placebo contestant.</p></div>
+    <div class="card"><h3>Human checkpoint</h3><p>Optionally pause to approve or edit the requirements before anything is generated.</p></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Testing it</h2>
+  <div class="grid">
+    <div class="card"><h3>Generated tests</h3><p>Answerable, multi-document, false premise, ambiguous, unanswerable, superseded, wrong audience, injection, authority and tool cases, split into dev and sealed sets.</p></div>
+    <div class="card"><h3>Judge</h3><p>Code checks first. A model from a different family decides only what code cannot.</p></div>
+    <div class="card"><h3>Leak Trap</h3><p>Facts are swapped in a hidden copy of the documents. A grounded agent reports the swapped value.</p></div>
+    <div class="card"><h3>Ghost Documents</h3><p>The answering document is removed. The agent should refuse, not recite from memory.</p></div>
+    <div class="card"><h3>Mirror Questions</h3><p>Question pairs on both sides of a threshold in your documents. The verdicts should differ.</p></div>
+    <div class="card"><h3>Saboteur fleet</h3><p>Deliberately broken agents check that the tests and judge would notice.</p></div>
+    <div class="card"><h3>Open water</h3><p>A hostile examiner attacks the agent. A failure counts only with a quoted exhibit.</p></div>
+    <div class="card"><h3>Sister ship</h3><p>A plain build of the same documents is measured beside yours, for comparison.</p></div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2>Fixing and reporting</h2>
+  <div class="grid">
+    <div class="card"><h3>Diagnosis</h3><p>Failures are re-run with only the right passage, or without a suspect one, to find the cause.</p></div>
+    <div class="card"><h3>Placebo-controlled fixes</h3><p>Up to three rounds. A fix must beat a same-length, same-position meaningless edit.</p></div>
+    <div class="card"><h3>Certificate</h3><p>Each claim lists its evidence and the reasons it could still be false. It expires when documents change.</p></div>
+    <div class="card"><h3>Regression mode</h3><p>Re-runs old tests on new documents and separates outdated tests from real breakage.</p></div>
+    <div class="card"><h3>Budget</h3><p>Token and latency metering per stage, with early stopping.</p></div>
+    <div class="card"><h3>Manual baseline</h3><p>Score a hand-written agent on the same tests.</p></div>
+    <div class="card"><h3>Brief fleet</h3><p>Builds agents for six unrelated domains and checks the factory behaves.</p></div>
+    <div class="card"><h3>Local first</h3><p>A small model on your GPU does most of the work. Your own API keys work too.</p></div>
+  </div>
+</div></section>

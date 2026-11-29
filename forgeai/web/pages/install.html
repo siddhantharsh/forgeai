@@ -1,0 +1,69 @@
+<div class="wrap doc">
+  <aside>
+    <a href="#need">What you need</a><a href="#install">Install</a><a href="#local">Local model</a><a href="#keys">Your own API keys</a>
+    <a href="#run">First build</a><a href="#commands">Commands</a><a href="#trouble">Troubleshooting</a>
+  </aside>
+  <div>
+    <h1>Installation guide</h1>
+    <p class="lead">Two ways to power ForgeAI: a small model on your own machine (recommended), or your own API keys.</p>
+
+    <section id="need"><h2>What you need</h2>
+      <table><tr><th>Python</th><td>3.11 or 3.12, with <code>uv</code></td></tr>
+      <tr><th>For the local model</th><td>about 2 GB of disk; a GPU with 4 GB of memory is enough; 8 GB of RAM</td></tr>
+      <tr><th>For scanned PDFs</th><td><code>pdftoppm</code> (poppler) and <code>tesseract</code></td></tr></table>
+    </section>
+
+    <section id="install"><h2>Install</h2>
+<pre>cd forgeai
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -e ".[dev,ui]"
+cp .env.example .env</pre>
+      <p>Put your keys in <code>.env</code>. Both providers have free tiers, used for the small grading and planning jobs.</p>
+<pre>GROQ_API_KEY=...       # planner and judge
+GOOGLE_API_KEY=...     # critic</pre>
+    </section>
+
+    <section id="local"><h2>Local model (recommended)</h2>
+      <p>1. Download a llama.cpp build from <a href="https://github.com/ggml-org/llama.cpp/releases">its releases page</a>. On Linux take <code>ubuntu-vulkan-x64</code>.</p>
+      <p>2. Download <code>Qwen2.5-3B-Instruct-Q4_K_M.gguf</code> from <a href="https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF">Hugging Face</a>. Check its licence before commercial use.</p>
+      <p>3. Start it in its own terminal and leave it running:</p>
+<pre>LLAMA_BIN=/path/to/llama-server \
+MODEL=/path/to/Qwen2.5-3B-Instruct-Q4_K_M.gguf \
+scripts/serve_local.sh --parallel 2</pre>
+      <p>On laptops with two graphics chips the script points Vulkan at the NVIDIA card. Keep the charger plugged in.</p>
+    </section>
+
+    <section id="keys"><h2>Your own API keys</h2>
+      <p>Without a local server ForgeAI uses the hosted models in <code>forgeai/models.yaml</code>. Chatting with a built agent works on a free key.
+         A full build needs hundreds of thousands to millions of tokens, which free tiers do not allow, so use a paid plan.</p>
+      <p>Any OpenAI-compatible endpoint can be added to <code>models.yaml</code>: give it a name, a base URL and the name of the key variable, then list its models under each role.</p>
+    </section>
+
+    <section id="run"><h2>First build</h2>
+<pre>forge ping                      # which models answer
+forge build --brief demos/hr_shore/brief.md --docs demos/hr_shore/docs
+forge chat runs/&lt;run&gt;/agent.yaml
+forge ui                        # this site, on http://127.0.0.1:7860</pre>
+    </section>
+
+    <section id="commands"><h2>Commands</h2>
+      <table><tr><th>forge ping</th><td>check which models are reachable</td></tr>
+      <tr><th>forge ingest</th><td>audit a document folder</td></tr>
+      <tr><th>forge build</th><td>build, test and certify. <code>--profile quick|standard</code>, <code>--unattended</code>, <code>--checkpoint</code>, <code>--budget-tokens</code></td></tr>
+      <tr><th>forge chat</th><td>talk to any agent definition</td></tr>
+      <tr><th>forge verify</th><td>is a certificate still valid for these documents and models</td></tr>
+      <tr><th>forge resurvey</th><td>documents changed: re-run the old tests and classify what broke</td></tr>
+      <tr><th>forge compare</th><td>score a hand-written agent against the built one</td></tr>
+      <tr><th>forge fleet</th><td>self-test on six unrelated domains</td></tr>
+      <tr><th>forge ui</th><td>this web app (<code>--classic</code> for the Gradio version)</td></tr></table>
+    </section>
+
+    <section id="trouble"><h2>Troubleshooting</h2>
+      <table><tr><th>The server picks the wrong GPU</th><td>set <code>VK_DRIVER_FILES</code> to the NVIDIA ICD file</td></tr>
+      <tr><th>Out of memory</th><td>close the browser, use <code>--parallel 2</code></td></tr>
+      <tr><th>A hosted model says rate limited</th><td>the gateway waits or falls back; the certificate lists which models answered</td></tr>
+      <tr><th>A build was interrupted</th><td>run the same command again: finished stages are reused</td></tr></table>
+    </section>
+  </div>
+</div>

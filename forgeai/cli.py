@@ -168,9 +168,12 @@ def fleet(names: list[str] = typer.Argument(None, help="subset of fleet briefs (
 
 
 @app.command()
-def ui(port: int = 7860):
-    """Launch the Shipyard web UI (certificates, chat, build)."""
-    from .ui.shipyard import main as ui_main
+def ui(port: int = 7860, classic: bool = typer.Option(False, help="the Gradio version of the UI")):
+    """Launch the web app (landing page, results, chat, build, install guide) on this machine."""
+    if classic:
+        from .ui.shipyard import main as ui_main
+    else:
+        from .web.server import main as ui_main
 
     ui_main(port=port)
 
