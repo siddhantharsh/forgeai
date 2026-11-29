@@ -1,37 +1,31 @@
 # Model roles -> ordered candidate list. The gateway tries candidates in order, skipping providers
 # whose key is missing, that are cooling down after a rate limit, or whose model was rejected.
-# Every candidate is a small open-weight model. Edit freely; `forge ping` shows what is reachable.
+# Every candidate is a small open-weight model and everything here is free. `forge ping` shows what is reachable.
 
 providers:
+  # llama.cpp server on this machine (scripts/serve_local.sh): no quota, no key, grammar-constrained JSON
+  local:      {base_url: "http://127.0.0.1:8080/v1",                                key_env: null,               rpm: 6000, timeout: 600, constrain_json: true}
   groq:       {base_url: "https://api.groq.com/openai/v1",                          key_env: GROQ_API_KEY,       rpm: 12}
-  cerebras:   {base_url: "https://api.cerebras.ai/v1",                              key_env: CEREBRAS_API_KEY,   rpm: 28}
-  openrouter: {base_url: "https://openrouter.ai/api/v1",                            key_env: OPENROUTER_API_KEY, rpm: 60}
   google:     {base_url: "https://generativelanguage.googleapis.com/v1beta/openai", key_env: GOOGLE_API_KEY,     rpm: 28}
-  mistral:    {base_url: "https://api.mistral.ai/v1",                               key_env: MISTRAL_API_KEY,    rpm: 50}
-  ollama:     {base_url: "${OLLAMA_HOST}/v1",                                       key_env: null,               rpm: 600}
+  openrouter: {base_url: "https://openrouter.ai/api/v1",                            key_env: OPENROUTER_API_KEY, rpm: 60}
+  ollama:     {base_url: "${OLLAMA_HOST}/v1",                                       key_env: null,               rpm: 600,  timeout: 600}
 
 roles:
   # the generated agent itself (what `forge chat` runs). Candidate syntax: provider:model[|param=value,...]
+  # Hosted deployments have no local server, so they move to the next candidate.
   agent:
-    - openrouter:meta-llama/llama-3.1-8b-instruct
-    - cerebras:llama3.1-8b
+    - local:qwen2.5-3b-instruct
     - groq:openai/gpt-oss-20b|reasoning_effort=low
-    - ollama:qwen3:4b
-  # factory stages: intake, generation, eval writing, critic
+  # factory stages: intake, generation, eval writing
   builder:
-    - openrouter:meta-llama/llama-3.1-8b-instruct
-    - cerebras:llama3.1-8b
+    - local:qwen2.5-3b-instruct
     - groq:openai/gpt-oss-20b|reasoning_effort=low
-    - ollama:qwen3:4b
   # critic / optimizer: a third family (neither the agent's nor the judge's), so patches can't learn the judge's tastes
   critic:
-    - groq:qwen/qwen3.8-27b
-    - openrouter:qwen/qwen3-14b
-    - openrouter:meta-llama/llama-3.1-8b-instruct
+    - groq:openai/gpt-oss-20b|reasoning_effort=low
+    - local:qwen2.5-3b-instruct
   # judge + eval round-trip: deliberately a different model family from the agent
   judge:
     - google:gemma-4-26b-a4b-it
-    - openrouter:google/gemma-4-26b-a4b-it
-    - groq:qwen/qwen3.8-27b
-    - openrouter:google/gemma-4-26b-a4b-it:free
-    - ollama:gemma3:4b
+    - google:gemma-4-31b-it
+    - groq:openai/gpt-oss-120b|reasoning_effort=low

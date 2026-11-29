@@ -151,6 +151,27 @@ def _extract_json(text: str) -> Any:
     raise ValueError("no JSON object found in model output")
 
 
+LOCAL = ("local", "ollama")  # servers on this machine: no quota, never swap models because of one bad call
+
+
+def _grammar_schema(model: type[BaseModel]) -> dict:
+    """JSON schema for grammar-constrained decoding: every property required, so a small model can't skip fields."""
+    schema = model.model_json_schema()
+
+    def walk(node):
+        if isinstance(node, dict):
+            if isinstance(node.get("properties"), dict):
+                node["required"] = list(node["properties"])
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(schema)
+    return schema
+
+
 def _schema_hint(model: type[BaseModel]) -> str:
     schema = model.model_json_schema()
     return (
@@ -225,7 +246,8 @@ class Gateway:
         if cand.provider == "openrouter":
             headers["X-Title"] = "ForgeAI"
         self.pacers[cand.provider].wait()
-        r = self.client.post(url, headers=headers, json={**body, **cand.extra, "model": cand.model})
+        timeout = httpx.Timeout(float(prov.get("timeout", 90)), connect=10.0)
+        r = self.client.post(url, headers=headers, json={**body, **cand.extra, "model": cand.model}, timeout=timeout)
         if r.status_code == 429:
             ra = r.headers.get("retry-after")
             raise _RateLimited(float(ra) if ra and ra.replace(".", "").isdigit() else 20.0, r.text[:300])
@@ -258,7 +280,8 @@ class Gateway:
             else:
                 msgs.insert(0, {"role": "system", "content": hint})
         key_material = json.dumps(
-            [role, msgs, schema.__name__ if schema else None, temperature, max_tokens, seed, logprobs, tag],
+            [role, self.candidates(role)[0].id, msgs, schema.__name__ if schema else None, temperature, max_tokens, seed,
+             logprobs, tag],
             sort_keys=True,
         )
         k = hashlib.sha256(key_material.encode()).hexdigest()
@@ -310,6 +333,9 @@ class Gateway:
                 t0 = time.monotonic()
                 try:
                     use_body = dict(body)
+                    if schema is not None and self.providers[cand.provider].get("constrain_json"):
+                        use_body["response_format"] = {"type": "json_schema", "json_schema": {
+                            "name": schema.__name__, "schema": _grammar_schema(schema)}}
                     data = self._post(cand, use_body)
                     text = strip_thoughts(data["choices"][0]["message"].get("content") or "")
                     usage = data.get("usage") or {}
@@ -338,7 +364,7 @@ class Gateway:
                             meter.format_failures += 1
                             meter.retries += 1
                         # one repair turn with the validator error
-                        repair = dict(body)
+                        repair = dict(use_body)
                         repair["messages"] = body["messages"] + [
                             {"role": "assistant", "content": text[:4000]},
                             {
@@ -378,6 +404,9 @@ class Gateway:
                     time.sleep(2 * (attempt + 1))
                     continue
                 except _Rejected as e:
+                    if cand.provider in LOCAL:  # e.g. one oversized prompt: fail this call over, keep the model
+                        errors.append(f"{cand.id}: rejected {e}")
+                        break
                     self.dead.add(cand.id)
                     if "402" in str(e)[:5] or "credit" in str(e).lower() or "billing" in str(e).lower():
                         # provider out of credits / not subscribed: every paid model there is unusable for this run
@@ -391,7 +420,7 @@ class Gateway:
                     with self.lock:
                         meter.retries += 1
                     errors.append(f"{cand.id}: transport {type(e).__name__}")
-                    if cand.provider == "ollama":
+                    if cand.provider in LOCAL and isinstance(e, httpx.ConnectError):  # server not running
                         self.dead.add(cand.id)
                         break
                     continue
