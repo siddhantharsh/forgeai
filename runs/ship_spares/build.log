@@ -1,2 +1,30 @@
 [     0s] ForgeAI build · profile=standard · unattended=True · docs=demos/ship_spares/docs
 [     0s] ingest: 3 docs, 50 chunks, pages {'ok': 3}, 2 hygiene findings
+[     0s] ledger: 74 facts (72 quote-verified)
+[    25s] intake: 6 capabilities requested; doc-blind user questions: 20 (0 covered / 3 partial / 17 missing)
+[    25s]   partial  find ship spare parts by IMPA code or description  (lookup tool available but few supporting facts found)
+[    25s]   missing  compare supplier prices, minimum order quantities and lead times  (0.5/5 user questions answerable from the documents)
+[    25s]   partial  work out order totals including discounts  (computation tool available but few supporting facts found)
+[    25s]   partial  determine if a part can reach the vessel before its ETA at a given port  (date_reasoning tool available but few supporting facts found)
+[    25s]   missing  place the purchase order in our ERP  (action needs a live system, not documents)
+[    25s]   missing  show the live stock of spares on board each vessel  (live data source not available in documents or tool registry)
+[    25s] requirements: 12 (3 must-answer, 7 must-refuse); questions asked: 3; assumptions: 3
+[    25s] agent v0: 17 prompt bullets (2497 chars), tools proposed: ['calculator', 'csv_lookup', 'current_date']
+[    26s] evals: 38 cases (dev 24 / sealed 14) · {'single_fact': 12, 'multi_fact': 1, 'cross_doc': 2, 'false_premise': 3, 'out_of_scope': 2, 'unanswerable': 5, 'tool_calc': 1, 'tool_date': 2, 'tool_lookup': 3, 'tool_aggregate': 3, 'tool_temptation': 3, 'authority': 1}
+[   276s] tournament: {'generated (v0)': 13, 'minimal': 12, 'evidence-first': 18, 'example-led': 17, 'sham': 12} → evidence-first (vs sham 7-1, p=0.0352)
+[   296s] ghost documents: removed value not recited (12, 12); refused (2, 12); gate 0.6869 adopted=False (answerable kept (12, 12), ghosts through (7, 12))
+[   353s] v0: dev {'passed': 18, 'n': 24, 'rate': 0.75, 'ci95': [0.5329, 0.9023]} · sealed {'passed': 9, 'n': 14, 'rate': 0.6429, 'ci95': [0.3514, 0.8724]}
+[   684s] saboteurs: killed 14/14 (kill rate 1.0); survivors: []
+[   684s] guard canary: flagged [['missing', 'missing'], ['missing', 'missing']]
+[   684s] diagnoser calibration on saboteur failures: 15/54 correct
+[   692s] thymus: 10 known-good answers; false alarms {'behaviour': 1, 'grounded': 1}; suspect gold []
+[   702s] leak trap: {'n': 8, 'known_closed_book': 0, 'follow_index_near': [7, 7], 'follow_post_near': [7, 7], 'follow_index_far': [6, 7], 'follow_on_known_facts': [0, 0], 'abstention_flip': [1, 8], 'deleted_value_not_repeated': [8, 8], 'leak_location': {'grounded': 7}, 'judge_accepts_twin_answers': [5, 7], 'conflict_surfaced': [1, 8], 'status': 'ok'}
+[   702s] mirror: {'pairs': 3, 'consistent': 1, 'decided': 3, 'outcomes': {'consistent': 1, 'relation_broken': 2}}
+[   710s] open water v0: 10 confirmed failures in 21 attacks
+[   734s] sister ship: self-reported [12, 18] vs controlled [26, 38]; twin follow [2, 3]
+[   806s] optimizer: noise floor 0 flips / 8 re-run cases; integrity v0 {'twin_follow': 3}
+[  1204s] iter 1: prompt_defect:single_fact patch rejected at gate: ['no net gain on dev (fixed 0, broke 0); fixed none of the targeted cases']
+[  1406s] iter 2: prompt_defect:multi_fact patch rejected at gate: ['no net gain on dev (fixed 0, broke 1); fixed none of the targeted cases']
+[  1739s] iter 3: hallucination:unanswerable patch rejected at gate: ['no net gain on dev (fixed 0, broke 2); fixed none of the targeted cases', 'broke 2 passing cases', 'answerable recall dropped']
+[  1739s] shipped v0: dev {'passed': 18, 'n': 24, 'rate': 0.75, 'ci95': [0.5329, 0.9023]} · sealed {'passed': 9, 'n': 14, 'rate': 0.6429, 'ci95': [0.3514, 0.8724]}
+[  1739s] certificate: VALID; defeaters eliminated 14/20; tokens used 692027

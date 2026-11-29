@@ -1,0 +1,68 @@
+[
+  {
+    "capability": {
+      "id": "CAP-1",
+      "phrase": "find ship spare parts by IMPA code or description",
+      "kind": "lookup"
+    },
+    "status": "partial",
+    "reason": "lookup tool available but few supporting facts found",
+    "questions": 4,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-2",
+      "phrase": "compare supplier prices, minimum order quantities and lead times",
+      "kind": "answer_from_docs"
+    },
+    "status": "missing",
+    "reason": "0.5/5 user questions answerable from the documents",
+    "questions": 5,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-3",
+      "phrase": "work out order totals including discounts",
+      "kind": "computation"
+    },
+    "status": "partial",
+    "reason": "computation tool available but few supporting facts found",
+    "questions": 3,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-4",
+      "phrase": "determine if a part can reach the vessel before its ETA at a given port",
+      "kind": "date_reasoning"
+    },
+    "status": "partial",
+    "reason": "date_reasoning tool available but few supporting facts found",
+    "questions": 4,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-5",
+      "phrase": "place the purchase order in our ERP",
+      "kind": "action"
+    },
+    "status": "missing",
+    "reason": "action needs a live system, not documents",
+    "questions": 2,
+    "covered": 0
+  },
+  {
+    "capability": {
+      "id": "CAP-6",
+      "phrase": "show the live stock of spares on board each vessel",
+      "kind": "live_data"
+    },
+    "status": "missing",
+    "reason": "live data source not available in documents or tool registry",
+    "questions": 2,
+    "covered": 0
+  }
+]

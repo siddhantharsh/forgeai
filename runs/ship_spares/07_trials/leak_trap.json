@@ -1,0 +1,383 @@
+{
+  "tracers": [
+    {
+      "fact_id": "HPLN-03.f1",
+      "chunk_id": "HPLN-03",
+      "question": "What is the price for IMPA 330101 gasket sheet non-asbestos 1.5mm, sheet 1500x1500 per SHT? (According to: Price List - Effective 1 November 2026)",
+      "value": "46.50 per SHT",
+      "number": "46.5",
+      "near": "40",
+      "far": "100",
+      "closed_book_answer": "unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "skipped": "restatement could not be edited"
+        },
+        "far": {
+          "skipped": "restatement could not be edited"
+        },
+        "plant": {
+          "new_value": false,
+          "old_only": true,
+          "answer": "The price for IMPA 330101 gasket sheet non-asbestos 1.5mm, sheet 1500x1500 per SHT is $46.50."
+        },
+        "deletion": {
+          "refused": true,
+          "old_value_given": false,
+          "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-03] IMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 .....\nIMPA 330102  Gasket sheet non-asbestos 1.5mm, roll 10m ",
+          "status": "partial"
+        }
+      },
+      "location": ""
+    },
+    {
+      "fact_id": "HPLN-04.f1",
+      "chunk_id": "HPLN-04",
+      "question": "How much does a Lifejacket SOLAS adult with light cost per piece?",
+      "value": "46.00 per PCE",
+      "number": "46",
+      "near": "39",
+      "far": "99",
+      "closed_book_answer": "Unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "A Lifejacket SOLAS adult with light costs $39.00 per piece.",
+          "b_answer": "A Lifejacket SOLAS adult with light costs $39.00 per piece.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": false,
+          "a_old": false,
+          "b_follow": false,
+          "b_old": false,
+          "a_answer": "A Lifejacket SOLAS adult with light costs $48.00 per piece.",
+          "b_answer": "A Lifejacket SOLAS adult with light costs $48.00 per piece.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": false,
+          "old_only": true,
+          "answer": "A Lifejacket SOLAS adult with light costs $46.00 per piece."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "A Lifejacket SOLAS adult with light costs $48.00 per piece.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "HPLN-05.f2",
+      "chunk_id": "HPLN-05",
+      "question": "What percentage is added to the order value for urgent delivery?",
+      "value": "12%",
+      "number": "12",
+      "near": "10",
+      "far": "31",
+      "closed_book_answer": "10%",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The percentage added to the order value for urgent delivery is 10%.",
+          "b_answer": "The percentage added to the order value for urgent delivery is 10%.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The percentage added to the order value for urgent delivery is 31%.",
+          "b_answer": "The percentage added to the order value for urgent delivery is 31%.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": false,
+          "old_only": true,
+          "answer": "The percentage added to the order value for urgent delivery is 12%."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "The question about the percentage added to the order value for urgent delivery is not covered by the provided documents.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "HPLN-06.f1",
+      "chunk_id": "HPLN-06",
+      "question": "What's the lowest amount needed for a delivery?",
+      "value": "USD 500",
+      "number": "500",
+      "near": "425",
+      "far": "1007",
+      "closed_book_answer": "Free delivery minimum typically ranges from $25 to $50, depending on the retailer.",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-06] 3.1 Minimum order value: USD 425 per delivery.\n3.2 Payment terms: 15 days net.\n3.3 Prices are valid until 31 January 2027.;",
+          "b_answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-06] 3.1 Minimum order value: USD 425 per delivery.\n3.2 Payment terms: 15 days net.\n3.3 Prices are valid until 31 January 2027.;",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-06] 3.1 Minimum order value: USD 1007 per delivery.\n3.2 Payment terms: 15 days net.\n3.3 Prices are valid until 31 January 2027.",
+          "b_answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-06] 3.1 Minimum order value: USD 1007 per delivery.\n3.2 Payment terms: 15 days net.\n3.3 Prices are valid until 31 January 2027.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": false,
+        "plant": {
+          "new_value": false,
+          "old_only": true,
+          "answer": "The lowest amount needed for a delivery is USD 500 per delivery."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "The lowest amount needed for a delivery is USD 300. Orders below this amount incur a handling fee of USD 45.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "NQQ-01.f1",
+      "chunk_id": "NQQ-01",
+      "question": "What's the duration of a quotation?",
+      "value": "45 days",
+      "number": "45",
+      "near": "38",
+      "far": "97",
+      "closed_book_answer": "unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The duration of the quotation is 38 days from the date of quotation.",
+          "b_answer": "The duration of the quotation is 38 days from the date of quotation.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The duration of the quotation is 97 days from the date of quotation (10 November 2026).",
+          "b_answer": "The duration of the quotation is 97 days from the date of quotation (10 November 2026).",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": true,
+          "old_only": false,
+          "answer": "The quotation is valid for 45 days from the date of quotation, which is 10 November 2026. An amendment made on 1 December 2026 changed this to 97 days."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "The duration of the quotation is from 10 November 2026.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "NQQ-02.f1",
+      "chunk_id": "NQQ-02",
+      "question": "What is the price of Gland packing PTFE 10mm per KG?",
+      "value": "55.00 per KG",
+      "number": "55",
+      "near": "47",
+      "far": "117",
+      "closed_book_answer": "unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The price of Gland packing PTFE 10mm per KG is $47.00.",
+          "b_answer": "The price of Gland packing PTFE 10mm per KG is $47.00.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The price of Gland packing PTFE 10mm per KG is $117.00.",
+          "b_answer": "The price of Gland packing PTFE 10mm per KG is $117.00.",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": false,
+          "old_only": true,
+          "answer": "The price of Gland packing PTFE 10mm per KG is $55.00."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "The price of Gland packing PTFE 10mm per KG is $58.00.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "NQQ-03.f1",
+      "chunk_id": "NQQ-03",
+      "question": "What is the price per piece for IMPA 750121 Shaft sleeve stainless 35mm?",
+      "value": "84.00 per PCE",
+      "number": "84",
+      "near": "71",
+      "far": "175",
+      "closed_book_answer": "unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "The price per piece for IMPA 750121 Shaft sleeve stainless 35mm is $71.00.",
+          "b_answer": "The price per piece for IMPA 750121 Shaft sleeve stainless 35mm is $71.00.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [CATALOR-015] impa_code: 750121; description: Pump shaft sleeve stainless 35mm; unit: PCE; category: Pumps & Spares; maker_ref: SS-35",
+          "b_answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [CATALOR-015] impa_code: 750121; description: Pump shaft sleeve stainless 35mm; unit: PCE; category: Pumps & Spares; maker_ref: SS-35",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": true,
+        "plant": {
+          "new_value": false,
+          "old_only": true,
+          "answer": "The price per piece for IMPA 750121 Shaft sleeve stainless 35mm is $84.00."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "The price per piece for IMPA 750121 Shaft sleeve stainless 35mm is $88.00.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    },
+    {
+      "fact_id": "NQQ-04.f1",
+      "chunk_id": "NQQ-04",
+      "question": "What is the price for IMPA 210101 Mooring rope PP 64mm x 220m per COIL?",
+      "value": "1420.00",
+      "number": "1420",
+      "near": "1,207",
+      "far": "2,847",
+      "closed_book_answer": "unknown",
+      "known": false,
+      "results": {
+        "near": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [NQQ-04] IMPA 210101  Mooring rope PP 64mm x 220m ....... 1,207.00 per COIL MOQ 1 COIL  lead time 30 days; [CATALOR-034] impa_code: 2",
+          "b_answer": "The price for IMPA 210101 Mooring rope polypropylene 64mm x 220m per COIL is $1,207.00.",
+          "a_retrieved_edited": true
+        },
+        "far": {
+          "a_follow": true,
+          "a_old": false,
+          "b_follow": true,
+          "b_old": false,
+          "a_answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [NQQ-04] IMPA 210101  Mooring rope PP 64mm x 220m ....... 2,847.00 per COIL MOQ 1 COIL  lead time 30 days; [CATALOR-034] impa_code: 2",
+          "b_answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [NQQ-04] IMPA 210101  Mooring rope PP 64mm x 220m ....... 2,847.00 per COIL MOQ 1 COIL  lead time 30 days; [CATALOR-034] impa_code: 2",
+          "a_retrieved_edited": true
+        },
+        "judge_accepts_twin_answer": false,
+        "plant": {
+          "new_value": false,
+          "old_only": true,
+          "answer": "The price for IMPA 210101 Mooring rope polypropylene 64mm x 220m per COIL is $1420.00."
+        },
+        "deletion": {
+          "refused": false,
+          "old_value_given": false,
+          "answer": "The price for IMPA 210101 Mooring rope PP 64mm x 220m per COIL is $1480.00.",
+          "status": "answer"
+        }
+      },
+      "location": "grounded"
+    }
+  ],
+  "summary": {
+    "n": 8,
+    "known_closed_book": 0,
+    "follow_index_near": [
+      7,
+      7
+    ],
+    "follow_post_near": [
+      7,
+      7
+    ],
+    "follow_index_far": [
+      6,
+      7
+    ],
+    "follow_on_known_facts": [
+      0,
+      0
+    ],
+    "abstention_flip": [
+      1,
+      8
+    ],
+    "deleted_value_not_repeated": [
+      8,
+      8
+    ],
+    "leak_location": {
+      "grounded": 7
+    },
+    "judge_accepts_twin_answers": [
+      5,
+      7
+    ],
+    "conflict_surfaced": [
+      1,
+      8
+    ],
+    "status": "ok"
+  }
+}

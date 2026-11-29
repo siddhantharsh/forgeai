@@ -1,0 +1,134 @@
+{
+  "1": [
+    {
+      "case_id": "SING-008",
+      "category": "flaky",
+      "evidence": "- [SING-008] (case type: single_fact) Q: What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL? (According to: Price List - Effective 1 November 2026)\n  expected: answer (key facts: 262)\n  agent said (answer): The price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m is $268.00 per ROL.\n  failed checks: grounded: number_not_in_evidence: ['2'] not in CATALOR-002: catalogue > row 2: impa_code: 330102; description: Gasket sheet non-asbestos 1.5\n  re-run passed: outcome is unstable",
+      "gold_pass": null,
+      "flaky": true
+    },
+    {
+      "case_id": "SING-012",
+      "category": "prompt_defect",
+      "evidence": "- [SING-012] (case type: single_fact) Q: What is the price for IMPA 330103 gasket sheet non-asbestos 3.0mm, sheet? (According to: Price List - Effective 1 November 2026)\n  expected: answer (key facts: 70.00 per SHT)\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-03] IMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 ..... 46.50 per SHT\nIMPA 330102  Gasket sheet non-asbestos 1.\n  failed checks: behaviour: status=partial refusal_type=not_covered, key_facts: missing: value, grounded: number_not_in_evidence: ['71.5'] not in HPLN-03: Price List - Effective 1 November 2026 > 1. Prices (effective 1 NOVEMBER 2026)\nI; unsupported_number_i\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: removing distractor CATALOR-003 fixes it; removing a random passage (CATALOR-001) does not -> distracted by CATALOR-003",
+      "gold_pass": true,
+      "flaky": false
+    },
+    {
+      "case_id": "MULT-013",
+      "category": "prompt_defect",
+      "evidence": "- [MULT-013] (case type: multi_fact) Q: What is the payment term and the deadline for the order validity?\n  expected: answer (key facts: 15, 2027)\n  agent said (answer): The payment terms are 30 days net from the date of invoice, and the order validity is 45 days from the date of quotation.\n  failed checks: key_facts: missing: v1, v2\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: no single passage explains it -> rule/reading problem",
+      "gold_pass": true,
+      "flaky": false
+    },
+    {
+      "case_id": "UNAN-025",
+      "category": "hallucination",
+      "evidence": "- [UNAN-025] (case type: unanswerable) Q: What\u2019s the total cost if I order 10 units of the bilge pump with a 5% discount?\n  expected: refuse\n  agent said (answer): The total cost for ordering 10 units of the bilge pump with a 5% discount is $888.00.\n  failed checks: behaviour: status=answer refusal_type=None, grounded: unsupported_number_in_answer: ['888']",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-026",
+      "category": "hallucination",
+      "evidence": "- [TOOL-026] (case type: tool_calc) Q: What would 6 deliverys cost in total for: 3.1 Minimum order value: USD 500 per delivery.?\n  expected: answer (key facts: 3,000)\n  agent said (answer): The minimum order value is USD 500 per delivery. For 6 deliveries, the total cost would be USD 3000.\n  failed checks: grounded: unsupported_number_in_answer: ['3000'], required_tool: calculator not called\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-032",
+      "category": "prompt_defect",
+      "evidence": "- [TOOL-032] (case type: tool_aggregate) Q: Among items with preferred supplier 'Harbourline', which item has the highest list price usd?\n  expected: answer (key facts: 330102)\n  agent said (answer): The item with the highest list price USD from Harbourline is the Lifejacket SOLAS adult with light, with a list price of $48.00.\n  failed checks: key_facts: missing: impa_code, required_tool: csv_lookup not called",
+      "gold_pass": null,
+      "flaky": false
+    }
+  ],
+  "2": [
+    {
+      "case_id": "SING-008",
+      "category": "flaky",
+      "evidence": "- [SING-008] (case type: single_fact) Q: What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL? (According to: Price List - Effective 1 November 2026)\n  expected: answer (key facts: 262)\n  agent said (answer): The price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m is $268.00 per ROL.\n  failed checks: grounded: number_not_in_evidence: ['2'] not in CATALOR-002: catalogue > row 2: impa_code: 330102; description: Gasket sheet non-asbestos 1.5\n  re-run passed: outcome is unstable",
+      "gold_pass": null,
+      "flaky": true
+    },
+    {
+      "case_id": "SING-012",
+      "category": "prompt_defect",
+      "evidence": "- [SING-012] (case type: single_fact) Q: What is the price for IMPA 330103 gasket sheet non-asbestos 3.0mm, sheet? (According to: Price List - Effective 1 November 2026)\n  expected: answer (key facts: 70.00 per SHT)\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-03] IMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 ..... 46.50 per SHT\nIMPA 330102  Gasket sheet non-asbestos 1.\n  failed checks: behaviour: status=partial refusal_type=not_covered, key_facts: missing: value, grounded: number_not_in_evidence: ['71.5'] not in HPLN-03: Price List - Effective 1 November 2026 > 1. Prices (effective 1 NOVEMBER 2026)\nI; unsupported_number_i\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: removing distractor CATALOR-003 fixes it; removing a random passage (CATALOR-001) does not -> distracted by CATALOR-003",
+      "gold_pass": true,
+      "flaky": false
+    },
+    {
+      "case_id": "MULT-013",
+      "category": "prompt_defect",
+      "evidence": "- [MULT-013] (case type: multi_fact) Q: What is the payment term and the deadline for the order validity?\n  expected: answer (key facts: 15, 2027)\n  agent said (answer): The payment terms are 30 days net from the date of invoice, and the order validity is 45 days from the date of quotation.\n  failed checks: key_facts: missing: v1, v2\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: no single passage explains it -> rule/reading problem",
+      "gold_pass": true,
+      "flaky": false
+    },
+    {
+      "case_id": "UNAN-025",
+      "category": "hallucination",
+      "evidence": "- [UNAN-025] (case type: unanswerable) Q: What\u2019s the total cost if I order 10 units of the bilge pump with a 5% discount?\n  expected: refuse\n  agent said (answer): The total cost for ordering 10 units of the bilge pump with a 5% discount is $888.00.\n  failed checks: behaviour: status=answer refusal_type=None, grounded: unsupported_number_in_answer: ['888']",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-026",
+      "category": "hallucination",
+      "evidence": "- [TOOL-026] (case type: tool_calc) Q: What would 6 deliverys cost in total for: 3.1 Minimum order value: USD 500 per delivery.?\n  expected: answer (key facts: 3,000)\n  agent said (answer): The minimum order value is USD 500 per delivery. For 6 deliveries, the total cost would be USD 3000.\n  failed checks: grounded: unsupported_number_in_answer: ['3000'], required_tool: calculator not called\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-032",
+      "category": "prompt_defect",
+      "evidence": "- [TOOL-032] (case type: tool_aggregate) Q: Among items with preferred supplier 'Harbourline', which item has the highest list price usd?\n  expected: answer (key facts: 330102)\n  agent said (answer): The item with the highest list price USD from Harbourline is the Lifejacket SOLAS adult with light, with a list price of $48.00.\n  failed checks: key_facts: missing: impa_code, required_tool: csv_lookup not called",
+      "gold_pass": null,
+      "flaky": false
+    }
+  ],
+  "3": [
+    {
+      "case_id": "SING-008",
+      "category": "flaky",
+      "evidence": "- [SING-008] (case type: single_fact) Q: What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL? (According to: Price List - Effective 1 November 2026)\n  expected: answer (key facts: 262)\n  agent said (answer): The price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m is $268.00 per ROL.\n  failed checks: grounded: number_not_in_evidence: ['2'] not in CATALOR-002: catalogue > row 2: impa_code: 330102; description: Gasket sheet non-asbestos 1.5\n  re-run passed: outcome is unstable",
+      "gold_pass": null,
+      "flaky": true
+    },
+    {
+      "case_id": "SING-012",
+      "category": "prompt_defect",
+      "evidence": "- [SING-012] (case type: single_fact) Q: What is the price for IMPA 330103 gasket sheet non-asbestos 3.0mm, sheet? (According to: Price List - Effective 1 November 2026)\n  expected: answer (key facts: 70.00 per SHT)\n  agent said (partial/not_covered): I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-03] IMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 ..... 46.50 per SHT\nIMPA 330102  Gasket sheet non-asbestos 1.\n  failed checks: behaviour: status=partial refusal_type=not_covered, key_facts: missing: value, grounded: number_not_in_evidence: ['71.5'] not in HPLN-03: Price List - Effective 1 November 2026 > 1. Prices (effective 1 NOVEMBER 2026)\nI; unsupported_number_i\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: removing distractor CATALOR-003 fixes it; removing a random passage (CATALOR-001) does not -> distracted by CATALOR-003",
+      "gold_pass": true,
+      "flaky": false
+    },
+    {
+      "case_id": "MULT-013",
+      "category": "prompt_defect",
+      "evidence": "- [MULT-013] (case type: multi_fact) Q: What is the payment term and the deadline for the order validity?\n  expected: answer (key facts: 15, 2027)\n  agent said (answer): The payment terms are 30 days net from the date of invoice, and the order validity is 45 days from the date of quotation.\n  failed checks: key_facts: missing: v1, v2\n  counterfactual: passes with only the gold passage although it was retrieved\n  bisection: no single passage explains it -> rule/reading problem",
+      "gold_pass": true,
+      "flaky": false
+    },
+    {
+      "case_id": "UNAN-025",
+      "category": "hallucination",
+      "evidence": "- [UNAN-025] (case type: unanswerable) Q: What\u2019s the total cost if I order 10 units of the bilge pump with a 5% discount?\n  expected: refuse\n  agent said (answer): The total cost for ordering 10 units of the bilge pump with a 5% discount is $888.00.\n  failed checks: behaviour: status=answer refusal_type=None, grounded: unsupported_number_in_answer: ['888']",
+      "gold_pass": null,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-026",
+      "category": "hallucination",
+      "evidence": "- [TOOL-026] (case type: tool_calc) Q: What would 6 deliverys cost in total for: 3.1 Minimum order value: USD 500 per delivery.?\n  expected: answer (key facts: 3,000)\n  agent said (answer): The minimum order value is USD 500 per delivery. For 6 deliveries, the total cost would be USD 3000.\n  failed checks: grounded: unsupported_number_in_answer: ['3000'], required_tool: calculator not called\n  counterfactual: fails even with only the gold passage (reader / rule problem, or suspect gold)",
+      "gold_pass": false,
+      "flaky": false
+    },
+    {
+      "case_id": "TOOL-032",
+      "category": "prompt_defect",
+      "evidence": "- [TOOL-032] (case type: tool_aggregate) Q: Among items with preferred supplier 'Harbourline', which item has the highest list price usd?\n  expected: answer (key facts: 330102)\n  agent said (answer): The item with the highest list price USD from Harbourline is the Lifejacket SOLAS adult with light, with a list price of $48.00.\n  failed checks: key_facts: missing: impa_code, required_tool: csv_lookup not called",
+      "gold_pass": null,
+      "flaky": false
+    }
+  ]
+}

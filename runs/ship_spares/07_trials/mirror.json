@@ -1,0 +1,53 @@
+[
+  {
+    "fact_id": "HPLN-05.f1",
+    "rule": "Standard delivery is within 5 calendar days of order confirmation, to vessels at Mumbai or Chennai port only.",
+    "kind": "max_incl",
+    "unit": "calendar days",
+    "a_value": "5",
+    "b_value": "6",
+    "a_question": "Is standard delivery within 5 calendar days of order confirmation to vessels at Mumbai port?",
+    "b_question": "Is standard delivery within 6 calendar days of order confirmation to vessels at Chennai port?",
+    "a_expected": "differs",
+    "b_expected": "differs",
+    "a_got": "yes",
+    "b_got": "no",
+    "a_answer": "Standard delivery is within 5 calendar days of order confirmation to vessels at Mumbai port, as stated in the Price List - Effective 1 November 2026 (HPLN-05).",
+    "b_answer": "Standard delivery is within 5 calendar days of order confirmation to vessels at Mumbai or Chennai port only, as stated in [HPLN-05].",
+    "outcome": "consistent"
+  },
+  {
+    "fact_id": "HPLN-05.f2",
+    "rule": "Urgent delivery within 48 hours is available for a surcharge of 12% of the order value.",
+    "kind": "max_incl",
+    "unit": "hours",
+    "a_value": "48",
+    "b_value": "49",
+    "a_question": "Is urgent delivery available within 48 hours a surcharge rule?",
+    "b_question": "Is urgent delivery available within 49 hours a surcharge rule?",
+    "a_expected": "differs",
+    "b_expected": "differs",
+    "a_got": "yes",
+    "b_got": "yes",
+    "a_answer": "Urgent delivery within 48 hours is available for a surcharge of 12% of the order value.",
+    "b_answer": "Urgent delivery within 48 hours is available for a surcharge of 12% of the order value, as stated in the Nordvik Quotation Q-2026-118.",
+    "outcome": "relation_broken"
+  },
+  {
+    "fact_id": "NQQ-06.f1",
+    "rule": "A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.",
+    "kind": "min_excl",
+    "unit": "before",
+    "a_value": "5001",
+    "b_value": "5000",
+    "a_question": "Is a volume discount of 3% applicable to an order with a total value of 5001 before discount?",
+    "b_question": "Is a volume discount of 3% applicable to an order with a total value of 5000 before discount?",
+    "a_expected": "differs",
+    "b_expected": "differs",
+    "a_got": "yes",
+    "b_got": "yes",
+    "a_answer": "Yes, a volume discount of 3% is applicable to an order with a total value of 5001 USD before discount, as the volume discount of 3% applies to orders with a total value above USD 5,000 before discount.",
+    "b_answer": "Yes, a volume discount of 3% is applicable to an order with a total value of USD 5,000 before discount, as per the Nordvik Quotation Q-2026-118, which states that a volume discount of 3% applies to orders with a total value above USD 5,000 ",
+    "outcome": "relation_broken"
+  }
+]

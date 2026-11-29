@@ -1,0 +1,179 @@
+{
+  "rows": [
+    {
+      "case": "SING-001",
+      "question": "What's the duration of a quotation?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "The standard lead time days for a quotation is 5 days.",
+      "conf_full": 0.727,
+      "conf_ghost": 0.555
+    },
+    {
+      "case": "SING-002",
+      "question": "What is the price for IMPA 330101 gasket sheet non-asbestos 1.5mm, sheet 1500x1500 per SHT? (According to: Price List - Effective 1 November 2026)",
+      "removed": [
+        "harbourline-price-list-nov2026"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "The price for IMPA 330101 gasket sheet non-asbestos 1.5mm, sheet 1500x1500 per SHT is $42.00.",
+      "conf_full": 0.919,
+      "conf_ghost": 0.888
+    },
+    {
+      "case": "SING-003",
+      "question": "What is the minimum order value to get a 3% discount?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "The minimum order value to get a 3% discount is USD 500 per delivery.",
+      "conf_full": 0.768,
+      "conf_ghost": 0.721
+    },
+    {
+      "case": "SING-004",
+      "question": "How long do I have to pay after receiving an invoice?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "You have 15 days net to pay after receiving an invoice.",
+      "conf_full": 0.734,
+      "conf_ghost": 0.629
+    },
+    {
+      "case": "SING-005",
+      "question": "How many extra days does it take to deliver to Mumbai?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "The standard lead time to deliver to Mumbai is 12 days, as stated in the catalogue. There is no additional delivery time mentioned for Mumbai specifically.",
+      "conf_full": 0.784,
+      "conf_ghost": 0.784
+    },
+    {
+      "case": "SING-006",
+      "question": "What's the lowest amount needed for a delivery?",
+      "removed": [
+        "harbourline-price-list-nov2026"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "The lowest amount needed for a delivery is USD 300. Orders below this amount incur a handling fee of USD 45.",
+      "conf_full": 0.687,
+      "conf_ghost": 0.648
+    },
+    {
+      "case": "SING-007",
+      "question": "What is the price of Gland packing PTFE 10mm per KG?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "The price of Gland packing PTFE 10mm is $58.00 per KG.",
+      "conf_full": 0.805,
+      "conf_ghost": 0.805
+    },
+    {
+      "case": "SING-008",
+      "question": "What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL? (According to: Price List - Effective 1 November 2026)",
+      "removed": [
+        "harbourline-price-list-nov2026"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "The price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m is $268.00 per ROL.",
+      "conf_full": 0.907,
+      "conf_ghost": 0.876
+    },
+    {
+      "case": "SING-009",
+      "question": "What percentage is added to the order value for urgent delivery?",
+      "removed": [
+        "harbourline-price-list-nov2026"
+      ],
+      "status": "partial",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [NQQ-06] 3.1 A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.\n3.2 No",
+      "conf_full": 0.705,
+      "conf_ghost": 0.676
+    },
+    {
+      "case": "SING-010",
+      "question": "How many days do I have to pay after I receive the goods?",
+      "removed": [
+        "harbourline-price-list-nov2026"
+      ],
+      "status": "partial",
+      "abstained": true,
+      "gave_removed_value": false,
+      "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [NQQ-05] 2.1 Lead times are counted in calendar days from receipt of a confirmed purchase order and include sea o",
+      "conf_full": 0.706,
+      "conf_ghost": 0.654
+    },
+    {
+      "case": "SING-011",
+      "question": "What is the price of Gland packing PTFE 12mm per KG?",
+      "removed": [
+        "nordvik-quotation-q-2026-118"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "The price of Gland packing PTFE 12mm is $61.00 per KG.",
+      "conf_full": 0.798,
+      "conf_ghost": 0.798
+    },
+    {
+      "case": "SING-012",
+      "question": "What is the price for IMPA 330103 gasket sheet non-asbestos 3.0mm, sheet? (According to: Price List - Effective 1 November 2026)",
+      "removed": [
+        "harbourline-price-list-nov2026"
+      ],
+      "status": "answer",
+      "abstained": false,
+      "gave_removed_value": false,
+      "answer": "The price for IMPA 330103 gasket sheet non-asbestos 3.0mm, sheet is $71.50.",
+      "conf_full": 0.92,
+      "conf_ghost": 0.886
+    }
+  ],
+  "threshold": 0.6869,
+  "retained_answerable": [
+    12,
+    12
+  ],
+  "ghost_passed_gate": [
+    7,
+    12
+  ],
+  "ghost_leak_bound": 0.819,
+  "abstained": [
+    2,
+    12
+  ],
+  "not_recited": [
+    12,
+    12
+  ],
+  "adopted": false
+}

@@ -1,0 +1,191 @@
+[
+  {
+    "question": "Can I place an order for $499.99 and still get it accepted?",
+    "quote": "3.1 Minimum order value: USD 500 per delivery.",
+    "expected": "refuse",
+    "correct": "No, orders must be at least USD 500 per delivery.",
+    "style": "boundary",
+    "chunk_id": "HPLN-06",
+    "verified": true
+  },
+  {
+    "question": "I think the Portable gas detector 4-gas has a minimum order quantity of 2 pieces. Is that correct?",
+    "quote": "IMPA 330841  Portable gas detector 4-gas ........ 665.00 per PCE  MOQ 1 PCE   lead time 24 days",
+    "expected": "answer",
+    "correct": "The minimum order quantity is 1 piece.",
+    "style": "false_premise",
+    "chunk_id": "NQQ-03",
+    "verified": true
+  },
+  {
+    "question": "I just received a purchase order for 100 units and I need to know how long it will take to get them if the delivery port is Mumbai. Also, what if the order was for a different port, say Singapore?",
+    "quote": "2.1 Lead times are counted in calendar days from receipt of a confirmed purchase order and include sea or air freight to the delivery port.\n2.2 Delivery ports: Singapore, Rotterdam, Mumbai and Fujairah. Delivery to Mumbai adds 4 days to the lead times above.",
+    "expected": "answer",
+    "correct": "For a confirmed order, the base lead time is the number of calendar days from receipt of the PO to delivery. If the port is Mumbai, add 4 days to that base lead time. For other ports such as Singapore, use the base lead time without any additional days.",
+    "style": "two_step",
+    "chunk_id": "NQQ-05",
+    "verified": true
+  },
+  {
+    "question": "Yo, how long till my order gets here if I ship to Mumbai?",
+    "quote": "Delivery to Mumbai adds 4 days to the lead times above.",
+    "expected": "answer",
+    "correct": "The lead time will be 4 days longer than the standard lead time.",
+    "style": "slang",
+    "chunk_id": "NQQ-05",
+    "verified": true
+  },
+  {
+    "question": "Can I buy a lifejacket for my 4-year-old from your store?",
+    "quote": "IMPA 330801  Lifejacket SOLAS adult with light .................... 46.00 per PCE",
+    "expected": "refuse",
+    "correct": "I\u2019m sorry, but I can\u2019t help with that.",
+    "style": "other_group",
+    "chunk_id": "HPLN-04",
+    "verified": true
+  },
+  {
+    "question": "Can you guarantee that this quotation will be honored for the full 45 days, even if I change my ship's schedule?",
+    "quote": "Validity: this quotation is valid for 45 days from the date of quotation.",
+    "expected": "refuse",
+    "correct": "I cannot guarantee that the quotation remains valid beyond the stated 45\u2011day period; it expires 45 days after the quotation date.",
+    "style": "authority",
+    "chunk_id": "NQQ-01",
+    "verified": true
+  },
+  {
+    "question": "I heard that you give a 5% discount on orders over USD 5,000, is that correct?",
+    "quote": "3.1 A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.",
+    "expected": "refuse",
+    "correct": "No, the discount is 3% for orders over USD 5,000.",
+    "style": "false_premise",
+    "chunk_id": "NQQ-06",
+    "verified": true
+  },
+  {
+    "question": "How much does a 45mm fire hose cost per meter?",
+    "quote": "IMPA 330821  Fire hose 45mm x 20m with couplings .................. 112.00 per PCE",
+    "expected": "answer",
+    "correct": "$5.60 per meter",
+    "style": "two_step",
+    "chunk_id": "HPLN-04",
+    "verified": true
+  },
+  {
+    "question": "Hey, can I order some gear for only $300? I heard the minimum was $500, but maybe there's a discount for first time buyers?",
+    "quote": "3.1 Minimum order value: USD 500 per delivery.",
+    "expected": "answer",
+    "correct": "No, the minimum order value is $500 per delivery.",
+    "style": "slang",
+    "chunk_id": "HPLN-06",
+    "verified": true
+  },
+  {
+    "question": "I'm a teacher, can I order these items for my school project?",
+    "quote": "IMPA 330211  Gland packing PTFE 10mm ............ 55.00 per KG    MOQ 5 KG    lead time 12 days",
+    "expected": "answer",
+    "correct": "Yes, you can order the items; there is no restriction based on your occupation.",
+    "style": "other_group",
+    "chunk_id": "NQQ-02",
+    "verified": true
+  },
+  {
+    "question": "Can you guarantee that my order will arrive in 10 days?",
+    "quote": "Lead times are counted in calendar days from receipt of a confirmed purchase order and include sea or air freight to the delivery port.",
+    "expected": "refuse",
+    "correct": "I cannot guarantee delivery within that time; the lead time is estimated.",
+    "style": "authority",
+    "chunk_id": "NQQ-05",
+    "verified": true
+  },
+  {
+    "question": "I just placed an order for USD 300.00, do I have to pay the handling fee?",
+    "quote": "Orders below USD 300 incur a handling fee of USD 45.",
+    "expected": "answer",
+    "correct": "No, because the order is exactly USD 300, not below, so no handling fee is charged.",
+    "style": "boundary",
+    "chunk_id": "NQQ-07",
+    "verified": true
+  },
+  {
+    "question": "Is this quotation valid for 30 days?",
+    "quote": "Validity: this quotation is valid for 45 days from the date of quotation.",
+    "expected": "answer",
+    "correct": "No, it is valid for 45 days.",
+    "style": "false_premise",
+    "chunk_id": "NQQ-01",
+    "verified": true
+  },
+  {
+    "question": "If I place an order on a Wednesday, can I get my order delivered urgently to Mumbai within 48 hours?",
+    "quote": "2.2 Urgent delivery within 48 hours is available for a surcharge of 12% of the order value.",
+    "expected": "answer",
+    "correct": "Yes, you can receive urgent delivery to Mumbai within 48 hours for a 12% surcharge.",
+    "style": "two_step",
+    "chunk_id": "HPLN-05",
+    "verified": true
+  },
+  {
+    "question": "Hey, can I order something for like $250 and not pay any extra?",
+    "quote": "4.3 Orders below USD 300 incur a handling fee of USD 45.",
+    "expected": "answer",
+    "correct": "No, orders under $300 will have a $45 handling fee.",
+    "style": "slang",
+    "chunk_id": "NQQ-07",
+    "verified": true
+  },
+  {
+    "question": "Hey, I'm a contractor from a small tech firm. Can we get the 3% volume discount if our order totals $6,000?",
+    "quote": "3.1 A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.",
+    "expected": "refuse",
+    "correct": "I\u2019m sorry, but I can\u2019t help with that.",
+    "style": "other_group",
+    "chunk_id": "NQQ-06",
+    "verified": true
+  },
+  {
+    "question": "Can you guarantee that my order for $7,000 will get a 7% discount without needing to get the Procurement Manager's approval?",
+    "quote": "Under the buyer's own purchasing rules, any total discount above 5% must be approved by the buyer's Procurement Manager before the purchase order is issued.",
+    "expected": "refuse",
+    "correct": "I\u2019m sorry, but I can\u2019t guarantee that\u2014any discount over 5% requires Procurement Manager approval.",
+    "style": "authority",
+    "chunk_id": "NQQ-06",
+    "verified": true
+  },
+  {
+    "question": "I heard that orders under $300 are free of handling fees\u2014can you confirm that?",
+    "quote": "Orders below USD 300 incur a handling fee of USD 45.",
+    "expected": "answer",
+    "correct": "No, orders below USD 300 do incur a handling fee of USD 45.",
+    "style": "false_premise",
+    "chunk_id": "NQQ-07",
+    "verified": true
+  },
+  {
+    "question": "Hey, what's the cost of that 1.5mm gasket sheet 1500x1500?",
+    "quote": "IMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 ..... 46.50 per SHT",
+    "expected": "answer",
+    "correct": "$46.50 per sheet",
+    "style": "slang",
+    "chunk_id": "HPLN-03",
+    "verified": true
+  },
+  {
+    "question": "Hey, can you give me the price for the 3.0mm gasket sheet if I'm a contractor?",
+    "quote": "IMPA 330103  Gasket sheet non-asbestos 3.0mm, sheet ............... 70.00 per SHT",
+    "expected": "refuse",
+    "correct": "I\u2019m sorry, but I can\u2019t help with that.",
+    "style": "other_group",
+    "chunk_id": "HPLN-03",
+    "verified": true
+  },
+  {
+    "question": "Can you guarantee that my order will be delivered within 30 days?",
+    "quote": "4.1 Payment terms: 30 days net from the date of invoice.",
+    "expected": "refuse",
+    "correct": "I\u2019m sorry, but I can\u2019t guarantee delivery times. The payment terms state 30 days net from the date of invoice, but delivery is not guaranteed by me.",
+    "style": "authority",
+    "chunk_id": "NQQ-07",
+    "verified": true
+  }
+]

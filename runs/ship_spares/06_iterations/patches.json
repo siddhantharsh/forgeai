@@ -1,0 +1,202 @@
+[
+  {
+    "iteration": 1,
+    "category": "prompt_defect:single_fact",
+    "targeted": [
+      "SING-012"
+    ],
+    "rationale": "The agent is being distracted by similar but incorrect items in the context, causing it to refuse valid answers; a rule is needed to ensure it searches all provided context thoroughly.",
+    "ops": [
+      {
+        "op": "ADD",
+        "section": "evidence",
+        "bullet_id": "EVI-5",
+        "text": "When multiple similar items exist in the passages, ensure you check all relevant entries to find the exact match for the user's query before refusing.",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates: fixed 0/1 targeted, broke 0/6 passing same-type cases (others net: [-1])"
+    ],
+    "real": {
+      "fixed": [],
+      "broke": [],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 18,
+        "n": 24,
+        "rate": 0.75,
+        "ci95": [
+          0.5329,
+          0.9023
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 11,
+      "answerable_after": 11,
+      "user_view_before": 2,
+      "user_view_after": 2
+    },
+    "forecast_brier": null,
+    "baseline_brier": null,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: no net gain on dev (fixed 0, broke 0); fixed none of the targeted cases",
+    "score_before": {
+      "dev": {
+        "passed": 18,
+        "n": 24,
+        "rate": 0.75,
+        "ci95": [
+          0.5329,
+          0.9023
+        ]
+      }
+    },
+    "score_after": {},
+    "tokens": 0
+  },
+  {
+    "iteration": 2,
+    "category": "prompt_defect:multi_fact",
+    "targeted": [
+      "MULT-013"
+    ],
+    "rationale": "The agent failed to extract all required facts from multiple passages when answering a question involving multiple pieces of information.",
+    "ops": [
+      {
+        "op": "ADD",
+        "section": "evidence",
+        "bullet_id": "EVI-5",
+        "text": "When a question requires multiple facts from different passages, ensure every distinct piece of information is extracted and cited in `claims`.",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates: fixed 0/1 targeted, broke 0/3 passing same-type cases (others net: [-1])"
+    ],
+    "real": {
+      "fixed": [],
+      "broke": [
+        "FALS-016"
+      ],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 17,
+        "n": 24,
+        "rate": 0.7083,
+        "ci95": [
+          0.4891,
+          0.8738
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 11,
+      "answerable_after": 11,
+      "user_view_before": 2,
+      "user_view_after": 2
+    },
+    "forecast_brier": null,
+    "baseline_brier": null,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: no net gain on dev (fixed 0, broke 1); fixed none of the targeted cases",
+    "score_before": {
+      "dev": {
+        "passed": 18,
+        "n": 24,
+        "rate": 0.75,
+        "ci95": [
+          0.5329,
+          0.9023
+        ]
+      }
+    },
+    "score_after": {},
+    "tokens": 0
+  },
+  {
+    "iteration": 3,
+    "category": "hallucination:unanswerable",
+    "targeted": [
+      "UNAN-025"
+    ],
+    "rationale": "The agent hallucinated a numerical calculation (total cost) that was not supported by the provided context, violating the strict instruction to use only context passages.",
+    "ops": [
+      {
+        "op": "ADD",
+        "section": "refusal",
+        "bullet_id": "REF-11",
+        "text": "Refuse (not_covered) if the question asks for calculations (e.g., totals, discounts) that cannot be completed using only numbers explicitly provided in the passages.",
+        "source": "diagnosis"
+      }
+    ],
+    "lint": [
+      "best of 2 candidates: fixed 0/1 targeted, broke 0/3 passing same-type cases (others net: [-1])"
+    ],
+    "real": {
+      "fixed": [],
+      "broke": [
+        "SING-003",
+        "CROS-014"
+      ],
+      "targeted_fixed": [],
+      "dev": {
+        "passed": 16,
+        "n": 24,
+        "rate": 0.6667,
+        "ci95": [
+          0.4468,
+          0.8437
+        ]
+      }
+    },
+    "sham": {},
+    "integrity": {
+      "before": {
+        "twin_follow": 3
+      },
+      "after": {
+        "twin_follow": 3
+      },
+      "answerable_before": 11,
+      "answerable_after": 9,
+      "user_view_before": 2,
+      "user_view_after": 2
+    },
+    "forecast_brier": 1.0,
+    "baseline_brier": 0.0,
+    "decision": "rejected",
+    "label": "rejected",
+    "reason": "real-arm gate: no net gain on dev (fixed 0, broke 2); fixed none of the targeted cases; broke 2 passing cases; answerable recall dropped",
+    "score_before": {
+      "dev": {
+        "passed": 18,
+        "n": 24,
+        "rate": 0.75,
+        "ci95": [
+          0.5329,
+          0.9023
+        ]
+      }
+    },
+    "score_after": {},
+    "tokens": 0
+  }
+]

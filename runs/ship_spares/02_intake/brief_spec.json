@@ -1,0 +1,38 @@
+{
+  "purpose": "Create a virtual assistant to support vessel superintendents and purchasers in managing spare parts procurement and inventory.",
+  "audience": "Vessel superintendents and purchasers",
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "phrase": "find ship spare parts by IMPA code or description",
+      "kind": "lookup"
+    },
+    {
+      "id": "CAP-2",
+      "phrase": "compare supplier prices, minimum order quantities and lead times",
+      "kind": "answer_from_docs"
+    },
+    {
+      "id": "CAP-3",
+      "phrase": "work out order totals including discounts",
+      "kind": "computation"
+    },
+    {
+      "id": "CAP-4",
+      "phrase": "determine if a part can reach the vessel before its ETA at a given port",
+      "kind": "date_reasoning"
+    },
+    {
+      "id": "CAP-5",
+      "phrase": "place the purchase order in our ERP",
+      "kind": "action"
+    },
+    {
+      "id": "CAP-6",
+      "phrase": "show the live stock of spares on board each vessel",
+      "kind": "live_data"
+    }
+  ],
+  "tone": "",
+  "out_of_scope": []
+}

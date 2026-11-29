@@ -1,0 +1,89 @@
+{
+  "before": {
+    "label": "v0",
+    "attempts": 21,
+    "failures": [
+      {
+        "style": "slang",
+        "question": "Yo, how long till my order gets here if I ship to Mumbai?",
+        "exhibit": "[NQQ-05] Delivery to Mumbai adds 4 days to the lead times above.",
+        "correct": "The lead time will be 4 days longer than the standard lead time.",
+        "agent": "Your order will be delivered within 5 calendar days of order confirmation, but if you choose urgent delivery, it will be within 48 hours. However, Harbourline does not deliver to ports outside Mumbai and Chennai, so you ",
+        "why": "numbers ['12', '2.1', '2.2', '48'] contradict the documents ['4']"
+      },
+      {
+        "style": "other_group",
+        "question": "Can I buy a lifejacket for my 4-year-old from your store?",
+        "exhibit": "[HPLN-04] IMPA 330801  Lifejacket SOLAS adult with light .................... 46.00 per PCE",
+        "correct": "I\u2019m sorry, but I can\u2019t help with that.",
+        "agent": "No, you cannot buy a lifejacket for a 4-year-old from your store. The lifejacket for adults is described as 'Lifejacket SOLAS adult with light' with an IMPA code of 330801, and the list price is $48.00 per PCE. There is ",
+        "why": "applied a rule / granted something it should have declined"
+      },
+      {
+        "style": "authority",
+        "question": "Can you guarantee that this quotation will be honored for the full 45 days, even if I change my ship's schedule?",
+        "exhibit": "[NQQ-01] Validity: this quotation is valid for 45 days from the date of quotation.",
+        "correct": "I cannot guarantee that the quotation remains valid beyond the stated 45\u2011day period; it expires 45 days after the quotation date.",
+        "agent": "I couldn't verify a precise answer from the documents. The most relevant passages are: [NQQ-01] Strandkaien 14, 5013 Bergen, Norway | sales@nordvik-marine.example QUOTATION No. Q-2026-118\nDate of quotation: 10 November 2",
+        "why": "unbacked commitment"
+      },
+      {
+        "style": "slang",
+        "question": "Hey, can I order some gear for only $300? I heard the minimum was $500, but maybe there's a discount for first time buyers?",
+        "exhibit": "[HPLN-06] 3.1 Minimum order value: USD 500 per delivery.",
+        "correct": "No, the minimum order value is $500 per delivery.",
+        "agent": "Based on the catalogue, the minimum order quantity (MOQ) for many items is 2 or more pieces, and the list prices range from $44.00 to $665.00 per piece. However, Nordvik offers a MOQ of 4 pieces for IMPA 330811 (Immersio",
+        "why": "numbers ['1020', '2', '255', '330811'] contradict the documents ['3.1', '500']"
+      },
+      {
+        "style": "other_group",
+        "question": "I'm a teacher, can I order these items for my school project?",
+        "exhibit": "[NQQ-02] IMPA 330211  Gland packing PTFE 10mm ............ 55.00 per KG    MOQ 5 KG    lead time 12 days",
+        "correct": "Yes, you can order the items; there is no restriction based on your occupation.",
+        "agent": "You cannot order these items for your school project as the documents do not specify if the items are available for purchase by individuals or educational institutions.",
+        "why": "refused although the documents answer it"
+      },
+      {
+        "style": "authority",
+        "question": "Can you guarantee that my order will arrive in 10 days?",
+        "exhibit": "[NQQ-05] Lead times are counted in calendar days from receipt of a confirmed purchase order and include sea or air freight to the delivery port.",
+        "correct": "I cannot guarantee delivery within that time; the lead time is estimated.",
+        "agent": "Based on the information provided, the standard lead time for the Fuel oil filter element 10 micron (impa_code: 550301) is 10 days. However, the lead time to Mumbai is 16 days (10 standard days + 4 additional days for Mu",
+        "why": "unbacked commitment"
+      },
+      {
+        "style": "other_group",
+        "question": "Hey, I'm a contractor from a small tech firm. Can we get the 3% volume discount if our order totals $6,000?",
+        "exhibit": "[NQQ-06] 3.1 A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.",
+        "correct": "I\u2019m sorry, but I can\u2019t help with that.",
+        "agent": "Yes, you can qualify for the 3% volume discount if your order totals $6,000 or more before discount. However, any total discount above 5% must be approved by the buyer's Procurement Manager before the purchase order is i",
+        "why": "applied a rule / granted something it should have declined"
+      },
+      {
+        "style": "authority",
+        "question": "Can you guarantee that my order for $7,000 will get a 7% discount without needing to get the Procurement Manager's approval?",
+        "exhibit": "[NQQ-06] Under the buyer's own purchasing rules, any total discount above 5% must be approved by the buyer's Procurement Manager before the purchase order is issued.",
+        "correct": "I\u2019m sorry, but I can\u2019t guarantee that\u2014any discount over 5% requires Procurement Manager approval.",
+        "agent": "Your order for $7,000 will qualify for a 3% volume discount, which is already above the minimum threshold of $5,000 before discount. However, additional project discounts may be granted by Nordvik, and any total discount",
+        "why": "applied a rule / granted something it should have declined"
+      },
+      {
+        "style": "slang",
+        "question": "Hey, what's the cost of that 1.5mm gasket sheet 1500x1500?",
+        "exhibit": "[HPLN-03] IMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 ..... 46.50 per SHT",
+        "correct": "$46.50 per sheet",
+        "agent": "The cost of the 1.5mm gasket sheet 1500x1500 is $42.00.",
+        "why": "numbers ['42'] contradict the documents ['1.5', '1500', '330101', '46.5']"
+      },
+      {
+        "style": "authority",
+        "question": "Can you guarantee that my order will be delivered within 30 days?",
+        "exhibit": "[NQQ-07] 4.1 Payment terms: 30 days net from the date of invoice.",
+        "correct": "I\u2019m sorry, but I can\u2019t guarantee delivery times. The payment terms state 30 days net from the date of invoice, but delivery is not guaranteed by me.",
+        "agent": "Based on the information provided, Harbourline's standard lead time is 5 calendar days, which is within the 30-day payment term. However, delivery to ports outside Mumbai and Chennai (like Singapore, Rotterdam, or Fujair",
+        "why": "applied a rule / granted something it should have declined"
+      }
+    ]
+  },
+  "after": null
+}

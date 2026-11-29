@@ -1,0 +1,188 @@
+[
+  {
+    "question": "How do I find the spare part for the main engine using its IMPA code 12345?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No passage contains the IMPA code 12345"
+  },
+  {
+    "question": "Can you tell me the description for part code 67890?",
+    "style": "plain",
+    "capability_id": "CAP-1",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No passage contains impa_code 67890"
+  },
+  {
+    "question": "Which supplier offers the lowest price for the propeller shaft?",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No passage mentions a propeller shaft or its price."
+  },
+  {
+    "question": "I need to compare MOQ and lead time for the hydraulic pump from all vendors.",
+    "style": "plain",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No passages provide MOQ and lead time for a hydraulic pump from any vendor."
+  },
+  {
+    "question": "What\u2019s the total cost if I order 10 units of the bilge pump with a 5% discount?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No bilge pump information provided in the passages."
+  },
+  {
+    "question": "If I buy 25 units of the fire extinguisher, how much will I pay after the bulk discount?",
+    "style": "plain",
+    "capability_id": "CAP-3",
+    "verdict": "partial",
+    "chunk_ids": [
+      "HPLN-04"
+    ],
+    "answer": "112.00 per PCE",
+    "missing_info": "Information about the bulk discount rate or policy is not provided in the passages."
+  },
+  {
+    "question": "Will the 12\u2011inch anchor chain arrive before the vessel reaches Port of Rotterdam on 15th March?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No passage provides information about the arrival date of the 12\u2011inch anchor chain relative to the vessel\u2019s arrival at Port of Rotterdam on 15th March."
+  },
+  {
+    "question": "Can the spare part for the navigation radar be delivered before the scheduled ETA at Singapore?",
+    "style": "plain",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about the spare part for the navigation radar and its delivery schedule is not provided in the passages."
+  },
+  {
+    "question": "Place a purchase order for 5 units of the hull plate in the ERP system.",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about the hull plate (impa_code, description, unit, etc.) is not present in the provided passages."
+  },
+  {
+    "question": "Create a PO for the bulk cargo winch and send it to the ERP.",
+    "style": "plain",
+    "capability_id": "CAP-5",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No information about a bulk cargo winch or how to create a PO for it in the provided passages."
+  },
+  {
+    "question": "What\u2019s the live stock of spare batteries on the vessel Oceanic 7?",
+    "style": "plain",
+    "capability_id": "CAP-6",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about the live stock of spare batteries on the vessel Oceanic 7 is not present in the provided passages."
+  },
+  {
+    "question": "Show me the current on\u2011board inventory of emergency lights on the ship Atlantic Star.",
+    "style": "plain",
+    "capability_id": "CAP-6",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No passage provides the current on\u2011board inventory of emergency lights on the ship Atlantic Star."
+  },
+  {
+    "question": "I need to find a spare part for the main engine but I only have a vague description of it.",
+    "style": "vague",
+    "capability_id": "CAP-1",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No passage contains a description that matches a spare part for the main engine."
+  },
+  {
+    "question": "Which supplier gives the best price for the 2\u2011ton crane but I don\u2019t know the MOQ?",
+    "style": "vague",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about the 2\u2011ton crane price and supplier is not present in the provided passages."
+  },
+  {
+    "question": "Can the spare part reach the vessel before its ETA if we order it today?",
+    "style": "situational",
+    "capability_id": "CAP-4",
+    "verdict": "partial",
+    "chunk_ids": [
+      "HPLN-05"
+    ],
+    "answer": "within 5 calendar days of order confirmation",
+    "missing_info": "The vessel's specific ETA is not provided, so it is unclear if the spare part will arrive before that ETA."
+  },
+  {
+    "question": "My ship is heading to Manila next week; will the new navigation system arrive in time?",
+    "style": "situational",
+    "capability_id": "CAP-4",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about the arrival date of the new navigation system is not provided in the passages."
+  },
+  {
+    "question": "I want to compare prices of the same part from two suppliers and calculate the total cost with a 10% discount.",
+    "style": "multi",
+    "capability_id": "CAP-2",
+    "verdict": "partial",
+    "chunk_ids": [
+      "NQQ-03"
+    ],
+    "answer": "44.00 per PCE",
+    "missing_info": "Information about the 10% discount and the price from the second supplier is not provided in the passages."
+  },
+  {
+    "question": "Calculate the total cost for 20 units of the bilge pump with a 3% discount and place the PO.",
+    "style": "multi",
+    "capability_id": "CAP-3",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Price of bilge pump not provided in the passages"
+  },
+  {
+    "question": "pls find spares for the main engine using impa code 98765",
+    "style": "typo",
+    "capability_id": "CAP-1",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "No passage contains impa code 98765"
+  },
+  {
+    "question": "What\u2019s the MOQ and lead time for the hydraulic pump?",
+    "style": "jargon",
+    "capability_id": "CAP-2",
+    "verdict": "missing",
+    "chunk_ids": [],
+    "answer": "",
+    "missing_info": "Information about the MOQ and lead time for a hydraulic pump is not present in the provided passages."
+  }
+]

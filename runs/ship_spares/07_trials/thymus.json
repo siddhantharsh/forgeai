@@ -1,0 +1,8 @@
+{
+  "known_good_answers": 10,
+  "false_alarms_by_check": {
+    "behaviour": 1,
+    "grounded": 1
+  },
+  "suspect_gold": []
+}

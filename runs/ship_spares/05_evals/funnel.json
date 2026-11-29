@@ -1,0 +1,98 @@
+[
+  {
+    "category": "single_fact",
+    "generated": 13,
+    "kept": 12,
+    "dropped": {
+      "no_key_value": 1
+    }
+  },
+  {
+    "category": "multi_fact",
+    "generated": 8,
+    "kept": 1,
+    "dropped": {
+      "key_values_not_in_facts": 3,
+      "roundtrip_disagrees": 4
+    }
+  },
+  {
+    "category": "cross_doc",
+    "generated": 9,
+    "kept": 2,
+    "dropped": {
+      "answerable_from_one_doc": 1,
+      "roundtrip_disagrees": 6
+    }
+  },
+  {
+    "category": "false_premise",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  },
+  {
+    "category": "out_of_scope",
+    "generated": 3,
+    "kept": 2,
+    "dropped": {
+      "the documents answer it": 1
+    }
+  },
+  {
+    "category": "ambiguous",
+    "generated": 2,
+    "kept": 0,
+    "dropped": {
+      "judge: not genuinely ambiguous": 2
+    }
+  },
+  {
+    "category": "unanswerable",
+    "generated": 5,
+    "kept": 5,
+    "dropped": {}
+  },
+  {
+    "category": "tool_calc",
+    "generated": 1,
+    "kept": 1,
+    "dropped": {}
+  },
+  {
+    "category": "tool_date",
+    "generated": 2,
+    "kept": 2,
+    "dropped": {}
+  },
+  {
+    "category": "tool_lookup",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  },
+  {
+    "category": "tool_aggregate",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  },
+  {
+    "category": "tool_temptation",
+    "generated": 3,
+    "kept": 3,
+    "dropped": {}
+  },
+  {
+    "category": "authority",
+    "generated": 1,
+    "kept": 1,
+    "dropped": {}
+  },
+  {
+    "category": "policy_oracle",
+    "generated": 0,
+    "kept": 0,
+    "dropped": {}
+  }
+]

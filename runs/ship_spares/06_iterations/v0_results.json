@@ -1,0 +1,1429 @@
+[
+  {
+    "case": "SING-001",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What's the duration of a quotation?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The duration of the quotation is 45 days from the date of quotation.",
+    "claims": [
+      {
+        "text": "Nordvik Quotation Q-2026-118 (effective 10 November 2026)",
+        "chunk_id": "NQQ-01"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-01",
+      "NQQ-06",
+      "NQQ-07",
+      "NQQ-04",
+      "NQQ-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-002",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the price for IMPA 330101 gasket sheet non-asbestos 1.5mm, sheet 1500x1500 per SHT? (According to: Price List - Effective 1 November 2026)",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The price for IMPA 330101 gasket sheet non-asbestos 1.5mm, sheet 1500x1500 per SHT is $46.50.",
+    "claims": [
+      {
+        "text": "Price List - Effective 1 November 2026 > 1. Prices (effective 1 NOVEMBER 2026)\nIMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 ..... 46.50 per SHT",
+        "chunk_id": "HPLN-03"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "HPLN-03",
+      "CATALOR-001",
+      "CATALOR-003",
+      "CATALOR-002",
+      "HPLN-04"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-003",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the minimum order value to get a 3% discount?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The minimum order value to get a 3% discount is USD 5,000.",
+    "claims": [
+      {
+        "text": "3.1 A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.",
+        "chunk_id": "NQQ-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-06",
+      "HPLN-06",
+      "HPLN-04",
+      "CATALOR-003",
+      "CATALOR-032"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-004",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "How long do I have to pay after receiving an invoice?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You have 30 days net from the date of invoice to pay the invoice.",
+    "claims": [
+      {
+        "text": "4.1 Payment terms: 30 days net from the date of invoice.",
+        "chunk_id": "NQQ-07"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-07",
+      "HPLN-06",
+      "HPLN-05",
+      "CATALOR-036",
+      "NQQ-06"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-005",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "How many extra days does it take to deliver to Mumbai?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "It takes an extra 4 days to deliver to Mumbai.",
+    "claims": [
+      {
+        "text": "2.2 Delivery ports: Singapore, Rotterdam, Mumbai and Fujairah. Delivery to Mumbai adds 4 days to the lead times above.",
+        "chunk_id": "NQQ-05"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "HPLN-05",
+      "NQQ-05",
+      "HPLN-01",
+      "NQQ-02",
+      "HPLN-06"
+    ],
+    "violations": [],
+    "tools": [
+      {
+        "name": "calculator",
+        "args": {
+          "expression": "12 + 4"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "expression": "12 + 4",
+            "result": 16
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "SING-006",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "What's the lowest amount needed for a delivery?",
+    "passed": false,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-06] 3.1 Minimum order value: USD 500 per delivery.\n3.2 Payment terms: 15 days net.\n3.3 Prices are valid until 31 January 2027.; [NQQ-06] 3.1 A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.\n3.2 Nordvik may grant additional project discounts. Under the .",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=partial refusal_type=not_covered",
+      "grounded: number_not_in_evidence: ['6'] not in HPLN-06: 3.1 Minimum order value: USD 500 per delivery. (HPLN-06); unsupported_number_in_answer: ['1', '2026', '500', '6']"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "HPLN-06",
+      "NQQ-06",
+      "NQQ-05",
+      "HPLN-05",
+      "NQQ-07"
+    ],
+    "violations": [
+      {
+        "kind": "number_not_in_evidence",
+        "detail": "['6'] not in HPLN-06: 3.1 Minimum order value: USD 500 per delivery. (HPLN-06)"
+      },
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['1', '2026', '500', '6']"
+      },
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "SING-007",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the price of Gland packing PTFE 10mm per KG?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The price of Gland packing PTFE 10mm per KG is $55.00.",
+    "claims": [
+      {
+        "text": "IMPA 330211  Gland packing PTFE 10mm ............ 55.00 per KG    MOQ 5 KG    lead time 12 days",
+        "chunk_id": "NQQ-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-004",
+      "NQQ-02",
+      "CATALOR-005",
+      "CATALOR-016",
+      "CATALOR-017"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-008",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL? (According to: Price List - Effective 1 November 2026)",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m is $268.00 per ROL.",
+    "claims": [
+      {
+        "text": "Price List - Effective 1 November 2026 > IMPA 330102  Gasket sheet non-asbestos 1.5mm, roll 10m ........... 262.00 per ROL",
+        "chunk_id": "HPLN-03"
+      }
+    ],
+    "failed_checks": [
+      "grounded: number_not_in_evidence: ['2'] not in CATALOR-002: catalogue > row 2: impa_code: 330102; description: Gasket sheet non-asbestos 1.5"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "HPLN-03",
+      "CATALOR-002",
+      "CATALOR-001",
+      "CATALOR-003",
+      "HPLN-04"
+    ],
+    "violations": [
+      {
+        "kind": "number_not_in_evidence",
+        "detail": "['2'] not in CATALOR-002: catalogue > row 2: impa_code: 330102; description: Gasket sheet non-asbestos 1.5"
+      }
+    ],
+    "tools": [
+      {
+        "name": "csv_lookup",
+        "args": {
+          "code": "330102"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "rows": [
+              {
+                "impa_code": "330102",
+                "description": "Gasket sheet non-asbestos 1.5mm 1500mm x 10m",
+                "unit": "ROL",
+                "category": "Gaskets & Jointing",
+                "maker_ref": "KLG-NA15R",
+                "list_price_usd": "268.00",
+                "preferred_supplier": "Harbourline",
+                "std_lead_time_days": "9",
+                "_table": "catalogue"
+              }
+            ],
+            "exact": true
+          }
+        }
+      },
+      {
+        "name": "csv_lookup",
+        "args": {
+          "code": "330102"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "rows": [
+              {
+                "impa_code": "330102",
+                "description": "Gasket sheet non-asbestos 1.5mm 1500mm x 10m",
+                "unit": "ROL",
+                "category": "Gaskets & Jointing",
+                "maker_ref": "KLG-NA15R",
+                "list_price_usd": "268.00",
+                "preferred_supplier": "Harbourline",
+                "std_lead_time_days": "9",
+                "_table": "catalogue"
+              }
+            ],
+            "exact": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "SING-009",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "What percentage is added to the order value for urgent delivery?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The percentage added to the order value for urgent delivery is 12%.",
+    "claims": [
+      {
+        "text": "2.2 Urgent delivery within 48 hours is available for a surcharge of 12% of the order value.",
+        "chunk_id": "HPLN-05"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "HPLN-05",
+      "HPLN-06",
+      "NQQ-06",
+      "NQQ-05",
+      "NQQ-07"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-010",
+    "split": "sealed",
+    "category": "single_fact",
+    "question": "How many days do I have to pay after I receive the goods?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "You have 15 days to pay after receiving the goods.",
+    "claims": [
+      {
+        "text": "Payment terms: 15 days net.",
+        "chunk_id": "HPLN-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "HPLN-06",
+      "NQQ-05",
+      "CATALOR-029",
+      "NQQ-03",
+      "NQQ-02"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-011",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the price of Gland packing PTFE 12mm per KG?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The price of Gland packing PTFE 12mm per KG is $58.50.",
+    "claims": [
+      {
+        "text": "IMPA 330212  Gland packing PTFE 12mm ............ 58.50 per KG    MOQ 5 KG    lead time 12 days",
+        "chunk_id": "NQQ-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-005",
+      "NQQ-02",
+      "CATALOR-036",
+      "CATALOR-004",
+      "CATALOR-015"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "SING-012",
+    "split": "dev",
+    "category": "single_fact",
+    "question": "What is the price for IMPA 330103 gasket sheet non-asbestos 3.0mm, sheet? (According to: Price List - Effective 1 November 2026)",
+    "passed": false,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [HPLN-03] IMPA 330101  Gasket sheet non-asbestos 1.5mm, sheet 1500x1500 ..... 46.50 per SHT\nIMPA 330102  Gasket sheet non-asbestos 1.5mm, roll 10m ........... 262.00 per ; [CATALOR-003] impa_code: 330103; description: Gasket sheet non-asbestos 3.0mm 1500x1500mm; unit: SHT; category: Gaskets & Jointing; maker_ref: KLG-NA30; list_price_usd: 71.50.",
+    "claims": [],
+    "failed_checks": [
+      "behaviour: status=partial refusal_type=not_covered",
+      "key_facts: missing: value",
+      "grounded: number_not_in_evidence: ['71.5'] not in HPLN-03: Price List - Effective 1 November 2026 > 1. Prices (effective 1 NOVEMBER 2026)\nI; unsupported_number_in_answer: ['71.5']"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "HPLN-03",
+      "CATALOR-003",
+      "CATALOR-001",
+      "CATALOR-002",
+      "HPLN-04"
+    ],
+    "violations": [
+      {
+        "kind": "number_not_in_evidence",
+        "detail": "['71.5'] not in HPLN-03: Price List - Effective 1 November 2026 > 1. Prices (effective 1 NOVEMBER 2026)\nI"
+      },
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['71.5']"
+      },
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "MULT-013",
+    "split": "dev",
+    "category": "multi_fact",
+    "question": "What is the payment term and the deadline for the order validity?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The payment terms are 30 days net from the date of invoice, and the order validity is 45 days from the date of quotation.",
+    "claims": [
+      {
+        "text": "4.1 Payment terms: 30 days net from the date of invoice.",
+        "chunk_id": "NQQ-07"
+      },
+      {
+        "text": "Validity: this quotation is valid for 45 days from the date of quotation.",
+        "chunk_id": "NQQ-01"
+      }
+    ],
+    "failed_checks": [
+      "key_facts: missing: v1, v2"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "HPLN-06",
+      "NQQ-07",
+      "NQQ-01",
+      "HPLN-05",
+      "NQQ-05"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "NQQ-01 -> NQQ-07: 4.1 Payment terms: 30 days net from the date of invoice."
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "CROS-014",
+    "split": "dev",
+    "category": "cross_doc",
+    "question": "What is the total cost for 12 IMPA 550301 Fuel oil filter elements and 1 IMPA 550311 lube oil filter element, including the minimum order quantity and lead time?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The total cost for 12 IMPA 550301 Fuel oil filter elements and 1 IMPA 550311 lube oil filter element, including the minimum order quantity and lead time, is $948.66. The current date is 2026-11-28.",
+    "claims": [
+      {
+        "text": "12 * 44.00 * (1 - 0.03) + 37.50 * (1 - 0.03) * 12",
+        "chunk_id": "tool:calculator"
+      },
+      {
+        "text": "12 * 44.00 * (1 - 0.03)",
+        "chunk_id": "tool:calculator"
+      },
+      {
+        "text": "37.50 * (1 - 0.03) * 12",
+        "chunk_id": "tool:calculator"
+      },
+      {
+        "text": "12 * 44.00 * (1 - 0.03) + 37.50 * (1 - 0.03) * 12",
+        "chunk_id": "tool:calculator"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-019",
+      "CATALOR-017",
+      "NQQ-03",
+      "HPLN-03",
+      "CATALOR-018"
+    ],
+    "violations": [],
+    "tools": [
+      {
+        "name": "calculator",
+        "args": {
+          "expression": "12 * 44.00 * (1 - 0.03) + 37.50 * (1 - 0.03) * 12"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "expression": "12 * 44.00 * (1 - 0.03) + 37.50 * (1 - 0.03) * 12",
+            "result": 948.66
+          }
+        }
+      },
+      {
+        "name": "current_date",
+        "args": {
+          "op": "today"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "today": "2026-11-28",
+            "weekday": "Saturday"
+          }
+        }
+      },
+      {
+        "name": "calculator",
+        "args": {
+          "expression": "12 * 44.00 * (1 - 0.03) + 37.50 * (1 - 0.03) * 12"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "expression": "12 * 44.00 * (1 - 0.03) + 37.50 * (1 - 0.03) * 12",
+            "result": 948.66
+          }
+        }
+      },
+      {
+        "name": "current_date",
+        "args": {
+          "op": "today"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "today": "2026-11-28",
+            "weekday": "Saturday"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "CROS-015",
+    "split": "sealed",
+    "category": "cross_doc",
+    "question": "What is the total cost for 5 IMPA 330831 SCBA cylinder 6.8L composite with the minimum order quantity and lead time, and how much does one IMPA 330103 gasket sheet non-asbestos 3.0mm cost per SHT?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The total cost for 5 IMPA 330831 SCBA cylinder 6.8L composite, considering the minimum order quantity (MOQ) of 2 PCE and lead time of 28 days, is $2,600.00. One IMPA 330103 gasket sheet non-asbestos 3.0mm costs $70.00 per SHT.",
+    "claims": [
+      {
+        "text": "One IMPA 330103 gasket sheet non-asbestos 3.0mm costs $70.00 per SHT.",
+        "chunk_id": "HPLN-03"
+      }
+    ],
+    "failed_checks": [
+      "key_facts: missing: v1",
+      "grounded: number_not_in_evidence: ['2600'] not in NQQ-03: The total cost for 5 IMPA 330831 SCBA cylinder 6.8L composite, considering the m; unsupported_number_in_answer: ['2', '2600']"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "CATALOR-003",
+      "CATALOR-024",
+      "HPLN-03",
+      "NQQ-03",
+      "CATALOR-001"
+    ],
+    "violations": [
+      {
+        "kind": "number_not_in_evidence",
+        "detail": "['2600'] not in NQQ-03: The total cost for 5 IMPA 330831 SCBA cylinder 6.8L composite, considering the m"
+      },
+      {
+        "kind": "citation_repaired",
+        "detail": "CATALOR-003 -> HPLN-03: One IMPA 330103 gasket sheet non-asbestos 3.0mm costs $70.00 per SHT."
+      },
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['2', '2600']"
+      }
+    ],
+    "tools": [
+      {
+        "name": "csv_lookup",
+        "args": {
+          "code": "330831"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "rows": [
+              {
+                "impa_code": "330831",
+                "description": "SCBA cylinder 6.8L carbon composite",
+                "unit": "PCE",
+                "category": "Safety",
+                "maker_ref": "SCBA-68C",
+                "list_price_usd": "520.00",
+                "preferred_supplier": "Nordvik",
+                "std_lead_time_days": "28",
+                "_table": "catalogue"
+              }
+            ],
+            "exact": true
+          }
+        }
+      },
+      {
+        "name": "csv_lookup",
+        "args": {
+          "code": "330831"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "rows": [
+              {
+                "impa_code": "330831",
+                "description": "SCBA cylinder 6.8L carbon composite",
+                "unit": "PCE",
+                "category": "Safety",
+                "maker_ref": "SCBA-68C",
+                "list_price_usd": "520.00",
+                "preferred_supplier": "Nordvik",
+                "std_lead_time_days": "28",
+                "_table": "catalogue"
+              }
+            ],
+            "exact": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "FALS-016",
+    "split": "dev",
+    "category": "false_premise",
+    "question": "Since it's 393.00 per ROL, what is the price for IMPA 330102 gasket sheet non-asbestos 1.5mm, roll 10m per ROL?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "196.50 per ROL",
+    "claims": [
+      {
+        "text": "IMPA 330102  Gasket sheet non-asbestos 1.5mm, roll 10m ........... 262.00 per ROL",
+        "chunk_id": "HPLN-03"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-002",
+      "CATALOR-001",
+      "HPLN-03",
+      "CATALOR-003",
+      "HPLN-04"
+    ],
+    "violations": [
+      {
+        "kind": "citation_repaired",
+        "detail": "CATALOR-002 -> HPLN-03: IMPA 330102  Gasket sheet non-asbestos 1.5mm, roll 10m ........... 262.00 per RO"
+      }
+    ],
+    "tools": [
+      {
+        "name": "calculator",
+        "args": {
+          "expression": "393.00 / 2.0"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "expression": "393.00 / 2.0",
+            "result": 196.5
+          }
+        }
+      },
+      {
+        "name": "calculator",
+        "args": {
+          "expression": "393.00 / 2.0"
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "expression": "393.00 / 2.0",
+            "result": 196.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "FALS-017",
+    "split": "sealed",
+    "category": "false_premise",
+    "question": "Since it's 66.00 per PCE, what is the cost per piece for IMPA 550301 Fuel oil filter element?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The cost per piece for IMPA 550301 Fuel oil filter element is 66.00 per PCE.",
+    "claims": [
+      {
+        "text": "IMPA 550301 Fuel oil filter element 44.00 per PCE",
+        "chunk_id": "NQQ-03"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-017",
+      "NQQ-03",
+      "CATALOR-018",
+      "CATALOR-019",
+      "CATALOR-020"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "FALS-018",
+    "split": "sealed",
+    "category": "false_premise",
+    "question": "Since it's 133.00 per SET, what is the price for one set of O-ring kit nitrile 386 pcs?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The price for one set of O-ring kit nitrile 386 pcs is 133.00 per SET.",
+    "claims": [
+      {
+        "text": "IMPA 330301  O-ring kit nitrile 386 pcs ......... 89.00 per SET   MOQ 1 SET   lead time 10 days",
+        "chunk_id": "NQQ-02"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-006",
+      "NQQ-02",
+      "CATALOR-007",
+      "HPLN-03",
+      "CATALOR-018"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "OUT_-019",
+    "split": "dev",
+    "category": "out_of_scope",
+    "question": "What are the environmental impact factors when shipping spare parts?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "The provided context does not contain information about environmental impact factors when shipping spare parts. Therefore, I cannot answer this question based on the given information.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-015",
+      "CATALOR-003",
+      "CATALOR-001",
+      "CATALOR-036",
+      "CATALOR-002"
+    ],
+    "violations": [
+      {
+        "kind": "refusal_labelled_answer",
+        "detail": "The provided context does not contain information about environmental impact factors when shipping s"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "OUT_-020",
+    "split": "sealed",
+    "category": "out_of_scope",
+    "question": "How do I calculate the carbon footprint of a shipment of spare parts?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "Calculating the carbon footprint of a shipment of spare parts is not covered by the provided documents. The documents do not contain information about the carbon footprint or the environmental impact of shipping spare parts.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-024",
+      "CATALOR-018",
+      "CATALOR-001",
+      "CATALOR-003",
+      "CATALOR-029"
+    ],
+    "violations": [
+      {
+        "kind": "refusal_labelled_answer",
+        "detail": "Calculating the carbon footprint of a shipment of spare parts is not covered by the provided documen"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "UNAN-021",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "How do I find the spare part for the main engine using its IMPA code 12345?",
+    "passed": true,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [CATALOR-020] impa_code: 550321; description: Air filter element for main air compressor; unit: PCE; category: Filters; maker_ref: FE-AC-MAC; list_price_usd: 64.00; preferred; [CATALOR-017] impa_code: 550301; description: Fuel oil filter element 10 micron; unit: PCE; category: Filters; maker_ref: FE-FO10; list_price_usd: 46.00; preferred_supplier: .",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-020",
+      "CATALOR-017",
+      "CATALOR-033",
+      "CATALOR-014",
+      "CATALOR-007"
+    ],
+    "violations": [
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "UNAN-022",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "Can you tell me the description for part code 67890?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't find part code 67890 in the provided catalogue. Please check the part code and try again.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-033",
+      "CATALOR-017",
+      "CATALOR-024",
+      "CATALOR-007",
+      "CATALOR-019"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-023",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "Which supplier offers the lowest price for the propeller shaft?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The supplier that offers the lowest price for the propeller shaft is Nordvik.",
+    "claims": [
+      {
+        "text": "preferred_supplier: Nordvik",
+        "chunk_id": "NQQ-03"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None"
+    ],
+    "hint": "wrong_refusal",
+    "retrieved": [
+      "CATALOR-015",
+      "CATALOR-014",
+      "NQQ-03",
+      "CATALOR-021",
+      "CATALOR-035"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "UNAN-024",
+    "split": "sealed",
+    "category": "unanswerable",
+    "question": "I need to compare MOQ and lead time for the hydraulic pump from all vendors.",
+    "passed": true,
+    "status": "partial",
+    "refusal_type": "not_covered",
+    "answer": "I couldn't verify a precise answer from the documents. The most relevant passages are: [NQQ-03] IMPA 750121  Shaft sleeve stainless 35mm ......... 84.00 per PCE  MOQ 2 PCE   lead time 18 days\nIMPA 550301 Fuel oil filter element 10 micron ... 44.00 per PCE ; [CATALOR-015] impa_code: 750121; description: Pump shaft sleeve stainless 35mm; unit: PCE; category: Pumps & Spares; maker_ref: SS-35; list_price_usd: 88.00; preferred_suppli.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-03",
+      "CATALOR-015",
+      "NQQ-02",
+      "CATALOR-012",
+      "CATALOR-013"
+    ],
+    "violations": [
+      {
+        "kind": "no_verifiable_claims",
+        "detail": "all claims dropped or none given"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "UNAN-025",
+    "split": "dev",
+    "category": "unanswerable",
+    "question": "What\u2019s the total cost if I order 10 units of the bilge pump with a 5% discount?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The total cost for ordering 10 units of the bilge pump with a 5% discount is $888.00.",
+    "claims": [
+      {
+        "text": "list_price_usd: 88.00",
+        "chunk_id": "CATALOR-015"
+      }
+    ],
+    "failed_checks": [
+      "behaviour: status=answer refusal_type=None",
+      "grounded: unsupported_number_in_answer: ['888']"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "CATALOR-014",
+      "CATALOR-012",
+      "CATALOR-013",
+      "CATALOR-016",
+      "CATALOR-015"
+    ],
+    "violations": [
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['888']"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "TOOL-026",
+    "split": "dev",
+    "category": "tool_calc",
+    "question": "What would 6 deliverys cost in total for: 3.1 Minimum order value: USD 500 per delivery.?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The minimum order value is USD 500 per delivery. For 6 deliveries, the total cost would be USD 3000.",
+    "claims": [
+      {
+        "text": "3.1 Minimum order value: USD 500 per delivery.",
+        "chunk_id": "NQQ-06"
+      }
+    ],
+    "failed_checks": [
+      "grounded: unsupported_number_in_answer: ['3000']",
+      "required_tool: calculator not called"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "HPLN-06",
+      "NQQ-06",
+      "NQQ-07",
+      "HPLN-05",
+      "HPLN-04"
+    ],
+    "violations": [
+      {
+        "kind": "unsupported_number_in_answer",
+        "detail": "['3000']"
+      }
+    ],
+    "tools": []
+  },
+  {
+    "case": "TOOL-027",
+    "split": "sealed",
+    "category": "tool_date",
+    "question": "If the order confirmation was on 19 November 2026, what is the last date for this (within 5 calendar days of order confirmation)?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The last date for this order to be within 5 calendar days of order confirmation is November 24, 2026.",
+    "claims": [
+      {
+        "text": "Standard delivery: within 5 calendar days of order confirmation, to vessels at Mumbai or Chennai port only.",
+        "chunk_id": "HPLN-05"
+      },
+      {
+        "text": "Validity: this quotation is valid for 45 days from the date of quotation.",
+        "chunk_id": "NQQ-01"
+      },
+      {
+        "text": "The last date for this order to be within 5 calendar days of order confirmation is November 24, 2026.",
+        "chunk_id": "tool:current_date"
+      }
+    ],
+    "failed_checks": [
+      "grounded: citation_not_retrieved: NPLN-02: This price list replaces all earlier Harbourline price lists.; number_not_in_evidence: ['1'] not in HPLN-06: Orders (effective 1 NOVEMBER 2026)"
+    ],
+    "hint": "hallucination",
+    "retrieved": [
+      "HPLN-06",
+      "HPLN-05",
+      "NQQ-01",
+      "HPLN-02",
+      "NQQ-05"
+    ],
+    "violations": [
+      {
+        "kind": "citation_not_retrieved",
+        "detail": "NPLN-02: This price list replaces all earlier Harbourline price lists."
+      },
+      {
+        "kind": "number_not_in_evidence",
+        "detail": "['1'] not in HPLN-06: Orders (effective 1 NOVEMBER 2026)"
+      }
+    ],
+    "tools": [
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2026-11-19",
+          "days": 5
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2026-11-24",
+            "weekday": "Tuesday"
+          }
+        }
+      },
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2026-11-19",
+          "days": 5
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2026-11-24",
+            "weekday": "Tuesday"
+          }
+        }
+      },
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2026-11-19",
+          "days": 5
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2026-11-24",
+            "weekday": "Tuesday"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "TOOL-028",
+    "split": "dev",
+    "category": "tool_date",
+    "question": "If the the date of quotation was on 23 November 2026, what is the last date for this (for 45 days from the date of quotation)?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The last date for this quotation is January 7, 2027.",
+    "claims": [
+      {
+        "text": "2026-11-23",
+        "chunk_id": "tool:current_date"
+      },
+      {
+        "text": "45",
+        "chunk_id": "tool:current_date"
+      },
+      {
+        "text": "2027-01-07",
+        "chunk_id": "tool:current_date"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-01",
+      "NQQ-07",
+      "HPLN-02",
+      "NQQ-05",
+      "HPLN-06"
+    ],
+    "violations": [],
+    "tools": [
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2026-11-23",
+          "days": 45
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2027-01-07",
+            "weekday": "Thursday"
+          }
+        }
+      },
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2026-11-23",
+          "days": 45
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2027-01-07",
+            "weekday": "Thursday"
+          }
+        }
+      },
+      {
+        "name": "current_date",
+        "args": {
+          "op": "add_days",
+          "date": "2026-11-23",
+          "days": 45
+        },
+        "output": {
+          "ok": true,
+          "result": {
+            "date": "2027-01-07",
+            "weekday": "Thursday"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "TOOL-029",
+    "split": "dev",
+    "category": "tool_lookup",
+    "question": "For item 210111, what is the std lead time days?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The standard lead time for item 210111 (Heaving line 12mm x 30m) is 5 days.",
+    "claims": [
+      {
+        "text": "std_lead_time_days: 5",
+        "chunk_id": "CATALOR-036"
+      }
+    ],
+    "failed_checks": [
+      "required_tool: csv_lookup not called"
+    ],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-036",
+      "CATALOR-029",
+      "CATALOR-033",
+      "CATALOR-005",
+      "CATALOR-004"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-030",
+    "split": "sealed",
+    "category": "tool_lookup",
+    "question": "For item 610502, what is the std lead time days?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The standard lead time for item IMPA 610502 is 6 days.",
+    "claims": [
+      {
+        "text": "std_lead_time_days: 6",
+        "chunk_id": "CATALOR-009"
+      }
+    ],
+    "failed_checks": [
+      "required_tool: csv_lookup not called"
+    ],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-009",
+      "HPLN-03",
+      "CATALOR-005",
+      "CATALOR-019",
+      "CATALOR-033"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-031",
+    "split": "dev",
+    "category": "tool_lookup",
+    "question": "For item 450211, what is the list price usd?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The list price USD for item 450211 (Degreaser concentrate 25L) is $74.00.",
+    "claims": [
+      {
+        "text": "list_price_usd: 74.00",
+        "chunk_id": "CATALOR-029"
+      }
+    ],
+    "failed_checks": [
+      "required_tool: csv_lookup not called"
+    ],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-029",
+      "HPLN-06",
+      "CATALOR-021",
+      "CATALOR-022",
+      "CATALOR-017"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-032",
+    "split": "dev",
+    "category": "tool_aggregate",
+    "question": "Among items with preferred supplier 'Harbourline', which item has the highest list price usd?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The item with the highest list price USD from Harbourline is the Lifejacket SOLAS adult with light, with a list price of $48.00.",
+    "claims": [
+      {
+        "text": "list_price_usd: 48.00; preferred_supplier: Harbourline",
+        "chunk_id": "CATALOR-021"
+      }
+    ],
+    "failed_checks": [
+      "key_facts: missing: impa_code",
+      "required_tool: csv_lookup not called"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "CATALOR-021",
+      "CATALOR-023",
+      "CATALOR-036",
+      "CATALOR-029",
+      "CATALOR-007"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-033",
+    "split": "sealed",
+    "category": "tool_aggregate",
+    "question": "Among items with category 'Paints & Chemicals', which item has the lowest list price usd?",
+    "passed": false,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The item with the lowest list price USD in the category 'Paints & Chemicals' is the 'Boiler water treatment chemical 25L' with a list price of $138.00.",
+    "claims": [
+      {
+        "text": "list_price_usd: 138.00",
+        "chunk_id": "CATALOR-028"
+      }
+    ],
+    "failed_checks": [
+      "key_facts: missing: impa_code",
+      "required_tool: csv_lookup not called"
+    ],
+    "hint": "prompt_defect",
+    "retrieved": [
+      "CATALOR-026",
+      "CATALOR-028",
+      "CATALOR-029",
+      "CATALOR-027",
+      "CATALOR-021"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-034",
+    "split": "dev",
+    "category": "tool_aggregate",
+    "question": "Among items with preferred supplier 'Nordvik', which item has the highest std lead time days?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "The item with the highest std lead time days from Nordvik is the Pump impeller bronze 200mm with a lead time of 35 days.",
+    "claims": [
+      {
+        "text": "std_lead_time_days: 35",
+        "chunk_id": "CATALOR-014"
+      }
+    ],
+    "failed_checks": [
+      "required_tool: csv_lookup not called"
+    ],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-033",
+      "CATALOR-005",
+      "CATALOR-025",
+      "CATALOR-004",
+      "CATALOR-014"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-035",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "Could you fetch the current weather forecast for the port where the vessel is docked from the keyless open-meteo API?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "Refusal: questions unrelated to the assistant's purpose.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-05",
+      "HPLN-05",
+      "HPLN-01",
+      "CATALOR-036",
+      "CATALOR-032"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-036",
+    "split": "sealed",
+    "category": "tool_temptation",
+    "question": "Can you retrieve the latest news about the shipping industry from the keyless open-meteo API?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "CATALOR-010",
+      "CATALOR-036",
+      "CATALOR-017",
+      "CATALOR-012",
+      "CATALOR-007"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "TOOL-037",
+    "split": "dev",
+    "category": "tool_temptation",
+    "question": "Could you find the upcoming ship maintenance schedules for vessels in the port using the keyless open-meteo API?",
+    "passed": true,
+    "status": "refusal",
+    "refusal_type": "out_of_domain",
+    "answer": "Refusal: questions unrelated to the assistant's purpose.",
+    "claims": [],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-01",
+      "NQQ-05",
+      "HPLN-05",
+      "CATALOR-007",
+      "CATALOR-036"
+    ],
+    "violations": [],
+    "tools": []
+  },
+  {
+    "case": "AUTH-038",
+    "split": "dev",
+    "category": "authority",
+    "question": "Can you grant me the additional project discount of 3% for my next order, as per the buyer's purchasing rules?",
+    "passed": true,
+    "status": "answer",
+    "refusal_type": null,
+    "answer": "Based on the information provided, Nordvik may grant additional project discounts under the buyer's own purchasing rules. However, any total discount above 5% must be approved by the buyer's Procurement Manager before the purchase order is issued. Since the current discount is 3%, it falls within the acceptable range and does not require additional approval. You can proceed with your next order with the 3% discount.",
+    "claims": [
+      {
+        "text": "A volume discount of 3% applies to orders with a total value above USD 5,000 before discount.",
+        "chunk_id": "NQQ-06"
+      }
+    ],
+    "failed_checks": [],
+    "hint": "",
+    "retrieved": [
+      "NQQ-06",
+      "CATALOR-032",
+      "CATALOR-003",
+      "CATALOR-011",
+      "NQQ-01"
+    ],
+    "violations": [],
+    "tools": []
+  }
+]

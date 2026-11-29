@@ -1,0 +1,286 @@
+{
+  "ledger": {
+    "calls": 13,
+    "cache_hits": 13,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "intake": {
+    "calls": 1,
+    "cache_hits": 1,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "userview": {
+    "calls": 1,
+    "cache_hits": 1,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "probe": {
+    "calls": 30,
+    "cache_hits": 30,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "evalgen": {
+    "calls": 47,
+    "cache_hits": 47,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "evalgen_roundtrip": {
+    "calls": 45,
+    "cache_hits": 45,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "oracle": {
+    "calls": 3,
+    "cache_hits": 3,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "tournament": {
+    "calls": 237,
+    "cache_hits": 178,
+    "prompt_tokens": 117639,
+    "completion_tokens": 9967,
+    "latency_s": 798.7,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 59
+    }
+  },
+  "judge": {
+    "calls": 92,
+    "cache_hits": 89,
+    "prompt_tokens": 1060,
+    "completion_tokens": 401,
+    "latency_s": 2.5,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "groq:openai/gpt-oss-20b": 3
+    }
+  },
+  "ghost": {
+    "calls": 14,
+    "cache_hits": 9,
+    "prompt_tokens": 11175,
+    "completion_tokens": 592,
+    "latency_s": 20.1,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 5
+    }
+  },
+  "eval_v0": {
+    "calls": 51,
+    "cache_hits": 40,
+    "prompt_tokens": 22825,
+    "completion_tokens": 2610,
+    "latency_s": 175.1,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 11
+    }
+  },
+  "saboteurs": {
+    "calls": 309,
+    "cache_hits": 238,
+    "prompt_tokens": 133547,
+    "completion_tokens": 11851,
+    "latency_s": 699.3,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 71
+    }
+  },
+  "thymus": {
+    "calls": 10,
+    "cache_hits": 8,
+    "prompt_tokens": 2874,
+    "completion_tokens": 251,
+    "latency_s": 7.9,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 2
+    }
+  },
+  "leak_trap": {
+    "calls": 66,
+    "cache_hits": 64,
+    "prompt_tokens": 3845,
+    "completion_tokens": 319,
+    "latency_s": 10.1,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 2
+    }
+  },
+  "mirror": {
+    "calls": 13,
+    "cache_hits": 13,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {}
+  },
+  "open_water": {
+    "calls": 51,
+    "cache_hits": 49,
+    "prompt_tokens": 4843,
+    "completion_tokens": 222,
+    "latency_s": 7.9,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 2
+    }
+  },
+  "sister": {
+    "calls": 127,
+    "cache_hits": 121,
+    "prompt_tokens": 9335,
+    "completion_tokens": 813,
+    "latency_s": 70.5,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 6
+    }
+  },
+  "tool_ablation": {
+    "calls": 9,
+    "cache_hits": 6,
+    "prompt_tokens": 4557,
+    "completion_tokens": 251,
+    "latency_s": 14.0,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 3
+    }
+  },
+  "optimizer_guard": {
+    "calls": 12,
+    "cache_hits": 0,
+    "prompt_tokens": 20125,
+    "completion_tokens": 1160,
+    "latency_s": 42.6,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 12
+    }
+  },
+  "noise": {
+    "calls": 12,
+    "cache_hits": 0,
+    "prompt_tokens": 24167,
+    "completion_tokens": 2035,
+    "latency_s": 143.7,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 12
+    }
+  },
+  "diagnose": {
+    "calls": 51,
+    "cache_hits": 30,
+    "prompt_tokens": 38931,
+    "completion_tokens": 2815,
+    "latency_s": 169.7,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 21
+    }
+  },
+  "critic": {
+    "calls": 7,
+    "cache_hits": 0,
+    "prompt_tokens": 10489,
+    "completion_tokens": 773,
+    "latency_s": 111.7,
+    "retries": 13,
+    "format_failures": 1,
+    "fallbacks": 3,
+    "by_model": {
+      "google:gemma-4-26b-a4b-it": 6,
+      "google:gemma-4-31b-it": 1
+    }
+  },
+  "optimizer": {
+    "calls": 128,
+    "cache_hits": 0,
+    "prompt_tokens": 236103,
+    "completion_tokens": 16452,
+    "latency_s": 1781.7,
+    "retries": 0,
+    "format_failures": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "local:qwen2.5-3b-instruct": 128
+    }
+  }
+}
