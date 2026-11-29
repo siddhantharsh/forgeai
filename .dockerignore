@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+.venv
+.cache
+.data
+**/__pycache__
+runs/web-*
+runs/ui-*

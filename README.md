@@ -62,7 +62,7 @@ model set or eval set change.
 | Factory vs human | `forge compare` | `runs/hr_shore/compare_human.md` |
 | Regression mode | `forge resurvey` | `runs/ship_spares/resurvey/` |
 | UI | `forge ui` (web app), `forge ui --classic` (Gradio) | demo video |
-| Hosting | **not done**: the app runs locally | |
+| Hosting | `Dockerfile`, `render.yaml` (Render free tier) | visitors bring their own API keys |
 
 **Ambiguous phrasing.** The demo eval sets ended up with no ambiguous cases: every model-written one failed the
 ambiguity check. The factory now also builds them in code, from places where the documents give several values. They
@@ -189,7 +189,10 @@ The sample sizes are small, so read the intervals, not just the percentages.
 - **Web app:** `forge ui` serves a local site (FastAPI): results and trial reports, chat with sources and guard
   decisions, builds with a live log, and an install guide. On the Chat and Build pages you can pick a provider (Groq,
   Cerebras, OpenRouter, Google, Mistral, any OpenAI-compatible URL, or the local server) and use your own key.
-  `forge ui --classic` is the Gradio version. It listens on this machine only; it is not hosted.
+  `forge ui --classic` is the Gradio version. By default it listens on this machine only.
+- **Online demo:** `Dockerfile` and `render.yaml` host it on a free Render service. No language model runs there:
+  visitors use their own API keys (the server's keys are never used), see only their own builds, and can upload up to
+  5 MB. It needs about 310 MB of memory; a free service sleeps after 15 idle minutes and forgets web builds on restart.
 - **Accounts (optional):** with a Firebase web config in `.env`, users sign in (email and password), keep their own
   model keys encrypted on the machine running ForgeAI (not in Firebase, never sent back to the browser) and see only
   their own web builds. The token checks and the key store have tests; the sign-in screens have **not** been run

@@ -332,3 +332,30 @@ def test_naming_the_source_is_not_an_unsupported_figure():
     said = ("The cap is 90 dollars, per Section 5.1 and 5.2 of the Lodging Policy - Version 3, effective 1 April 2025. "
             "Late claims get 45 days.")
     assert numbers(figures_only(said, [passage])) == numbers("90 45")  # real figures are still checked
+
+
+def test_public_copy_never_spends_the_servers_keys_and_separates_visitors(monkeypatch, tmp_path):
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from forgeai.web import auth, server
+
+    for k in ("FIREBASE_API_KEY", "FIREBASE_PROJECT_ID"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("FORGE_PUBLIC", "1")
+    monkeypatch.setenv("GROQ_API_KEY", "owner-key-must-not-be-used")
+    monkeypatch.setenv("RENDER_EXTERNAL_HOSTNAME", "demo.example")
+    assert not auth.share_env_keys()
+    web = TestClient(server.app, base_url="http://demo.example")
+    me, other = "a" * 32, "b" * 32
+    head = {"x-forge": "1", "x-visitor": me}
+    st = web.get("/api/status", headers=head).json()
+    assert st["public"] and not st["default_allowed"] and not any(p["has_key"] for p in st["providers"])
+    assert {"local", "custom"}.isdisjoint(p["id"] for p in st["providers"])
+    assert web.post("/api/models", json={"provider": "groq"}, headers=head).status_code == 400  # no key of their own
+    assert web.post("/api/models", json={"provider": "custom", "base_url": "http://127.0.0.1"}, headers=head).status_code == 400
+    assert web.get("/healthz", headers={"host": "10.0.0.7"}).status_code == 200
+    assert web.get("/", headers={"host": "evil.example"}).status_code == 403
+    run = tmp_path / "web-1"
+    run.mkdir()
+    (run / "owner").write_text(f"visitor:{me}")
+    assert server.visible(run, f"visitor:{me}") and not server.visible(run, f"visitor:{other}") and not server.visible(run, None)

@@ -40,8 +40,13 @@ app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
 @app.middleware("http")
 async def local_only(request: Request, call_next):
+    if request.url.path == "/healthz":  # platform health checks come with an internal host name
+        return JSONResponse({"ok": True})
     host = (request.headers.get("host") or "").rsplit(":", 1)[0]
-    if host not in ("127.0.0.1", "localhost"):
+    allowed = {"127.0.0.1", "localhost"}
+    if auth.public():  # the platform tells us our public name
+        allowed |= {os.environ.get("RENDER_EXTERNAL_HOSTNAME", ""), *os.environ.get("FORGE_HOSTS", "").split(",")} - {""}
+    if host not in allowed:
         return JSONResponse({"detail": "this app only answers on this machine"}, status_code=403)
     if request.method == "POST" and request.headers.get("x-forge") != "1":
         return JSONResponse({"detail": "missing request header"}, status_code=403)
@@ -91,7 +96,8 @@ def media(name: str):
 def visible(d: Path, uid: str | None) -> bool:
     """A run built on the website belongs to whoever built it; the committed demo runs are everyone's."""
     owner = d / "owner"
-    return not owner.exists() or (uid is not None and owner.read_text() == uid) or auth.config() is None
+    return (not owner.exists() or (uid is not None and owner.read_text() == uid)
+            or (auth.config() is None and not auth.public()))
 
 
 def _viewer(request: Request) -> str | None:
@@ -185,15 +191,25 @@ def _local_up() -> bool:
         return False
 
 
+# on a public copy there is no local model, and a custom URL would let anyone make the server call any address
+BLOCKED_WHEN_PUBLIC = ("local", "custom")
+
+
+def _check_provider(provider: str) -> None:
+    if auth.public() and provider in BLOCKED_WHEN_PUBLIC:
+        raise HTTPException(400, "this option is only available when you run ForgeAI on your own computer")
+
+
 @app.get("/api/status")
 def status(uid: str | None = Depends(_viewer)):
     from ..gateway.choice import PROVIDERS
 
     saved = set(auth.load_keys(uid)) if uid else set()
-    return {"local": _local_up(), "accounts": auth.config() is not None, "default_allowed": auth.share_env_keys(), "providers": [
+    return {"local": _local_up(), "accounts": auth.config() is not None, "default_allowed": auth.share_env_keys(),
+            "public": auth.public(), "providers": [
         {"id": k, "label": v["label"], "saved": k in saved,
          "has_key": k in saved or bool(auth.share_env_keys() and v["key_env"] and os.environ.get(v["key_env"]))}
-        for k, v in PROVIDERS.items()]}
+        for k, v in PROVIDERS.items() if not (auth.public() and k in BLOCKED_WHEN_PUBLIC)]}
 
 
 @app.get("/api/auth/config")
@@ -203,7 +219,7 @@ def auth_config():
 
 @app.get("/api/keys")
 def keys(uid: str | None = Depends(auth.user)):
-    return {"saved": sorted(auth.load_keys(uid)) if uid else []}
+    return {"saved": sorted(auth.load_keys(uid)) if uid and auth.config() else []}
 
 
 @app.post("/api/keys")
@@ -211,7 +227,7 @@ def set_key(body: dict, uid: str | None = Depends(auth.user)):
     from ..gateway.choice import PROVIDERS
 
     provider = str(body.get("provider", ""))
-    if uid is None:
+    if uid is None or auth.config() is None:
         raise HTTPException(400, "accounts are not set up: keys come from .env or the page")
     if provider not in PROVIDERS or provider == "local":
         raise HTTPException(400, "unknown provider")
@@ -224,6 +240,7 @@ def models(body: dict, uid: str | None = Depends(auth.user)):
     from ..gateway.choice import list_models
 
     provider = str(body.get("provider", ""))
+    _check_provider(provider)
     try:
         return {"models": list_models(provider, _key_for(uid, provider, str(body.get("key", ""))), str(body.get("base_url", "")))}
     except (ValueError, httpx.HTTPError) as e:
@@ -249,6 +266,7 @@ def _chosen(choice: dict | None, uid: str | None = None):
             raise HTTPException(400, "choose a provider and add your API key")
         return None
     provider, model, grader, typed, base_url = (str(choice.get(k, "")) for k in ("provider", "model", "grader", "key", "base_url"))
+    _check_provider(provider)
     try:
         return gateway_for(provider, model, grader, _key_for(uid, provider, typed), base_url)
     except ValueError as e:
@@ -324,6 +342,13 @@ def start_build(brief: str = Form(...), profile: str = Form("light"), choice: st
         raise HTTPException(400, "the local model server is not running: pick a provider with a key, or start scripts/serve_local.sh")
     docs_in = [(Path(f.filename or "").name, f) for f in files]
     docs_in = [(n, f) for n, f in docs_in if Path(n).suffix.lower() in DOC_TYPES]
+    if auth.public():
+        if uid is None:
+            raise HTTPException(400, "reload the page and try again")
+        if len(docs_in) > 8 or len(brief) > 4000 or sum(f.size or 0 for _, f in docs_in) > 5_000_000:
+            raise HTTPException(413, "the online demo takes up to 8 documents, 5 MB in total, and a short brief")
+        if profile != "light":
+            raise HTTPException(400, "the online demo builds the light profile only")
     if not docs_in:
         raise HTTPException(400, f"upload at least one document ({', '.join(sorted(DOC_TYPES))})")
     from ..gateway import llm
@@ -370,7 +395,7 @@ def page(slug: str):
     return _layout(slug)
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def home():
     return _layout("")
 
@@ -378,5 +403,8 @@ def home():
 def main(port: int = 7860):
     import uvicorn
 
-    print(f"ForgeAI web app: http://127.0.0.1:{port}")
-    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
+    host = "127.0.0.1"
+    if auth.public():
+        host, port = "0.0.0.0", int(os.environ.get("PORT", port))
+    print(f"ForgeAI web app on {host}:{port}{' (public: visitors bring their own keys)' if auth.public() else ''}")
+    uvicorn.run(app, host=host, port=port, log_level="warning")

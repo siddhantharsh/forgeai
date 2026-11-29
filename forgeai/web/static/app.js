@@ -19,10 +19,18 @@ function paintAccount() {
   const link = document.querySelector('.nav nav a[href="/account"]');
   if (link) link.textContent = account.user ? account.user.email.split("@")[0] : "Sign in";
 }
+/* a random id kept in this browser: on a public copy it keeps one visitor's builds apart from another's */
+const visitor = (() => {
+  try {
+    let v = localStorage.getItem("forge-visitor");
+    if (!v) { v = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join(""); localStorage.setItem("forge-visitor", v); }
+    return v;
+  } catch (e) { return ""; }
+})();
 const api = async (url, opts = {}) => {
   await accountReady;
   const token = account.user ? { Authorization: `Bearer ${await account.user.getIdToken()}` } : {};
-  const r = await fetch(url, { ...opts, headers: { "X-Forge": "1", ...token, ...(opts.headers || {}) } });
+  const r = await fetch(url, { ...opts, headers: { "X-Forge": "1", "X-Visitor": visitor, ...token, ...(opts.headers || {}) } });
   if (!r.ok) { let d = r.statusText; try { d = (await r.json()).detail || d; } catch (e) {} throw new Error(d); }
   return r.json();
 };
@@ -49,7 +57,7 @@ async function modelPanel(host) {
   for (const i of [model, grader]) { i.type = "text"; i.setAttribute("list", list.id); i.autocomplete = "off"; }
   model.placeholder = "load models, then choose"; grader.placeholder = "a different model is better";
   if (status.default_allowed) provider.append(new Option("This machine's default", "default"));
-  else if (choice.provider === "default") choice.provider = "cerebras";
+  else if (!choice.provider || choice.provider === "default") choice.provider = "groq";
   provider.append(...status.providers.map(p => new Option(p.label, p.id)));
   const keyField = field("Your API key", key), baseField = field("Base URL", base), modelField = field("Agent model", model),
         graderField = field("Grading model", grader), hint = el("p", "dim");
@@ -87,6 +95,12 @@ async function modelPanel(host) {
   for (const i of [key, base, model, grader]) i.oninput = keep;
   host.replaceChildren(field("Provider", provider), baseField, keyField, load, modelField, graderField, list, note, hint);
   redraw();
+  if (status.public) {
+    host.append(el("p", "dim", "Online demo: no model runs on this server. Use your own API key; a free key is enough to chat."));
+    const profile = document.querySelector('#buildform select[name="profile"]');
+    if (profile) { profile.value = "light"; [...profile.options].forEach(o => { o.disabled = o.value !== "light"; }); }
+    if (choice.key) fill();
+  }
 }
 const modelChoice = () => { const c = saved(); return c.provider && c.provider !== "default" ? c : null; };
 

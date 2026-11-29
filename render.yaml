@@ -1,0 +1,7 @@
+# Render blueprint: New -> Blueprint -> pick this repository. No secrets are needed: visitors use their own keys.
+services:
+  - type: web
+    name: forgeai
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz

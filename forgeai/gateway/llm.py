@@ -281,6 +281,8 @@ class Gateway:
         cache: bool = True,
         tag: str = "",
     ) -> LLMResult:
+        if os.environ.get("FORGE_PUBLIC") == "1":
+            cache = False  # a shared server must never hand one visitor an answer produced for another
         msgs = [dict(m) for m in messages]
         if schema is not None:
             hint = getattr(schema, "__prompt_hint__", None) or _schema_hint(schema)

@@ -39,8 +39,15 @@ def config() -> dict | None:
     return c
 
 
+def public() -> bool:
+    """A hosted copy that strangers can open: visitors bring their own keys and see only their own builds."""
+    return os.environ.get("FORGE_PUBLIC") == "1"
+
+
 def share_env_keys() -> bool:
-    """May signed-in users spend the keys in this machine's .env? Off by default once accounts are on."""
+    """May users spend the keys in this machine's environment? Never on a public copy; off once accounts are on."""
+    if public():
+        return False
     return config() is None or os.environ.get("FORGE_SHARE_ENV_KEYS") == "1"
 
 
@@ -74,6 +81,9 @@ def user(request: Request) -> str | None:
     """The signed-in user's id; None when accounts are off; 401 when they are on and the caller is not signed in."""
     c = config()
     if c is None:
+        if public():  # no accounts: a random id the visitor's browser keeps tells their builds apart
+            visitor = request.headers.get("x-visitor", "")
+            return f"visitor:{visitor}" if len(visitor) >= 24 and visitor.isalnum() else None
         return None
     header = request.headers.get("authorization", "")
     if not header.startswith("Bearer "):

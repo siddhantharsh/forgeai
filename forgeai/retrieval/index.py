@@ -3,6 +3,7 @@ optional cross-encoder rerank. Works on any list of chunks, so twin / ghost corp
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import threading
 from dataclasses import dataclass
@@ -46,7 +47,9 @@ def embedder():
         if _EMB is None:
             from fastembed import TextEmbedding
 
-            _EMB = TextEmbedding(EMBED_MODEL, cache_dir=str(CACHE_DIR))
+            # small servers (512 MB): one thread and no memory arena keep the footprint near 300 MB
+            low = {"threads": 1, "enable_cpu_mem_arena": False} if os.environ.get("FORGE_LOW_MEMORY") == "1" else {}
+            _EMB = TextEmbedding(EMBED_MODEL, cache_dir=str(CACHE_DIR), **low)
     return _EMB
 
 
@@ -66,7 +69,7 @@ def embed(texts: list[str]) -> np.ndarray:
     keys = [hashlib.sha1(t.encode()).hexdigest() for t in texts]
     missing = [t for t, k in zip(texts, keys) if k not in _VEC_CACHE]
     if missing:
-        vecs = list(embedder().embed(missing, batch_size=32))
+        vecs = list(embedder().embed(missing, batch_size=4 if os.environ.get("FORGE_LOW_MEMORY") == "1" else 32))
         for t, v in zip(missing, vecs):
             _VEC_CACHE[hashlib.sha1(t.encode()).hexdigest()] = np.asarray(v, dtype=np.float32)
     m = np.stack([_VEC_CACHE[k] for k in keys]) if keys else np.zeros((0, 384), np.float32)
