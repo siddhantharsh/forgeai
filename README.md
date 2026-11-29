@@ -12,6 +12,9 @@ forge resurvey runs/<run> --docs ./docs_v2         # documents changed: what bro
 forge ui                                           # web app: results, chat, build, install guide  (http://127.0.0.1:7860)
 ```
 
+**Live demo:** <https://forgeai-z2ac.onrender.com>. Browse the results and the video freely; chat and builds use your own
+API key (a free Groq key is enough to chat). It is a free server: if it has been idle, the first page takes about a minute.
+
 A narrated walkthrough video (about 7 minutes) is at [`forgeai/web/static/media/demo.mp4`](forgeai/web/static/media/demo.mp4); the web app's
 landing page plays it. Its screens were retimed to the narration; the stretch of the live build marked "2x speed" runs
 at twice real time.
@@ -62,7 +65,7 @@ model set or eval set change.
 | Factory vs human | `forge compare` | `runs/hr_shore/compare_human.md` |
 | Regression mode | `forge resurvey` | `runs/ship_spares/resurvey/` |
 | UI | `forge ui` (web app), `forge ui --classic` (Gradio) | demo video |
-| Hosting | `Dockerfile`, `render.yaml` (Render free tier) | visitors bring their own API keys |
+| Hosting | <https://forgeai-z2ac.onrender.com> (Render free tier) | visitors bring their own API keys |
 
 **Ambiguous phrasing.** The demo eval sets ended up with no ambiguous cases: every model-written one failed the
 ambiguity check. The factory now also builds them in code, from places where the documents give several values. They
