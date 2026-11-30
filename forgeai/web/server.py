@@ -5,9 +5,12 @@ checks the Host header (DNS rebinding) and requires a custom header on every POS
 """
 from __future__ import annotations
 
+import base64
+import hashlib
 import html
 import json
 import os
+import re
 import shutil
 import threading
 import time
@@ -35,6 +38,32 @@ REPORTS = [("certificate.md", "Certificate"), ("requirements.md", "Requirements"
            ("resurvey/resurvey.md", "Regression"), ("compare_human.md", "Manual baseline"), ("build.log", "Build log")]
 
 app = FastAPI(title="ForgeAI", docs_url=None, redoc_url=None, openapi_url=None)
+
+THEME_SCRIPT = "try{var t=localStorage.getItem('forge-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}"
+KEY_SHAPES = re.compile(r"(gsk_|csk-|sk-or-v1-|sk-|AIza|hf_)[A-Za-z0-9_\-*]{8,}")
+
+
+def scrub(text: str, *keys: str) -> str:
+    """Remove API keys from text before it reaches a browser or a log (some providers echo them in error messages)."""
+    for k in keys:
+        if k and len(k) > 8:
+            text = text.replace(k, "[your key]")
+    return KEY_SHAPES.sub("[a key]", text)
+
+
+def _security_headers() -> dict[str, str]:
+    theme = base64.b64encode(hashlib.sha256(THEME_SCRIPT.encode()).digest()).decode()
+    csp = ("default-src 'self'; "
+           f"script-src 'self' https://www.gstatic.com 'sha256-{theme}'; "
+           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; "
+           "img-src 'self' data:; media-src 'self'; "
+           "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com; "
+           "object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+    headers = {"Content-Security-Policy": csp, "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
+               "Referrer-Policy": "same-origin"}
+    if auth.public():
+        headers["Strict-Transport-Security"] = "max-age=31536000"
+    return headers
 app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
 
@@ -50,7 +79,9 @@ async def local_only(request: Request, call_next):
         return JSONResponse({"detail": "this app only answers on this machine"}, status_code=403)
     if request.method == "POST" and request.headers.get("x-forge") != "1":
         return JSONResponse({"detail": "missing request header"}, status_code=403)
-    return await call_next(request)
+    response = await call_next(request)
+    response.headers.update(_security_headers())
+    return response
 
 
 # ------------------------------------------------------------------ pages
@@ -68,7 +99,7 @@ def _layout(slug: str) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="/static/app.css">
-<script>try{{var t=localStorage.getItem('forge-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script>{THEME_SCRIPT}</script>
 </head>
 <body class="page-{name}">
 <header class="nav">
@@ -244,7 +275,7 @@ def models(body: dict, uid: str | None = Depends(auth.user)):
     try:
         return {"models": list_models(provider, _key_for(uid, provider, str(body.get("key", ""))), str(body.get("base_url", "")))}
     except (ValueError, httpx.HTTPError) as e:
-        raise HTTPException(400, str(e)[:200])
+        raise HTTPException(400, scrub(str(e), str(body.get("key", "")))[:200])
 
 
 def _key_for(uid: str | None, provider: str, typed: str) -> str:
@@ -312,7 +343,9 @@ def chat(body: dict, uid: str | None = Depends(auth.user)):
     try:
         a = r.answer(question, history=history, stage="web_chat")
     except Exception as e:  # no model reachable, rate limit: say which, don't 500
-        raise HTTPException(503, f"no model could answer: {type(e).__name__}: {str(e)[:300]}")
+        typed = str((body.get("model") or {}).get("key", ""))
+        used = gw.keys.values() if gw is not None else ()
+        raise HTTPException(503, f"no model could answer: {type(e).__name__}: {scrub(str(e), typed, *used)[:300]}")
     return {"status": a.status, "refusal_type": a.refusal_type, "answer": a.answer, "handoff": a.handoff,
             "claims": [c.model_dump() for c in a.claims],
             "tools": [{"name": t["name"], "args": t["args"], "output": json.dumps(t["output"], default=str)[:300]} for t in a.tool_trace],
@@ -372,7 +405,7 @@ def start_build(brief: str = Form(...), profile: str = Form("light"), choice: st
             build(out / "brief_input.md", docs, out, unattended=True, profile="fleet" if profile == "light" else profile,
                   gw=gw or llm.Gateway())
         except Exception as e:  # shown in the log panel
-            state["error"] = f"{type(e).__name__}: {e}"[:600]
+            state["error"] = scrub(f"{type(e).__name__}: {e}", *(gw.keys.values() if gw is not None else ()))[:600]
         state["done"] = True
 
     threading.Thread(target=work, daemon=True).start()
@@ -385,7 +418,7 @@ def build_status(name: str, uid: str | None = Depends(auth.user)):
     if not state or state.get("owner") != uid:
         raise HTTPException(404, "unknown build")
     log = RUNS / name / "build.log"
-    return {"log": log.read_text()[-20000:] if log.exists() else "starting...", **state}
+    return {"log": scrub(log.read_text()[-20000:]) if log.exists() else "starting...", "done": state["done"], "error": state["error"]}
 
 
 @app.get("/{slug}", response_class=HTMLResponse)

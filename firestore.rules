@@ -1,0 +1,16 @@
+rules_version = '2';
+// Each signed-in user can reach only their own vault record, which holds one encrypted text field. Everything else is closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /vaults/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['blob'])
+        && request.resource.data.blob is string
+        && request.resource.data.blob.size() < 8000;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

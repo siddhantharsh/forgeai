@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+
 from forgeai.agentdef import AgentDef, Bullet, ContractSpec, PromptSpec
 from forgeai.evals.generate import variants_for
 from forgeai.evals.schema import EvalCase, KeyFact
@@ -108,6 +109,16 @@ def test_judge_partial_refusal_fails():
     a = _run(AgentStep(status="refusal", refusal_type="not_covered", answer="I can't confirm, but it's INR 4,500.",
                        claims=[Claim(text="INR 4,500 per site visit", chunk_id="POL-01")]))
     assert not judge(case, a, None, use_llm=False).passed
+
+
+@pytest.fixture(autouse=True)
+def _no_local_account_settings(monkeypatch):
+    """A developer's .env (accounts, vault secret) must not change what the tests check."""
+    import forgeai.gateway.llm  # noqa: F401  (loads .env once, before it is cleared)
+
+    for k in ("FIREBASE_API_KEY", "FIREBASE_AUTH_DOMAIN", "FIREBASE_PROJECT_ID", "FIREBASE_APP_ID", "FORGE_VAULT_SECRET",
+              "FORGE_PUBLIC", "FORGE_SHARE_ENV_KEYS"):
+        monkeypatch.delenv(k, raising=False)
 
 
 # ----------------------------------------------------------------- tools, stats, parsing
@@ -268,6 +279,7 @@ def test_firebase_token_checks_and_encrypted_key_vault(tmp_path, monkeypatch):
             auth.verify(bad, "proj", key_for=keys)
 
     monkeypatch.setattr(auth, "DATA", tmp_path / "data")
+    monkeypatch.delenv("FORGE_VAULT_SECRET", raising=False)  # this part checks the on-disk vault
     auth.save_key("u1", "groq", "secret-value-123")
     assert auth.load_keys("u1") == {"groq": "secret-value-123"} and auth.load_keys("u2") == {}
     assert all(b"secret-value-123" not in f.read_bytes() for f in (tmp_path / "data").iterdir())
@@ -359,3 +371,65 @@ def test_public_copy_never_spends_the_servers_keys_and_separates_visitors(monkey
     run.mkdir()
     (run / "owner").write_text(f"visitor:{me}")
     assert server.visible(run, f"visitor:{me}") and not server.visible(run, f"visitor:{other}") and not server.visible(run, None)
+
+
+def test_cloud_vault_stores_only_ciphertext_under_the_users_own_token(monkeypatch):
+    pytest.importorskip("fastapi")
+    from cryptography.fernet import Fernet
+    from forgeai.web import auth
+
+    store, seen = {}, []
+
+    class R:
+        def __init__(self, code, body=None):
+            self.status_code, self._body = code, body or {}
+
+        def json(self):
+            return self._body
+
+    def get(url, headers, timeout):
+        seen.append((url, headers["Authorization"]))
+        return R(200, store[url]) if url in store else R(404)
+
+    def patch(url, headers, json, timeout):
+        seen.append((url, headers["Authorization"]))
+        store[url] = json
+        return R(200)
+
+    monkeypatch.setattr(auth.httpx, "get", get)
+    monkeypatch.setattr(auth.httpx, "patch", patch)
+    monkeypatch.setenv("FIREBASE_API_KEY", "web-config")
+    monkeypatch.setenv("FIREBASE_PROJECT_ID", "proj")
+    monkeypatch.setenv("FORGE_VAULT_SECRET", Fernet.generate_key().decode())
+
+    def person(uid):
+        u = auth.UserId(uid)
+        u.token = f"token-of-{uid}"
+        return u
+
+    with pytest.raises(auth.HTTPException):
+        auth.save_key("ann", "groq", "no-token-no-write")
+    assert not store
+    auth.save_key(person("ann"), "groq", "secret-value-123")
+    assert auth.load_keys(person("ann")) == {"groq": "secret-value-123"}
+    assert "secret-value-123" not in str(store)
+    assert all(url.endswith("/vaults/ann") and tok == "Bearer token-of-ann" for url, tok in seen)
+    # a record copied into another account decrypts to nothing, and so does one under another server secret
+    ann = next(iter(store))
+    store[ann.replace("/ann", "/bob")] = store[ann]
+    assert auth.load_keys(person("bob")) == {}
+    monkeypatch.setenv("FORGE_VAULT_SECRET", Fernet.generate_key().decode())
+    assert auth.load_keys(person("ann")) == {}
+
+
+def test_security_headers_and_key_scrubbing():
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from forgeai.web import server
+
+    r = TestClient(server.app, base_url="http://localhost").get("/")
+    csp = r.headers["content-security-policy"]
+    assert "frame-ancestors 'none'" in csp and "'sha256-" in csp and r.headers["x-content-type-options"] == "nosniff"
+    assert f"<script>{server.THEME_SCRIPT}</script>" in r.text  # the one inline script the policy allows
+    out = server.scrub("401 Incorrect key gsk_abcdefghijklmnop and mine-secret-key-999", "mine-secret-key-999")
+    assert "gsk_abc" not in out and "mine-secret" not in out

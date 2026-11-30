@@ -12,8 +12,8 @@ forge resurvey runs/<run> --docs ./docs_v2         # documents changed: what bro
 forge ui                                           # web app: results, chat, build, install guide  (http://127.0.0.1:7860)
 ```
 
-**Live demo:** <https://forgeai-studio.onrender.com>. Browse the results and the video freely; chat and builds use your own
-API key (a free Groq key is enough to chat). It is a free server: if it has been idle, the first page takes about a minute.
+**Live demo:** <https://forgeai-studio.onrender.com>. Browse the results and the video freely. To chat or build,
+create an account on the Sign in page and add your own API key (a free Groq key is enough to chat). It is a free server: if it has been idle, the first page takes about a minute.
 
 A narrated walkthrough video (about 7 minutes) is at [`forgeai/web/static/media/demo.mp4`](forgeai/web/static/media/demo.mp4); the web app's
 landing page plays it. Its screens were retimed to the narration; the stretch of the live build marked "2x speed" runs
@@ -194,12 +194,14 @@ The sample sizes are small, so read the intervals, not just the percentages.
   Cerebras, OpenRouter, Google, Mistral, any OpenAI-compatible URL, or the local server) and use your own key.
   `forge ui --classic` is the Gradio version. By default it listens on this machine only.
 - **Online demo:** `Dockerfile` and `render.yaml` host it on a free Render service. No language model runs there:
-  visitors use their own API keys (the server's keys are never used), see only their own builds, and can upload up to
+  signed-in users bring their own API keys (the server's keys are never used), see only their own builds, and can upload up to
   5 MB. It needs about 310 MB of memory; a free service sleeps after 15 idle minutes and forgets web builds on restart.
-- **Accounts (optional):** with a Firebase web config in `.env`, users sign in (email and password), keep their own
-  model keys encrypted on the machine running ForgeAI (not in Firebase, never sent back to the browser) and see only
-  their own web builds. The token checks and the key store have tests; the sign-in screens have **not** been run
-  against a real Firebase project.
+- **Accounts:** with a Firebase web config, chat and build require signing in (email and password); results stay open.
+  A saved model key is encrypted by the server (`FORGE_VAULT_SECRET`) before it is stored in that user's own Firestore
+  record, so it follows them to any device and survives restarts. It is never sent back to the browser. The server
+  needs no service-account secret: it uses the user's own sign-in token, and `firestore.rules` let each user reach only
+  their own record. Tested against a live project: another user, a signed-out visitor and listing are all refused.
+  Without `FORGE_VAULT_SECRET` the encrypted keys stay on the server's disk; without a Firebase config there is no sign-in.
 
 ## Models
 

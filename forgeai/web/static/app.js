@@ -10,7 +10,8 @@ const accountReady = (async () => {
     const { config } = await (await fetch("/api/auth/config")).json();
     if (!config) return;
     const [{ initializeApp }, fb] = await Promise.all([import(`${FIREBASE}/firebase-app.js`), import(`${FIREBASE}/firebase-auth.js`)]);
-    const auth = fb.getAuth(initializeApp(config));
+    // email and password only: no popup/redirect machinery, so no third-party frames or scripts are ever loaded
+    const auth = fb.initializeAuth(initializeApp(config), { persistence: [fb.indexedDBLocalPersistence, fb.browserLocalPersistence] });
     account = { on: true, user: null, auth, fb };
     await new Promise(done => fb.onAuthStateChanged(auth, u => { account.user = u; paintAccount(); done(); }));
   } catch (e) { console.warn("accounts unavailable:", e.message); }
@@ -386,7 +387,7 @@ async function accountPage() {
     e.preventDefault();
     const f = e.target;
     try { await api("/api/keys", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider: f.provider.value, key: f.key.value }) });
-      f.key.value = ""; note.textContent = "key saved (encrypted on this machine)"; paintKeys(); }
+      f.key.value = ""; note.textContent = "key saved to your account, encrypted"; paintKeys(); }
     catch (err) { note.textContent = err.message; }
   });
 }
