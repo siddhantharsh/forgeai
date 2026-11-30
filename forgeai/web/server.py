@@ -8,17 +8,20 @@ from __future__ import annotations
 import base64
 import hashlib
 import html
+import io
 import json
 import os
 import re
 import shutil
 import threading
 import time
+import zipfile
 from pathlib import Path
 
 import httpx
+import yaml
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from markdown_it import MarkdownIt
 
@@ -158,6 +161,62 @@ def _json(path: Path, default=None):
         return json.loads(path.read_text())
     except (OSError, ValueError):
         return default
+
+
+HOW_TO_RUN = """Your ForgeAI agent
+==================
+
+agent.yaml      the agent: instructions, search settings, tools and answer format
+docs/           the documents it answers from
+certificate.md  what was tested, what held and what is still open
+requirements.md, 05_evals/, 06_iterations/ and the other reports: the full record of the build
+
+To run it
+---------
+1. Install ForgeAI (Python 3.11 or 3.12):
+       git clone https://github.com/siddhantharsh/forgeai
+       cd forgeai
+       uv venv --python 3.12 && source .venv/bin/activate
+       uv pip install -e .
+       cp .env.example .env        and put your GROQ_API_KEY in .env (a free key is enough to chat)
+2. Unzip this folder, go into it, and start chatting:
+       cd path/to/this/folder
+       forge chat agent.yaml --docs docs
+
+A local model also works (see the install guide). The agent was tested with the models listed in certificate.md; other
+models can answer differently, so those scores do not carry over to them.
+"""
+
+
+@app.get("/api/runs/{name}/download")
+def download(name: str, uid: str | None = Depends(_viewer)):
+    """Everything needed to take an agent away: its definition, its documents, its test record and how to run it.
+    A run built on the website is only given to the person who built it."""
+    d = _run(name, uid)
+    safe = re.sub(r"[^A-Za-z0-9_-]+", "-", name)
+    base = f"forgeai-agent-{safe}/"
+    agent = yaml.safe_load((d / "agent.yaml").read_text())
+    docs = Path(agent.get("corpus_path") or "")
+    docs = docs if docs.is_absolute() else ROOT / docs
+    agent["corpus_path"] = "docs"
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(d.rglob("*")):
+            rel = f.relative_to(d)
+            if f.is_symlink() or not f.is_file() or rel.parts[0] == "docs" or rel.as_posix() in ("agent.yaml", "owner"):
+                continue
+            if rel.name == "build.log":
+                z.writestr(base + rel.as_posix(), scrub(f.read_text()))
+            else:
+                z.write(f, base + rel.as_posix())
+        if docs.is_dir():
+            for f in sorted(docs.iterdir()):
+                if f.is_file() and not f.is_symlink() and f.suffix.lower() in DOC_TYPES:
+                    z.write(f, base + "docs/" + f.name)
+        z.writestr(base + "agent.yaml", yaml.safe_dump(agent, sort_keys=False, allow_unicode=True, width=110))
+        z.writestr(base + "HOW_TO_RUN.txt", HOW_TO_RUN)
+    return Response(buf.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="forgeai-agent-{safe}.zip"'})
 
 
 @app.get("/api/runs")

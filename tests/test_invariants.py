@@ -433,3 +433,34 @@ def test_security_headers_and_key_scrubbing():
     assert f"<script>{server.THEME_SCRIPT}</script>" in r.text  # the one inline script the policy allows
     out = server.scrub("401 Incorrect key gsk_abcdefghijklmnop and mine-secret-key-999", "mine-secret-key-999")
     assert "gsk_abc" not in out and "mine-secret" not in out
+
+
+def test_agent_download_is_complete_and_private_to_its_builder(monkeypatch, tmp_path):
+    pytest.importorskip("fastapi")
+    import io
+    import zipfile
+    from fastapi.testclient import TestClient
+    from forgeai.web import server
+
+    run = tmp_path / "web-1"
+    (run / "docs").mkdir(parents=True)
+    (run / "docs" / "rules.txt").write_text("Books are due in 21 days.")
+    (run / "certificate.json").write_text("{}")
+    (run / "certificate.md").write_text("# Certificate")
+    (run / "build.log").write_text("error from provider: gsk_abcdefghijklmnop123")
+    (run / "agent.yaml").write_text(f"name: A\ncorpus_path: {run / 'docs'}\n")
+    (run / "owner").write_text("visitor:" + "a" * 32)
+    monkeypatch.setattr(server, "RUNS", tmp_path)
+    monkeypatch.setenv("FORGE_PUBLIC", "1")
+    web = TestClient(server.app, base_url="http://localhost")
+    assert web.get("/api/runs/web-1/download", headers={"x-visitor": "b" * 32}).status_code == 404
+    assert web.get("/api/runs/web-1/download").status_code == 404
+    assert web.get("/api/runs/..~..~etc/download", headers={"x-visitor": "a" * 32}).status_code == 404
+    r = web.get("/api/runs/web-1/download", headers={"x-visitor": "a" * 32})
+    assert r.status_code == 200 and "attachment" in r.headers["content-disposition"]
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    names = {n.split("/", 1)[1] for n in z.namelist()}
+    assert {"agent.yaml", "docs/rules.txt", "certificate.md", "HOW_TO_RUN.txt"} <= names and "owner" not in names
+    text = b"".join(z.read(n) for n in z.namelist()).decode()
+    assert "corpus_path: docs" in text and str(tmp_path) not in z.read("forgeai-agent-web-1/agent.yaml").decode()
+    assert "gsk_abc" not in text

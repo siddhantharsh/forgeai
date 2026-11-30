@@ -35,6 +35,24 @@ const api = async (url, opts = {}) => {
   if (!r.ok) { let d = r.statusText; try { d = (await r.json()).detail || d; } catch (e) {} throw new Error(d); }
   return r.json();
 };
+/* the zip is fetched with the sign-in token, so a plain link would not do */
+function downloadButton(name, note) {
+  const b = el("button", "primary", "Download agent (.zip)"); b.type = "button";
+  b.onclick = async () => {
+    b.disabled = true;
+    try {
+      await accountReady;
+      const headers = { "X-Visitor": visitor };
+      if (account.user) headers.Authorization = `Bearer ${await account.user.getIdToken()}`;
+      const r = await fetch(`/api/runs/${encodeURIComponent(name)}/download`, { headers });
+      if (!r.ok) throw new Error(r.status === 404 ? "this build is no longer on the server (or is not yours)" : r.statusText);
+      const a = el("a"); a.href = URL.createObjectURL(await r.blob()); a.download = `forgeai-agent-${name.replace(/[^A-Za-z0-9_-]+/g, "-")}.zip`;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    } catch (e) { b.after(el("span", "msgline", "  " + e.message)); }
+    b.disabled = false;
+  };
+  return b;
+}
 const frac = s => { const m = /(\d+)\s*\/\s*(\d+)/.exec(s || ""); return m ? [Number(m[1]), Number(m[2])] : null; };
 
 $("#theme")?.addEventListener("click", () => {
@@ -219,6 +237,8 @@ async function results() {
     const head = el("div");
     head.append(el("span", "stamp", d.status || "?"), el("h2", "", d.title));
     head.lastChild.style.marginTop = "14px";
+    head.append(downloadButton(name), el("p", "dim", "The agent file, its documents, the test record and how to run it." +
+      (name.startsWith("web-") ? " Download it now: the online server deletes builds when it restarts." : "")));
     const stats = el("div", "stats");
     for (const [key, label] of STATS) {
       const val = d.headline[key]; if (!val) continue;
@@ -343,7 +363,8 @@ async function build() {
         if (!s.done) return setTimeout(poll, 3000);
         go.disabled = false;
         if (s.error) note.textContent = s.error;
-        else { note.textContent = "Done. "; const a = el("a", "", "Open the results"); a.href = `/results#${id}`; note.append(a); }
+        else { note.textContent = "Done. "; const a = el("a", "", "Open the results"); a.href = `/results#${id}`;
+          note.append(a, el("span", "", "  Take it with you before the server restarts:  "), downloadButton(id)); }
       };
       poll();
     } catch (e) { note.textContent = e.message; go.disabled = false; }

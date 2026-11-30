@@ -196,6 +196,9 @@ The sample sizes are small, so read the intervals, not just the percentages.
 - **Online demo:** `Dockerfile` and `render.yaml` host it on a free Render service. No language model runs there:
   signed-in users bring their own API keys (the server's keys are never used), see only their own builds, and can upload up to
   5 MB. It needs about 310 MB of memory; a free service sleeps after 15 idle minutes and forgets web builds on restart.
+- **Take the agent with you:** every run on the Results page (and a finished web build) has **Download agent**: a zip with
+  `agent.yaml`, its documents, the certificate and test record, and `HOW_TO_RUN.txt`. A web build can be downloaded only
+  by the person who built it; on the free online server, download it before the server restarts.
 - **Accounts:** with a Firebase web config, chat and build require signing in (email and password); results stay open.
   A saved model key is encrypted by the server (`FORGE_VAULT_SECRET`) before it is stored in that user's own Firestore
   record, so it follows them to any device and survives restarts. It is never sent back to the browser. The server
